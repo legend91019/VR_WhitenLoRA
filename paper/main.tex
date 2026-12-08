@@ -10,8 +10,7 @@
 
 \newcommand{\theHalgorithm}{\arabic{algorithm}}
 
-% Use \usepackage{icml2026} for blind review submission,
-% \usepackage[preprint]{icml2026} for preprint, or \usepackage[accepted]{icml2026} for camera-ready.
+% Preprint mode for arXiv release (displays real authors and preprint notice).
 \usepackage[preprint]{icml2026}
 \usepackage{colortbl}
 
@@ -26,7 +25,7 @@
 \usepackage{amsmath,amssymb,mathtools,amsthm}
 \usepackage[capitalize,noabbrev]{cleveref}
 
-\graphicspath{{figures/}{../figures/}}
+\graphicspath{{figures/}}
 
 \theoremstyle{plain}
 \newtheorem{theorem}{Theorem}[section]
@@ -41,24 +40,33 @@
 
 \icmltitlerunning{Variance-Restored Right-Whitening for Continual Low-Rank LLM Adaptation}
 
+\makeatletter
+\renewcommand{\ICML@preprint}{\textit{Preprint.} Code: \href{https://github.com/legend91019/VR_WhitenLoRA}{github.com/legend91019/VR\_WhitenLoRA}.}
+\makeatother
+
 \begin{document}
+
+\icmlsetsymbol{corr}{*}
 
 \twocolumn[
 \icmltitle{Variance-Restored Associative Right-Whitening for\texorpdfstring{\\}{ }Continual Low-Rank Adaptation of Large Language Models}
 
 \begin{icmlauthorlist}
-\icmlauthor{Anonymous Author}{aff1}
+\icmlauthor{YongShun Wang}{xmu}
+\icmlauthor{Yong Ma}{rapid,corr}
 \end{icmlauthorlist}
 
-\icmlaffiliation{aff1}{Anonymous Institution}
-\icmlcorrespondingauthor{Anonymous Author}{anon@example.com}
+\icmlaffiliation{xmu}{Xiamen University}
+\icmlaffiliation{rapid}{RapidAI}
+
+\icmlcorrespondingauthor{Yong Ma}{Znsoft@163.com}
 
 \icmlkeywords{Continual Learning, Large Language Models, Low-Rank Adaptation, Matrix Sketching, Activation Whitening}
 
 \vskip 0.3in
 ]
 
-\printAffiliationsAndNotice{}
+\printAffiliationsAndNotice{\textsuperscript{*}Corresponding author. }
 
 \begin{abstract}
 \input{sections/00_abstract}
