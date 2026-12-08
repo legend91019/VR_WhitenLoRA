@@ -1,0 +1,14 @@
+{
+  "updated_at_utc": "2026-12-01T10:42:43.649869+00:00",
+  "out_dir": "B3_scale_family__llama3_2_1b__trace__iso_fd_adamw__seed42",
+  "vram_alloc_gb": 2.44,
+  "vram_peak_gb": 44.59,
+  "disk_free_gb": 560.71,
+  "phase": "task_eval_done",
+  "method": "iso_fd_adamw",
+  "completed_task": "8/8 (20Minuten)",
+  "diag_plasticity_score": 69.0281,
+  "avg_acc_so_far": 55.81,
+  "latest_mmlu_mini": 41.886,
+  "last_task_dW_fro": 7.33793
+}

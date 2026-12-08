@@ -1,0 +1,14 @@
+{
+  "updated_at_utc": "2026-12-01T05:52:03.014675+00:00",
+  "out_dir": "B3_scale_family__qwen2_5_3b__trace__slao__seed42",
+  "vram_alloc_gb": 5.93,
+  "vram_peak_gb": 44.1,
+  "disk_free_gb": 557.31,
+  "phase": "task_eval_done",
+  "method": "slao",
+  "completed_task": "8/8 (20Minuten)",
+  "diag_plasticity_score": 68.9455,
+  "avg_acc_so_far": 55.46,
+  "latest_mmlu_mini": null,
+  "last_task_dW_fro": 2.15532
+}

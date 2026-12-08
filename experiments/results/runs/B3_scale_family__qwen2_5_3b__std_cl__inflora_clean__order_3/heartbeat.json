@@ -1,0 +1,14 @@
+{
+  "updated_at_utc": "2026-11-30T22:50:45.040407+00:00",
+  "out_dir": "B3_scale_family__qwen2_5_3b__std_cl__inflora_clean__order_3",
+  "vram_alloc_gb": 5.9,
+  "vram_peak_gb": 34.41,
+  "disk_free_gb": 562.59,
+  "phase": "task_eval_done",
+  "method": "inflora_clean",
+  "completed_task": "4/4 (dbpedia)",
+  "diag_plasticity_score": 96.5932,
+  "avg_acc_so_far": 71.89,
+  "latest_mmlu_mini": null,
+  "last_task_dW_fro": 1.54188
+}

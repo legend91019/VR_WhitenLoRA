@@ -1,0 +1,85 @@
+\documentclass{article}
+
+\usepackage{microtype}
+\usepackage{graphicx}
+\usepackage{subcaption}
+\usepackage{booktabs}
+\usepackage{multirow}
+\usepackage{enumitem}
+\usepackage{hyperref}
+
+\newcommand{\theHalgorithm}{\arabic{algorithm}}
+
+% Use \usepackage{icml2026} for blind review submission,
+% \usepackage[preprint]{icml2026} for preprint, or \usepackage[accepted]{icml2026} for camera-ready.
+\usepackage[preprint]{icml2026}
+\usepackage{colortbl}
+
+\expandafter\def\expandafter\UrlBreaks\expandafter{\UrlBreaks
+  \do\a\do\b\do\c\do\d\do\e\do\f\do\g\do\h\do\i\do\j\do\k\do\l\do\m
+  \do\n\do\o\do\p\do\q\do\r\do\s\do\t\do\u\do\v\do\w\do\x\do\y\do\z
+  \do\A\do\B\do\C\do\D\do\E\do\F\do\G\do\H\do\I\do\J\do\K\do\L\do\M
+  \do\N\do\O\do\P\do\Q\do\R\do\S\do\T\do\U\do\V\do\W\do\X\do\Y\do\Z
+  \do\0\do\1\do\2\do\3\do\4\do\5\do\6\do\7\do\8\do\9\do\/\do-\do\_\do\.}
+\Urlmuskip=0mu plus 1mu\relax
+
+\usepackage{amsmath,amssymb,mathtools,amsthm}
+\usepackage[capitalize,noabbrev]{cleveref}
+
+\graphicspath{{figures/}{../figures/}}
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}{Proposition}[section]
+\newtheorem{lemma}{Lemma}[section]
+\newtheorem{corollary}{Corollary}[section]
+\theoremstyle{definition}
+\newtheorem{definition}{Definition}[section]
+\newtheorem{assumption}{Assumption}[section]
+\theoremstyle{remark}
+\newtheorem{remark}{Remark}[section]
+
+\icmltitlerunning{Variance-Restored Right-Whitening for Continual Low-Rank LLM Adaptation}
+
+\begin{document}
+
+\twocolumn[
+\icmltitle{Variance-Restored Associative Right-Whitening for\texorpdfstring{\\}{ }Continual Low-Rank Adaptation of Large Language Models}
+
+\begin{icmlauthorlist}
+\icmlauthor{Anonymous Author}{aff1}
+\end{icmlauthorlist}
+
+\icmlaffiliation{aff1}{Anonymous Institution}
+\icmlcorrespondingauthor{Anonymous Author}{anon@example.com}
+
+\icmlkeywords{Continual Learning, Large Language Models, Low-Rank Adaptation, Matrix Sketching, Activation Whitening}
+
+\vskip 0.3in
+]
+
+\printAffiliationsAndNotice{}
+
+\begin{abstract}
+\input{sections/00_abstract}
+\end{abstract}
+
+\input{sections/01_intro}
+\input{sections/02_related_work}
+\input{sections/03_method}
+\input{sections/04_experiments}
+\input{sections/05_conclusion}
+\label{rf:body_end}
+
+\section*{Impact Statement}
+This paper advances parameter-efficient continual adaptation of large language models under single-GPU memory constraints without storing or replaying raw historical user data. Avoiding raw-data replay and preserving pretrained reasoning capabilities during sequential domain updates can lower both computational energy consumption and direct data-retention exposure in deployed language systems. However, retaining compressed second-moment activation sketches does not provide a formal privacy guarantee (such as differential privacy), and standard considerations regarding privacy auditing, responsible deployment, and evaluation of instruction-tuned language models still apply.
+
+\bibliography{references}
+\bibliographystyle{icml2026}
+
+\newpage
+\appendix
+\onecolumn
+\input{sections/99_appendix}
+
+\end{document}

@@ -1,0 +1,71 @@
+\begin{table*}[t]
+\caption{Standard-batch step latency and end-to-end full-stream wall-clock runtime on \texttt{Llama-3.1-8B-Instruct} ($48$\,GB RTX~6000~Ada, effective batch size $64$). Complementing the constrained $\text{micro\_bs}=2$ checkpointed profile in \cref{tab:overhead_24g} (where per-step $\mathbf{A}_{\mathrm{eff},t}$ leaf caching matches \textsc{IncLoRA} within $0.1\%$), standard-batch training (\textbf{Std-CL} and \textbf{15-Task} at $\text{micro\_bs}=8$; \textbf{TRACE} at $\text{micro\_bs}=4$) incurs $\le\!0.56\%$ step-time overhead relative to \textsc{IncLoRA} ($-0.53\%$ to $+0.56\%$), while finishing $1.06\text{--}1.67\times$ faster end-to-end than \textsc{InfLoRA} and $1.39\text{--}2.10\times$ faster than \textsc{EWC-LoRA}. \textbf{15-Task} reports matched \texttt{diag\_last} orders (\textbf{Order~5 / Order~6}; Order~4 includes full $15\times 15$ matrix evaluation). \textbf{TRACE} wall time for \textsc{IncLoRA} and \textsc{VR-WhitenLoRA} includes $9$ intermediate \textbf{MMLU-mini} trajectory probes.}
+\label{tab:app_wallclock}
+\vskip 0.06in
+\begin{center}
+\begin{small}
+\setlength{\tabcolsep}{4.6pt}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{l cc cc cc cc}
+\toprule
+ & \multicolumn{2}{c}{\textbf{Std-CL (O1--O3 Avg.)}} & \multicolumn{2}{c}{\textbf{15-Task (Order~5)}} & \multicolumn{2}{c}{\textbf{15-Task (Order~6)}} & \multicolumn{2}{c}{\textbf{8-Task TRACE}} \\
+\cmidrule(lr){2-3} \cmidrule(lr){4-5} \cmidrule(lr){6-7} \cmidrule(lr){8-9}
+\textbf{Method} & \textbf{Step (ms)} & \textbf{Wall (s)} & \textbf{Step (ms)} & \textbf{Wall (s)} & \textbf{Step (ms)} & \textbf{Wall (s)} & \textbf{Step (ms)} & \textbf{Wall (s)} \\
+\midrule
+\textsc{IncLoRA} + \texttt{AdamW}
+   & 4094.1 % @evidence:experiments/results/summary_tables.json#aggregates.llama3_1_8b__std_cl__inclora_adamw.train_step_ms_median_mean
+   & 377.9 % @evidence:experiments/results/summary_tables.json#aggregates.llama3_1_8b__std_cl__inclora_adamw.wall_sec_mean
+   & 3741.7 % @evidence:experiments/results/summary_tables.json#by_order.llama3_1_8b__long15__inclora_adamw__order_5.train_step_ms_median
+   & 1350.6 % @evidence:experiments/results/summary_tables.json#by_order.llama3_1_8b__long15__inclora_adamw__order_5.wall_sec
+   & 3651.8 % @evidence:experiments/results/summary_tables.json#by_order.llama3_1_8b__long15__inclora_adamw__order_6.train_step_ms_median
+   & 1368.9 % @evidence:experiments/results/summary_tables.json#by_order.llama3_1_8b__long15__inclora_adamw__order_6.wall_sec
+   & 4405.5 % @evidence:experiments/results/summary_tables.json#aggregates.llama3_1_8b__trace__inclora_adamw.train_step_ms_median_mean
+   & 3944.4 % @evidence:experiments/results/summary_tables.json#aggregates.llama3_1_8b__trace__inclora_adamw.wall_sec_mean
+  \\
+\textsc{O-LoRA}
+   & 4114.1 % @evidence:experiments/results/summary_tables.json#aggregates.llama3_1_8b__std_cl__olora_clean.train_step_ms_median_mean
+   & 381.2 % @evidence:experiments/results/summary_tables.json#aggregates.llama3_1_8b__std_cl__olora_clean.wall_sec_mean
+   & 3817.0 % @evidence:experiments/results/summary_tables.json#by_order.llama3_1_8b__long15__olora_clean__order_5.train_step_ms_median
+   & 1361.7 % @evidence:experiments/results/summary_tables.json#by_order.llama3_1_8b__long15__olora_clean__order_5.wall_sec
+   & 3723.8 % @evidence:experiments/results/summary_tables.json#by_order.llama3_1_8b__long15__olora_clean__order_6.train_step_ms_median
+   & 1381.4 % @evidence:experiments/results/summary_tables.json#by_order.llama3_1_8b__long15__olora_clean__order_6.wall_sec
+   & 4446.6 % @evidence:experiments/results/summary_tables.json#aggregates.llama3_1_8b__trace__olora_clean.train_step_ms_median_mean
+   & 3492.0 % @evidence:experiments/results/summary_tables.json#aggregates.llama3_1_8b__trace__olora_clean.wall_sec_mean
+  \\
+\textsc{InfLoRA}
+   & 4093.3 % @evidence:experiments/results/summary_tables.json#aggregates.llama3_1_8b__std_cl__inflora_clean.train_step_ms_median_mean
+   & 703.9 % @evidence:experiments/results/summary_tables.json#aggregates.llama3_1_8b__std_cl__inflora_clean.wall_sec_mean
+   & 3746.1 % @evidence:experiments/results/summary_tables.json#by_order.llama3_1_8b__long15__inflora_clean__order_5.train_step_ms_median
+   & 2612.6 % @evidence:experiments/results/summary_tables.json#by_order.llama3_1_8b__long15__inflora_clean__order_5.wall_sec
+   & 3674.0 % @evidence:experiments/results/summary_tables.json#by_order.llama3_1_8b__long15__inflora_clean__order_6.train_step_ms_median
+   & 2656.3 % @evidence:experiments/results/summary_tables.json#by_order.llama3_1_8b__long15__inflora_clean__order_6.wall_sec
+   & 4380.0 % @evidence:experiments/results/summary_tables.json#aggregates.llama3_1_8b__trace__inflora_clean.train_step_ms_median_mean
+   & 4463.3 % @evidence:experiments/results/summary_tables.json#aggregates.llama3_1_8b__trace__inflora_clean.wall_sec_mean
+  \\
+\textsc{EWC-LoRA}
+   & 6294.0 % @evidence:experiments/results/summary_tables.json#aggregates.llama3_1_8b__std_cl__ewclora_clean.train_step_ms_median_mean
+   & 804.0 % @evidence:experiments/results/summary_tables.json#aggregates.llama3_1_8b__std_cl__ewclora_clean.wall_sec_mean
+   & 5951.5 % @evidence:experiments/results/summary_tables.json#by_order.llama3_1_8b__long15__ewclora_clean__order_5.train_step_ms_median
+   & 3276.3 % @evidence:experiments/results/summary_tables.json#by_order.llama3_1_8b__long15__ewclora_clean__order_5.wall_sec
+   & 5786.2 % @evidence:experiments/results/summary_tables.json#by_order.llama3_1_8b__long15__ewclora_clean__order_6.train_step_ms_median
+   & 3350.1 % @evidence:experiments/results/summary_tables.json#by_order.llama3_1_8b__long15__ewclora_clean__order_6.wall_sec
+   & 6552.4 % @evidence:experiments/results/summary_tables.json#aggregates.llama3_1_8b__trace__ewclora_clean.train_step_ms_median_mean
+   & 5863.1 % @evidence:experiments/results/summary_tables.json#aggregates.llama3_1_8b__trace__ewclora_clean.wall_sec_mean
+  \\
+\rowcolor{gray!12}
+\textbf{\textsc{VR-WhitenLoRA} (Ours)}
+   & \textbf{4072.3} % @evidence:experiments/results/summary_tables.json#aggregates.llama3_1_8b__std_cl__vr_whiten_adamw.train_step_ms_median_mean
+   & 421.9 % @evidence:experiments/results/summary_tables.json#aggregates.llama3_1_8b__std_cl__vr_whiten_adamw.wall_sec_mean
+   & 3762.5 % @evidence:experiments/results/summary_tables.json#by_order.llama3_1_8b__long15__vr_whiten_adamw__order_5.train_step_ms_median
+   & 1566.6 % @evidence:experiments/results/summary_tables.json#by_order.llama3_1_8b__long15__vr_whiten_adamw__order_5.wall_sec
+   & 3666.6 % @evidence:experiments/results/summary_tables.json#by_order.llama3_1_8b__long15__vr_whiten_adamw__order_6.train_step_ms_median
+   & 1597.1 % @evidence:experiments/results/summary_tables.json#by_order.llama3_1_8b__long15__vr_whiten_adamw__order_6.wall_sec
+   & 4408.3 % @evidence:experiments/results/summary_tables.json#aggregates.llama3_1_8b__trace__vr_whiten_adamw.train_step_ms_median_mean
+   & 4230.5 % @evidence:experiments/results/summary_tables.json#aggregates.llama3_1_8b__trace__vr_whiten_adamw.wall_sec_mean
+  \\
+\bottomrule
+\end{tabular}%
+}
+\end{small}
+\end{center}
+\end{table*}

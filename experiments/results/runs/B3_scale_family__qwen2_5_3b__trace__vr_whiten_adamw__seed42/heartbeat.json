@@ -1,0 +1,14 @@
+{
+  "updated_at_utc": "2026-12-01T08:43:39.027911+00:00",
+  "out_dir": "B3_scale_family__qwen2_5_3b__trace__vr_whiten_adamw__seed42",
+  "vram_alloc_gb": 6.08,
+  "vram_peak_gb": 44.25,
+  "disk_free_gb": 557.27,
+  "phase": "task_eval_done",
+  "method": "vr_whiten_adamw",
+  "completed_task": "8/8 (20Minuten)",
+  "diag_plasticity_score": 69.2287,
+  "avg_acc_so_far": 58.68,
+  "latest_mmlu_mini": 61.8421,
+  "last_task_dW_fro": 6.44966
+}

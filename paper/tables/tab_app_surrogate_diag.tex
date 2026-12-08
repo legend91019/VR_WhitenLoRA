@@ -1,0 +1,207 @@
+\begin{table*}[t]
+\caption{Offline $32$-layer dense second-moment diagnostics on \texttt{Llama-3.1-8B-Instruct} (terminal stream statistics across all $32$ blocks on frozen base activations, complementing the online $5$-probe-layer trajectory across \textbf{Orders~4--6} in \cref{fig:e2_mechanism}b): (a) pre- vs.\ post-clipping uncaptured FD coordinate variance across $k \in \{16..256\}$ on \textbf{8-Task TRACE} ($T=8$) and \textbf{15-Task Order~4} ($T=15$); (b) realized historical drift ratio $\eta_{\mathrm{drift}}(\Delta\mathbf{W}_t)$ (\cref{cor:surrogate_drift}) and unclipped drift against boundary-accumulated dense $\boldsymbol{\Sigma}_{<t}$ across probed layers (\texttt{L1, L8, L16, L24, L32}; Tasks $2\text{--}4$); (c) calibration sample knee $N_{\mathrm{cal}} \in \{64..900\}$ (standalone $128$-hook diagnostic pass at $\text{batch}=16$, vs.\ $12.1$\,s fused $\text{batch}=8$ pass in \cref{tab:overhead_24g}); and (d) $4$-stream $32$-layer surrogate fidelity at $k=64$, including off-diagonal tail spectral ratio $\|\mathbf{E}_{\mathrm{off}}\|_2 / \|\boldsymbol{\Sigma}_{<t}\|_2$.}
+\label{tab:app_surrogate_diag}
+\vskip 0.06in
+\begin{center}
+\begin{small}
+\setlength{\tabcolsep}{4.0pt}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{l cc cc cc cc}
+\toprule
+\multicolumn{9}{l}{\emph{(a) 32-layer uncaptured FD coordinate variance ($\sum_j \rho_{<T,j} / \sum_j \bar{v}_{<T,j}$, $\%$): $3\times$ token-norm soft-clipping vs.\ unclipped ($c_{\mathrm{clip}}\to\infty$)}} \\
+ & \multicolumn{2}{c}{\textbf{TRACE \texttt{down\_proj}}} & \multicolumn{2}{c}{\textbf{TRACE \texttt{gate/up\_proj}}} & \multicolumn{2}{c}{\textbf{15-Task \texttt{down\_proj}}} & \multicolumn{2}{c}{\textbf{15-Task \texttt{gate/up\_proj}}} \\
+\cmidrule(lr){2-3} \cmidrule(lr){4-5} \cmidrule(lr){6-7} \cmidrule(lr){8-9}
+\textbf{Sketch Rank \& Clipping Mode} & \textbf{Mean$_{\pm\text{SD}}$} & \textbf{Median} & \textbf{Mean$_{\pm\text{SD}}$} & \textbf{Median} & \textbf{Mean$_{\pm\text{SD}}$} & \textbf{Median} & \textbf{Mean$_{\pm\text{SD}}$} & \textbf{Median} \\
+\midrule
+$k=16$ ($3\times$ clipped)
+   & 87.41$_{\pm 7.87}$ % @evidence:experiments/results/surrogate_fidelity_diag.json#trace_uncaptured_variance_by_clip_and_k.clipped_3x.k_16.down_in.mean
+   & 89.67 % @evidence:experiments/results/surrogate_fidelity_diag.json#trace_uncaptured_variance_by_clip_and_k.clipped_3x.k_16.down_in.median
+   & 85.57$_{\pm 3.38}$ % @evidence:experiments/results/surrogate_fidelity_diag.json#trace_uncaptured_variance_by_clip_and_k.clipped_3x.k_16.mlp_in.mean
+   & 84.73 % @evidence:experiments/results/surrogate_fidelity_diag.json#trace_uncaptured_variance_by_clip_and_k.clipped_3x.k_16.mlp_in.median
+   & 86.95$_{\pm 9.10}$ % @evidence:experiments/results/surrogate_fidelity_diag.json#long15_uncaptured_variance_by_clip_and_k.clipped_3x.k_16.down_in.mean
+   & 89.97 % @evidence:experiments/results/surrogate_fidelity_diag.json#long15_uncaptured_variance_by_clip_and_k.clipped_3x.k_16.down_in.median
+   & 85.82$_{\pm 3.40}$ % @evidence:experiments/results/surrogate_fidelity_diag.json#long15_uncaptured_variance_by_clip_and_k.clipped_3x.k_16.mlp_in.mean
+   & 85.34 % @evidence:experiments/results/surrogate_fidelity_diag.json#long15_uncaptured_variance_by_clip_and_k.clipped_3x.k_16.mlp_in.median
+  \\
+\quad Unclipped ($c_{\mathrm{clip}}\to\infty$, $k=16$)
+   & 83.00$_{\pm 19.39}$ % @evidence:experiments/results/surrogate_fidelity_diag.json#trace_uncaptured_variance_by_clip_and_k.unclipped.k_16.down_in.mean
+   & 89.68 % @evidence:experiments/results/surrogate_fidelity_diag.json#trace_uncaptured_variance_by_clip_and_k.unclipped.k_16.down_in.median
+   & 85.53$_{\pm 3.33}$ % @evidence:experiments/results/surrogate_fidelity_diag.json#trace_uncaptured_variance_by_clip_and_k.unclipped.k_16.mlp_in.mean
+   & 84.74 % @evidence:experiments/results/surrogate_fidelity_diag.json#trace_uncaptured_variance_by_clip_and_k.unclipped.k_16.mlp_in.median
+   & 82.49$_{\pm 20.00}$ % @evidence:experiments/results/surrogate_fidelity_diag.json#long15_uncaptured_variance_by_clip_and_k.unclipped.k_16.down_in.mean
+   & 89.98 % @evidence:experiments/results/surrogate_fidelity_diag.json#long15_uncaptured_variance_by_clip_and_k.unclipped.k_16.down_in.median
+   & 85.80$_{\pm 3.39}$ % @evidence:experiments/results/surrogate_fidelity_diag.json#long15_uncaptured_variance_by_clip_and_k.unclipped.k_16.mlp_in.mean
+   & 85.27 % @evidence:experiments/results/surrogate_fidelity_diag.json#long15_uncaptured_variance_by_clip_and_k.unclipped.k_16.mlp_in.median
+  \\
+$k=32$ ($3\times$ clipped)
+   & 83.17$_{\pm 8.92}$ % @evidence:experiments/results/surrogate_fidelity_diag.json#trace_uncaptured_variance_by_clip_and_k.clipped_3x.k_32.down_in.mean
+   & 86.02 % @evidence:experiments/results/surrogate_fidelity_diag.json#trace_uncaptured_variance_by_clip_and_k.clipped_3x.k_32.down_in.median
+   & 80.89$_{\pm 3.17}$ % @evidence:experiments/results/surrogate_fidelity_diag.json#trace_uncaptured_variance_by_clip_and_k.clipped_3x.k_32.mlp_in.mean
+   & 80.20 % @evidence:experiments/results/surrogate_fidelity_diag.json#trace_uncaptured_variance_by_clip_and_k.clipped_3x.k_32.mlp_in.median
+   & 83.10$_{\pm 9.47}$ % @evidence:experiments/results/surrogate_fidelity_diag.json#long15_uncaptured_variance_by_clip_and_k.clipped_3x.k_32.down_in.mean
+   & 86.41 % @evidence:experiments/results/surrogate_fidelity_diag.json#long15_uncaptured_variance_by_clip_and_k.clipped_3x.k_32.down_in.median
+   & 80.91$_{\pm 3.43}$ % @evidence:experiments/results/surrogate_fidelity_diag.json#long15_uncaptured_variance_by_clip_and_k.clipped_3x.k_32.mlp_in.mean
+   & 80.40 % @evidence:experiments/results/surrogate_fidelity_diag.json#long15_uncaptured_variance_by_clip_and_k.clipped_3x.k_32.mlp_in.median
+  \\
+\rowcolor{gray!12}
+\textbf{$k=64$ (Default, $3\times$ clipped)}
+   & \textbf{77.56}$_{\pm 9.43}$ % @evidence:experiments/results/surrogate_fidelity_diag.json#trace_uncaptured_variance_by_clip_and_k.clipped_3x.k_64.down_in.mean
+   & \textbf{80.76} % @evidence:experiments/results/surrogate_fidelity_diag.json#trace_uncaptured_variance_by_clip_and_k.clipped_3x.k_64.down_in.median
+   & 73.98$_{\pm 2.96}$ % @evidence:experiments/results/surrogate_fidelity_diag.json#trace_uncaptured_variance_by_clip_and_k.clipped_3x.k_64.mlp_in.mean
+   & 73.68 % @evidence:experiments/results/surrogate_fidelity_diag.json#trace_uncaptured_variance_by_clip_and_k.clipped_3x.k_64.mlp_in.median
+   & \textbf{77.39}$_{\pm 9.71}$ % @evidence:experiments/results/surrogate_fidelity_diag.json#long15_uncaptured_variance_by_clip_and_k.clipped_3x.k_64.down_in.mean
+   & \textbf{80.67} % @evidence:experiments/results/surrogate_fidelity_diag.json#long15_uncaptured_variance_by_clip_and_k.clipped_3x.k_64.down_in.median
+   & 74.09$_{\pm 2.85}$ % @evidence:experiments/results/surrogate_fidelity_diag.json#long15_uncaptured_variance_by_clip_and_k.clipped_3x.k_64.mlp_in.mean
+   & 73.84 % @evidence:experiments/results/surrogate_fidelity_diag.json#long15_uncaptured_variance_by_clip_and_k.clipped_3x.k_64.mlp_in.median
+  \\
+\quad \textbf{Unclipped ($c_{\mathrm{clip}}\to\infty$, $k=64$)}
+   & \textbf{73.81}$_{\pm 18.42}$ % @evidence:experiments/results/surrogate_fidelity_diag.json#trace_uncaptured_variance_by_clip_and_k.unclipped.k_64.down_in.mean
+   & \textbf{80.71} % @evidence:experiments/results/surrogate_fidelity_diag.json#trace_uncaptured_variance_by_clip_and_k.unclipped.k_64.down_in.median
+   & 74.01$_{\pm 2.98}$ % @evidence:experiments/results/surrogate_fidelity_diag.json#trace_uncaptured_variance_by_clip_and_k.unclipped.k_64.mlp_in.mean
+   & 73.71 % @evidence:experiments/results/surrogate_fidelity_diag.json#trace_uncaptured_variance_by_clip_and_k.unclipped.k_64.mlp_in.median
+   & \textbf{73.51}$_{\pm 18.78}$ % @evidence:experiments/results/surrogate_fidelity_diag.json#long15_uncaptured_variance_by_clip_and_k.unclipped.k_64.down_in.mean
+   & \textbf{80.62} % @evidence:experiments/results/surrogate_fidelity_diag.json#long15_uncaptured_variance_by_clip_and_k.unclipped.k_64.down_in.median
+   & 74.08$_{\pm 2.83}$ % @evidence:experiments/results/surrogate_fidelity_diag.json#long15_uncaptured_variance_by_clip_and_k.unclipped.k_64.mlp_in.mean
+   & 73.77 % @evidence:experiments/results/surrogate_fidelity_diag.json#long15_uncaptured_variance_by_clip_and_k.unclipped.k_64.mlp_in.median
+  \\
+$k=128$ ($3\times$ clipped)
+   & 71.20$_{\pm 9.60}$ % @evidence:experiments/results/surrogate_fidelity_diag.json#trace_uncaptured_variance_by_clip_and_k.clipped_3x.k_128.down_in.mean
+   & 74.23 % @evidence:experiments/results/surrogate_fidelity_diag.json#trace_uncaptured_variance_by_clip_and_k.clipped_3x.k_128.down_in.median
+   & 66.56$_{\pm 2.72}$ % @evidence:experiments/results/surrogate_fidelity_diag.json#trace_uncaptured_variance_by_clip_and_k.clipped_3x.k_128.mlp_in.mean
+   & 66.34 % @evidence:experiments/results/surrogate_fidelity_diag.json#trace_uncaptured_variance_by_clip_and_k.clipped_3x.k_128.mlp_in.median
+   & 70.29$_{\pm 9.93}$ % @evidence:experiments/results/surrogate_fidelity_diag.json#long15_uncaptured_variance_by_clip_and_k.clipped_3x.k_128.down_in.mean
+   & 73.47 % @evidence:experiments/results/surrogate_fidelity_diag.json#long15_uncaptured_variance_by_clip_and_k.clipped_3x.k_128.down_in.median
+   & 65.94$_{\pm 2.40}$ % @evidence:experiments/results/surrogate_fidelity_diag.json#long15_uncaptured_variance_by_clip_and_k.clipped_3x.k_128.mlp_in.mean
+   & 66.20 % @evidence:experiments/results/surrogate_fidelity_diag.json#long15_uncaptured_variance_by_clip_and_k.clipped_3x.k_128.mlp_in.median
+  \\
+$k=256$ ($3\times$ clipped)
+   & 64.09$_{\pm 9.35}$ % @evidence:experiments/results/surrogate_fidelity_diag.json#trace_uncaptured_variance_by_clip_and_k.clipped_3x.k_256.down_in.mean
+   & 67.09 % @evidence:experiments/results/surrogate_fidelity_diag.json#trace_uncaptured_variance_by_clip_and_k.clipped_3x.k_256.down_in.median
+   & 58.64$_{\pm 2.36}$ % @evidence:experiments/results/surrogate_fidelity_diag.json#trace_uncaptured_variance_by_clip_and_k.clipped_3x.k_256.mlp_in.mean
+   & 58.73 % @evidence:experiments/results/surrogate_fidelity_diag.json#trace_uncaptured_variance_by_clip_and_k.clipped_3x.k_256.mlp_in.median
+   & 62.42$_{\pm 10.09}$ % @evidence:experiments/results/surrogate_fidelity_diag.json#long15_uncaptured_variance_by_clip_and_k.clipped_3x.k_256.down_in.mean
+   & 65.27 % @evidence:experiments/results/surrogate_fidelity_diag.json#long15_uncaptured_variance_by_clip_and_k.clipped_3x.k_256.down_in.median
+   & 57.27$_{\pm 2.43}$ % @evidence:experiments/results/surrogate_fidelity_diag.json#long15_uncaptured_variance_by_clip_and_k.clipped_3x.k_256.mlp_in.mean
+   & 57.12 % @evidence:experiments/results/surrogate_fidelity_diag.json#long15_uncaptured_variance_by_clip_and_k.clipped_3x.k_256.mlp_in.median
+  \\
+\quad Unclipped ($c_{\mathrm{clip}}\to\infty$, $k=256$)
+   & 61.04$_{\pm 16.40}$ % @evidence:experiments/results/surrogate_fidelity_diag.json#trace_uncaptured_variance_by_clip_and_k.unclipped.k_256.down_in.mean
+   & 67.09 % @evidence:experiments/results/surrogate_fidelity_diag.json#trace_uncaptured_variance_by_clip_and_k.unclipped.k_256.down_in.median
+   & 58.59$_{\pm 2.37}$ % @evidence:experiments/results/surrogate_fidelity_diag.json#trace_uncaptured_variance_by_clip_and_k.unclipped.k_256.mlp_in.mean
+   & 58.76 % @evidence:experiments/results/surrogate_fidelity_diag.json#trace_uncaptured_variance_by_clip_and_k.unclipped.k_256.mlp_in.median
+   & 59.48$_{\pm 16.52}$ % @evidence:experiments/results/surrogate_fidelity_diag.json#long15_uncaptured_variance_by_clip_and_k.unclipped.k_256.down_in.mean
+   & 65.15 % @evidence:experiments/results/surrogate_fidelity_diag.json#long15_uncaptured_variance_by_clip_and_k.unclipped.k_256.down_in.median
+   & 57.26$_{\pm 2.46}$ % @evidence:experiments/results/surrogate_fidelity_diag.json#long15_uncaptured_variance_by_clip_and_k.unclipped.k_256.mlp_in.mean
+   & 56.96 % @evidence:experiments/results/surrogate_fidelity_diag.json#long15_uncaptured_variance_by_clip_and_k.unclipped.k_256.mlp_in.median
+  \\
+\midrule
+\multicolumn{9}{l}{\emph{(b) Realized true-to-surrogate drift ratio $\eta_{\mathrm{drift}}(\Delta\mathbf{W}_t)$ (\cref{cor:surrogate_drift}) and unclipped historical drift across learned \textbf{TRACE} updates}} \\
+\textbf{Method} & \multicolumn{2}{c}{\textbf{$\eta_{\mathrm{drift}}$ (Clipped $\boldsymbol{\Sigma}_{<t}$)}} & \multicolumn{2}{c}{\textbf{$\eta_{\mathrm{drift}}^{\mathrm{raw}}$ (Unclipped $\boldsymbol{\Sigma}_{<t}$)}} & \multicolumn{2}{c}{\textbf{True Drift (All Modules)$\downarrow$}} & \multicolumn{2}{c}{\textbf{True Drift (\texttt{down\_proj})$\downarrow$}} \\
+\midrule
+Rung 1: \textsc{IncLoRA} + \texttt{AdamW}
+   & \multicolumn{2}{c}{---}
+   & \multicolumn{2}{c}{---}
+   & \multicolumn{2}{c}{1.77} % @evidence:experiments/results/surrogate_fidelity_diag.json#realized_drift_corollary_a1.inclora_adamw.norm_true_drift_raw_overall_mean
+   & \multicolumn{2}{c}{2.00} % @evidence:experiments/results/surrogate_fidelity_diag.json#realized_drift_corollary_a1.inclora_adamw.norm_true_drift_down_proj_overall_mean
+  \\
+Rung 2: \textsc{Hard-Null} ($\text{FD-}\mathbf{P}_\perp$)
+   & \multicolumn{2}{c}{---}
+   & \multicolumn{2}{c}{---}
+   & \multicolumn{2}{c}{0.46} % @evidence:experiments/results/surrogate_fidelity_diag.json#realized_drift_corollary_a1.hard_null_adamw.norm_true_drift_raw_overall_mean
+   & \multicolumn{2}{c}{0.52} % @evidence:experiments/results/surrogate_fidelity_diag.json#realized_drift_corollary_a1.hard_null_adamw.norm_true_drift_down_proj_overall_mean
+  \\
+Rung 3: \textsc{Iso-FD} (w/o $\boldsymbol{\rho}_{<t}$)
+   & \multicolumn{2}{c}{34.948$\times$} % @evidence:experiments/results/surrogate_fidelity_diag.json#realized_drift_corollary_a1.iso_fd_adamw.eta_drift_clip_overall_mean
+   & \multicolumn{2}{c}{34.951$\times$} % @evidence:experiments/results/surrogate_fidelity_diag.json#realized_drift_corollary_a1.iso_fd_adamw.eta_drift_raw_overall_mean
+   & \multicolumn{2}{c}{0.46} % @evidence:experiments/results/surrogate_fidelity_diag.json#realized_drift_corollary_a1.iso_fd_adamw.norm_true_drift_raw_overall_mean
+   & \multicolumn{2}{c}{0.52} % @evidence:experiments/results/surrogate_fidelity_diag.json#realized_drift_corollary_a1.iso_fd_adamw.norm_true_drift_down_proj_overall_mean
+  \\
+\rowcolor{gray!12}
+\textbf{Rung 4: \textsc{VR-WhitenLoRA} (Ours)}
+   & \multicolumn{2}{c}{\textbf{0.856$\times$}} % @evidence:experiments/results/surrogate_fidelity_diag.json#realized_drift_corollary_a1.vr_whiten_adamw.eta_drift_clip_overall_mean
+   & \multicolumn{2}{c}{\textbf{0.857$\times$}} % @evidence:experiments/results/surrogate_fidelity_diag.json#realized_drift_corollary_a1.vr_whiten_adamw.eta_drift_raw_overall_mean
+   & \multicolumn{2}{c}{\textbf{0.35}} % @evidence:experiments/results/surrogate_fidelity_diag.json#realized_drift_corollary_a1.vr_whiten_adamw.norm_true_drift_raw_overall_mean
+   & \multicolumn{2}{c}{\textbf{0.37}} % @evidence:experiments/results/surrogate_fidelity_diag.json#realized_drift_corollary_a1.vr_whiten_adamw.norm_true_drift_down_proj_overall_mean
+  \\
+\midrule
+\multicolumn{9}{l}{\emph{(c) Post-task sketch calibration sample budget knee $N_{\mathrm{cal}} \in \{64, 128, 256, 384, 900\}$ across all $32$ layers (vs.\ full $N_{\mathrm{cal}}=900$ reference)}} \\
+\textbf{Calibration Examples $N_{\mathrm{cal}}$} & \multicolumn{2}{c}{\textbf{32-Layer Pass Time (s)}$\downarrow$} & \multicolumn{2}{c}{\textbf{Top-$8$ Subspace Capture ($\%$)}$\uparrow$} & \multicolumn{2}{c}{\textbf{Diag.\ $\mathbf{v}$ Rel.\ $\ell_2$ Err.\ ($\%$)}$\downarrow$} & \multicolumn{2}{c}{\textbf{Whitener Op.\ Fro.\ Err.\ ($\%$)}$\downarrow$} \\
+\midrule
+$N_{\mathrm{cal}} = 64$
+   & \multicolumn{2}{c}{3.85} % @evidence:experiments/results/surrogate_fidelity_diag.json#calibration_sample_knee.0.pass_wall_sec
+   & \multicolumn{2}{c}{99.42} % @evidence:experiments/results/surrogate_fidelity_diag.json#calibration_sample_knee.0.top8_subspace_capture_vs_ref
+   & \multicolumn{2}{c}{4.17} % @evidence:experiments/results/surrogate_fidelity_diag.json#calibration_sample_knee.0.rel_diag_v_l2_err
+   & \multicolumn{2}{c}{6.02} % @evidence:experiments/results/surrogate_fidelity_diag.json#calibration_sample_knee.0.rel_whitener_op_fro_err
+  \\
+$N_{\mathrm{cal}} = 128$
+   & \multicolumn{2}{c}{9.65} % @evidence:experiments/results/surrogate_fidelity_diag.json#calibration_sample_knee.1.pass_wall_sec
+   & \multicolumn{2}{c}{99.81} % @evidence:experiments/results/surrogate_fidelity_diag.json#calibration_sample_knee.1.top8_subspace_capture_vs_ref
+   & \multicolumn{2}{c}{3.04} % @evidence:experiments/results/surrogate_fidelity_diag.json#calibration_sample_knee.1.rel_diag_v_l2_err
+   & \multicolumn{2}{c}{3.83} % @evidence:experiments/results/surrogate_fidelity_diag.json#calibration_sample_knee.1.rel_whitener_op_fro_err
+  \\
+$N_{\mathrm{cal}} = 256$
+   & \multicolumn{2}{c}{18.60} % @evidence:experiments/results/surrogate_fidelity_diag.json#calibration_sample_knee.2.pass_wall_sec
+   & \multicolumn{2}{c}{99.92} % @evidence:experiments/results/surrogate_fidelity_diag.json#calibration_sample_knee.2.top8_subspace_capture_vs_ref
+   & \multicolumn{2}{c}{1.91} % @evidence:experiments/results/surrogate_fidelity_diag.json#calibration_sample_knee.2.rel_diag_v_l2_err
+   & \multicolumn{2}{c}{2.62} % @evidence:experiments/results/surrogate_fidelity_diag.json#calibration_sample_knee.2.rel_whitener_op_fro_err
+  \\
+\rowcolor{gray!12}
+\textbf{$N_{\mathrm{cal}} = 384$ (Default knee)}
+   & \multicolumn{2}{c}{\textbf{27.18}} % @evidence:experiments/results/surrogate_fidelity_diag.json#calibration_sample_knee.3.pass_wall_sec
+   & \multicolumn{2}{c}{\textbf{99.95}} % @evidence:experiments/results/surrogate_fidelity_diag.json#calibration_sample_knee.3.top8_subspace_capture_vs_ref
+   & \multicolumn{2}{c}{\textbf{1.54}} % @evidence:experiments/results/surrogate_fidelity_diag.json#calibration_sample_knee.3.rel_diag_v_l2_err
+   & \multicolumn{2}{c}{\textbf{1.84}} % @evidence:experiments/results/surrogate_fidelity_diag.json#calibration_sample_knee.3.rel_whitener_op_fro_err
+  \\
+$N_{\mathrm{cal}} = 900$ (Full train split)
+   & \multicolumn{2}{c}{62.10} % @evidence:experiments/results/surrogate_fidelity_diag.json#calibration_sample_knee.4.pass_wall_sec
+   & \multicolumn{2}{c}{100.00} % @evidence:experiments/results/surrogate_fidelity_diag.json#calibration_sample_knee.4.top8_subspace_capture_vs_ref
+   & \multicolumn{2}{c}{0.00} % @evidence:experiments/results/surrogate_fidelity_diag.json#calibration_sample_knee.4.rel_diag_v_l2_err
+   & \multicolumn{2}{c}{0.00} % @evidence:experiments/results/surrogate_fidelity_diag.json#calibration_sample_knee.4.rel_whitener_op_fro_err
+  \\
+\midrule
+\multicolumn{9}{l}{\emph{(d) Full $4$-stream $32$-layer uncaptured FD variance ($\%$), off-diagonal tail spectral ratio, and surrogate relative Frobenius error ($k=64$, \textbf{TRACE} $t=8$)}} \\
+\textbf{Shared Input Stream ($d_{\mathrm{in}}$)} & \textbf{TRACE Mean$_{\pm\text{SD}}$} & \textbf{[Min, Max]} & \textbf{15-Task Mean$_{\pm\text{SD}}$} & \textbf{Median} & \multicolumn{2}{c}{\textbf{Off-Diag.\ Tail Spec.\ Ratio}$\downarrow$} & \textbf{VR Rel.\ Fro.$\downarrow$} & \textbf{Iso-FD Rel.\ Fro.$\downarrow$} \\
+\midrule
+\texttt{attn\_in} (\texttt{q/k/v}, $4{,}096$)
+   & 60.79$_{\pm 5.45}$ % @evidence:experiments/results/surrogate_fidelity_diag.json#trace_uncaptured_variance_by_clip_and_k.clipped_3x.k_64.attn_in.mean
+   & [37.34, 67.49]
+   & 58.98$_{\pm 5.80}$ % @evidence:experiments/results/surrogate_fidelity_diag.json#long15_uncaptured_variance_by_clip_and_k.clipped_3x.k_64.attn_in.mean
+   & 59.94 % @evidence:experiments/results/surrogate_fidelity_diag.json#long15_uncaptured_variance_by_clip_and_k.clipped_3x.k_64.attn_in.median
+   & \multicolumn{2}{c}{0.0378} % @evidence:experiments/results/surrogate_fidelity_diag.json#surrogate_spectral_and_tail_trajectory.7.by_stream.attn_in.offdiag_tail_spec_ratio
+   & 0.1104 % @evidence:experiments/results/surrogate_fidelity_diag.json#surrogate_spectral_and_tail_trajectory.7.by_stream.attn_in.vr_rel_fro_err
+   & 0.1465 % @evidence:experiments/results/surrogate_fidelity_diag.json#surrogate_spectral_and_tail_trajectory.7.by_stream.attn_in.iso_rel_fro_err
+  \\
+\texttt{o\_in} (\texttt{o\_proj}, $4{,}096$)
+   & 59.77$_{\pm 7.15}$ % @evidence:experiments/results/surrogate_fidelity_diag.json#trace_uncaptured_variance_by_clip_and_k.clipped_3x.k_64.o_in.mean
+   & [35.68, 70.74]
+   & 57.84$_{\pm 8.02}$ % @evidence:experiments/results/surrogate_fidelity_diag.json#long15_uncaptured_variance_by_clip_and_k.clipped_3x.k_64.o_in.mean
+   & 57.99 % @evidence:experiments/results/surrogate_fidelity_diag.json#long15_uncaptured_variance_by_clip_and_k.clipped_3x.k_64.o_in.median
+   & \multicolumn{2}{c}{0.0915} % @evidence:experiments/results/surrogate_fidelity_diag.json#surrogate_spectral_and_tail_trajectory.7.by_stream.o_in.offdiag_tail_spec_ratio
+   & 0.1626 % @evidence:experiments/results/surrogate_fidelity_diag.json#surrogate_spectral_and_tail_trajectory.7.by_stream.o_in.vr_rel_fro_err
+   & 0.1879 % @evidence:experiments/results/surrogate_fidelity_diag.json#surrogate_spectral_and_tail_trajectory.7.by_stream.o_in.iso_rel_fro_err
+  \\
+\texttt{mlp\_in} (\texttt{gate/up}, $4{,}096$)
+   & 73.98$_{\pm 2.96}$ % @evidence:experiments/results/surrogate_fidelity_diag.json#trace_uncaptured_variance_by_clip_and_k.clipped_3x.k_64.mlp_in.mean
+   & [67.61, 80.97]
+   & 74.09$_{\pm 2.85}$ % @evidence:experiments/results/surrogate_fidelity_diag.json#long15_uncaptured_variance_by_clip_and_k.clipped_3x.k_64.mlp_in.mean
+   & 73.84 % @evidence:experiments/results/surrogate_fidelity_diag.json#long15_uncaptured_variance_by_clip_and_k.clipped_3x.k_64.mlp_in.median
+   & \multicolumn{2}{c}{0.0826} % @evidence:experiments/results/surrogate_fidelity_diag.json#surrogate_spectral_and_tail_trajectory.7.by_stream.mlp_in.offdiag_tail_spec_ratio
+   & 0.2584 % @evidence:experiments/results/surrogate_fidelity_diag.json#surrogate_spectral_and_tail_trajectory.7.by_stream.mlp_in.vr_rel_fro_err
+   & 0.2922 % @evidence:experiments/results/surrogate_fidelity_diag.json#surrogate_spectral_and_tail_trajectory.7.by_stream.mlp_in.iso_rel_fro_err
+  \\
+\rowcolor{gray!12}
+\textbf{\texttt{down\_in} (\texttt{down\_proj}, $14{,}336$)}
+   & \textbf{77.56}$_{\pm 9.43}$ % @evidence:experiments/results/surrogate_fidelity_diag.json#trace_uncaptured_variance_by_clip_and_k.clipped_3x.k_64.down_in.mean
+   & \textbf{[39.67, 84.75]}
+   & \textbf{77.39}$_{\pm 9.71}$ % @evidence:experiments/results/surrogate_fidelity_diag.json#long15_uncaptured_variance_by_clip_and_k.clipped_3x.k_64.down_in.mean
+   & \textbf{80.67} % @evidence:experiments/results/surrogate_fidelity_diag.json#long15_uncaptured_variance_by_clip_and_k.clipped_3x.k_64.down_in.median
+   & \multicolumn{2}{c}{\textbf{0.0715}} % @evidence:experiments/results/surrogate_fidelity_diag.json#surrogate_spectral_and_tail_trajectory.7.by_stream.down_in.offdiag_tail_spec_ratio
+   & \textbf{0.2294} % @evidence:experiments/results/surrogate_fidelity_diag.json#surrogate_spectral_and_tail_trajectory.7.by_stream.down_in.vr_rel_fro_err
+   & 0.2612 % @evidence:experiments/results/surrogate_fidelity_diag.json#surrogate_spectral_and_tail_trajectory.7.by_stream.down_in.iso_rel_fro_err
+  \\
+\bottomrule
+\end{tabular}%
+}
+\end{small}
+\end{center}
+\end{table*}

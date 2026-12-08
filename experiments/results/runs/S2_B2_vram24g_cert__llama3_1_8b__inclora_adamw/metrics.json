@@ -1,0 +1,15 @@
+{
+  "method": "inclora_adamw",
+  "oom_under_24gb": 0.0,
+  "persistent_state_mb": 0.0,
+  "peak_vram_24g_cap_gb": 15.533,
+  "train_step_ms_median": 8155.35,
+  "sketch_update_sec": 0.0,
+  "thin_svd_ms_total": 0.0,
+  "thin_svd_gflops_total": 0.0,
+  "base_infer_tok_per_s": 283.88,
+  "merged_infer_tok_per_s": 282.47,
+  "infer_overhead_pct": 0.5,
+  "isolated_proc_step_ms_median": 8226.45,
+  "timing_protocol": "4x5_round_robin_interleaved_24gb_cap"
+}

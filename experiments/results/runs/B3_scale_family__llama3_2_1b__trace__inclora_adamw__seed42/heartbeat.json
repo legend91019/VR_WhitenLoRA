@@ -1,0 +1,14 @@
+{
+  "updated_at_utc": "2026-12-01T09:12:52.683570+00:00",
+  "out_dir": "B3_scale_family__llama3_2_1b__trace__inclora_adamw__seed42",
+  "vram_alloc_gb": 2.38,
+  "vram_peak_gb": 17.18,
+  "disk_free_gb": 560.77,
+  "phase": "task_eval_done",
+  "method": "inclora_adamw",
+  "completed_task": "8/8 (20Minuten)",
+  "diag_plasticity_score": 69.0491,
+  "avg_acc_so_far": 47.73,
+  "latest_mmlu_mini": 44.5175,
+  "last_task_dW_fro": 7.18888
+}

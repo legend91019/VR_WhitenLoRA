@@ -1,0 +1,14 @@
+{
+  "updated_at_utc": "2026-11-30T01:18:09.543275+00:00",
+  "out_dir": "B2_trace_gen_8b__llama3_1_8b__trace__loraplus_adamw__seed42",
+  "vram_alloc_gb": 15.21,
+  "vram_peak_gb": 40.68,
+  "disk_free_gb": 549.68,
+  "phase": "task_eval_done",
+  "method": "loraplus_adamw",
+  "completed_task": "8/8 (20Minuten)",
+  "diag_plasticity_score": 69.3224,
+  "avg_acc_so_far": 58.17,
+  "latest_mmlu_mini": null,
+  "last_task_dW_fro": 43.32127
+}

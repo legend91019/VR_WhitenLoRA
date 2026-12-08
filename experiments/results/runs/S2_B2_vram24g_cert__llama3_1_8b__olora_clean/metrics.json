@@ -1,0 +1,15 @@
+{
+  "method": "olora_clean",
+  "oom_under_24gb": 0.0,
+  "persistent_state_mb": 304.0,
+  "peak_vram_24g_cap_gb": 15.582,
+  "train_step_ms_median": 8374.23,
+  "sketch_update_sec": 0.0,
+  "thin_svd_ms_total": 0.0,
+  "thin_svd_gflops_total": 0.0,
+  "base_infer_tok_per_s": 293.68,
+  "merged_infer_tok_per_s": 289.01,
+  "infer_overhead_pct": 1.59,
+  "isolated_proc_step_ms_median": 8300.01,
+  "timing_protocol": "4x5_round_robin_interleaved_24gb_cap"
+}

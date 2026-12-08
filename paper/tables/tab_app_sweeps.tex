@@ -1,0 +1,204 @@
+\begin{table*}[t]
+\caption{Adapter rank $r$ capacity scaling and Frequent-Directions sketch rank $k$ sensitivity on \texttt{Llama-3.1-8B-Instruct} (\textbf{15-Task Order 4}). At $r=32$ (fixed $\alpha/r=2$, shared LR), unconstrained \textsc{IncLoRA} degrades across both plasticity and forgetting ($\text{AA}\!:\! 82.27\% \to 78.22\%$, $\text{LA}\!:\! 82.36\% \to 78.73\%$, $\text{Fgt}\!:\! 0.90\% \to 2.56\%$), whereas \textsc{VR-WhitenLoRA} scales steadily across $r=8\to 32$ to $82.28\%$ ($+4.06$\,pp lead at $r=32$, $\text{BWT}=+2.62\%$, $\text{Fgt}=0.44\%$).}
+\label{tab:app_sweeps}
+\vskip 0.06in
+\begin{center}
+\begin{small}
+\setlength{\tabcolsep}{4.8pt}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{l r cccc cc}
+\toprule
+\textbf{Sweep Setting} & \textbf{State (MiB)} & \textbf{AA}$\uparrow$ & \textbf{LA}$\uparrow$ & \textbf{BWT}$\uparrow$ & \textbf{Fgt}$\downarrow$ & $\|\Delta\mathbf{W}_t\|_F$ & $\mathrm{erank}_2(\Delta\mathbf{W}_t)$ \\
+\midrule
+\multicolumn{8}{l}{\emph{(a) Adapter rank $r \in \{4, 8, 16, 32\}$ capacity scaling at fixed $\alpha/r = 2, k = 64$}} \\
+\textsc{IncLoRA} + \texttt{AdamW} ($r=4$)
+   & 0.0 % @evidence:experiments/results/summary_tables.json#sweeps.llama3_1_8b__long15__inclora_adamw__const__r4__k64__b0p05.persistent_state_mb
+   & 80.65 % @evidence:experiments/results/summary_tables.json#sweeps.llama3_1_8b__long15__inclora_adamw__const__r4__k64__b0p05.AA_mean
+   & 80.08 % @evidence:experiments/results/summary_tables.json#sweeps.llama3_1_8b__long15__inclora_adamw__const__r4__k64__b0p05.LA_mean
+   & +0.61 % @evidence:experiments/results/summary_tables.json#sweeps.llama3_1_8b__long15__inclora_adamw__const__r4__k64__b0p05.BWT_mean
+   & 1.67 % @evidence:experiments/results/summary_tables.json#sweeps.llama3_1_8b__long15__inclora_adamw__const__r4__k64__b0p05.Fgt_mean
+   & 2.24 % @evidence:experiments/results/summary_tables.json#sweeps.llama3_1_8b__long15__inclora_adamw__const__r4__k64__b0p05.mean_global_dW_fro_mean
+   & 2.81 % @evidence:experiments/results/summary_tables.json#sweeps.llama3_1_8b__long15__inclora_adamw__const__r4__k64__b0p05.mean_erank_renyi2_mean
+  \\
+\textsc{VR-WhitenLoRA} ($r=4$)
+   & 211.2 % @evidence:experiments/results/summary_tables.json#sweeps.llama3_1_8b__long15__vr_whiten_adamw__const__r4__k64__b0p05.persistent_state_mb
+   & 80.77 % @evidence:experiments/results/summary_tables.json#sweeps.llama3_1_8b__long15__vr_whiten_adamw__const__r4__k64__b0p05.AA_mean
+   & 79.56 % @evidence:experiments/results/summary_tables.json#sweeps.llama3_1_8b__long15__vr_whiten_adamw__const__r4__k64__b0p05.LA_mean
+   & +1.29 % @evidence:experiments/results/summary_tables.json#sweeps.llama3_1_8b__long15__vr_whiten_adamw__const__r4__k64__b0p05.BWT_mean
+   & 0.57 % @evidence:experiments/results/summary_tables.json#sweeps.llama3_1_8b__long15__vr_whiten_adamw__const__r4__k64__b0p05.Fgt_mean
+   & 2.55 % @evidence:experiments/results/summary_tables.json#sweeps.llama3_1_8b__long15__vr_whiten_adamw__const__r4__k64__b0p05.mean_global_dW_fro_mean
+   & 2.91 % @evidence:experiments/results/summary_tables.json#sweeps.llama3_1_8b__long15__vr_whiten_adamw__const__r4__k64__b0p05.mean_erank_renyi2_mean
+  \\
+\textsc{IncLoRA} + \texttt{AdamW} ($r=8$)
+   & 0.0 % @evidence:experiments/results/summary_tables.json#aggregates.llama3_1_8b__long15__inclora_adamw.persistent_state_mb
+   & 81.43 % @evidence:experiments/results/summary_tables.json#by_order.llama3_1_8b__long15__inclora_adamw__order_4.AA
+   & 81.52 % @evidence:experiments/results/summary_tables.json#by_order.llama3_1_8b__long15__inclora_adamw__order_4.LA
+   & -0.10 % @evidence:experiments/results/summary_tables.json#by_order.llama3_1_8b__long15__inclora_adamw__order_4.BWT
+   & 1.52 % @evidence:experiments/results/summary_tables.json#by_order.llama3_1_8b__long15__inclora_adamw__order_4.Fgt
+   & 2.80 % @evidence:experiments/results/summary_tables.json#by_order.llama3_1_8b__long15__inclora_adamw__order_4.mean_global_dW_fro
+   & 4.27 % @evidence:experiments/results/summary_tables.json#by_order.llama3_1_8b__long15__inclora_adamw__order_4.mean_erank_renyi2
+  \\
+\textsc{VR-WhitenLoRA} ($r=8$, default)
+   & 211.2 % @evidence:experiments/results/summary_tables.json#aggregates.llama3_1_8b__long15__vr_whiten_adamw.persistent_state_mb
+   & 80.30 % @evidence:experiments/results/summary_tables.json#by_order.llama3_1_8b__long15__vr_whiten_adamw__order_4.AA
+   & 79.01 % @evidence:experiments/results/summary_tables.json#by_order.llama3_1_8b__long15__vr_whiten_adamw__order_4.LA
+   & +1.38 % @evidence:experiments/results/summary_tables.json#by_order.llama3_1_8b__long15__vr_whiten_adamw__order_4.BWT
+   & 0.36 % @evidence:experiments/results/summary_tables.json#by_order.llama3_1_8b__long15__vr_whiten_adamw__order_4.Fgt
+   & 3.22 % @evidence:experiments/results/summary_tables.json#by_order.llama3_1_8b__long15__vr_whiten_adamw__order_4.mean_global_dW_fro
+   & 4.61 % @evidence:experiments/results/summary_tables.json#by_order.llama3_1_8b__long15__vr_whiten_adamw__order_4.mean_erank_renyi2
+  \\
+\textsc{IncLoRA} + \texttt{AdamW} ($r=16$)
+   & 0.0 % @evidence:experiments/results/summary_tables.json#sweeps.llama3_1_8b__long15__inclora_adamw__const__r16__k64__b0p05.persistent_state_mb
+   & 82.27 % @evidence:experiments/results/summary_tables.json#sweeps.llama3_1_8b__long15__inclora_adamw__const__r16__k64__b0p05.AA_mean
+   & 82.36 % @evidence:experiments/results/summary_tables.json#sweeps.llama3_1_8b__long15__inclora_adamw__const__r16__k64__b0p05.LA_mean
+   & -0.10 % @evidence:experiments/results/summary_tables.json#sweeps.llama3_1_8b__long15__inclora_adamw__const__r16__k64__b0p05.BWT_mean
+   & 0.90 % @evidence:experiments/results/summary_tables.json#sweeps.llama3_1_8b__long15__inclora_adamw__const__r16__k64__b0p05.Fgt_mean
+   & 3.76 % @evidence:experiments/results/summary_tables.json#sweeps.llama3_1_8b__long15__inclora_adamw__const__r16__k64__b0p05.mean_global_dW_fro_mean
+   & 5.96 % @evidence:experiments/results/summary_tables.json#sweeps.llama3_1_8b__long15__inclora_adamw__const__r16__k64__b0p05.mean_erank_renyi2_mean
+  \\
+\textsc{VR-WhitenLoRA} ($r=16$)
+   & 211.2 % @evidence:experiments/results/summary_tables.json#sweeps.llama3_1_8b__long15__vr_whiten_adamw__const__r16__k64__b0p05.persistent_state_mb
+   & 81.21 % @evidence:experiments/results/summary_tables.json#sweeps.llama3_1_8b__long15__vr_whiten_adamw__const__r16__k64__b0p05.AA_mean
+   & 80.85 % @evidence:experiments/results/summary_tables.json#sweeps.llama3_1_8b__long15__vr_whiten_adamw__const__r16__k64__b0p05.LA_mean
+   & +0.39 % @evidence:experiments/results/summary_tables.json#sweeps.llama3_1_8b__long15__vr_whiten_adamw__const__r16__k64__b0p05.BWT_mean
+   & 0.87 % @evidence:experiments/results/summary_tables.json#sweeps.llama3_1_8b__long15__vr_whiten_adamw__const__r16__k64__b0p05.Fgt_mean
+   & 4.01 % @evidence:experiments/results/summary_tables.json#sweeps.llama3_1_8b__long15__vr_whiten_adamw__const__r16__k64__b0p05.mean_global_dW_fro_mean
+   & 7.07 % @evidence:experiments/results/summary_tables.json#sweeps.llama3_1_8b__long15__vr_whiten_adamw__const__r16__k64__b0p05.mean_erank_renyi2_mean
+  \\
+\textsc{IncLoRA} + \texttt{AdamW} ($r=32$)
+   & 0.0 % @evidence:experiments/results/summary_tables.json#sweeps.llama3_1_8b__long15__inclora_adamw__const__r32__k64__b0p05.persistent_state_mb
+   & 78.22 % @evidence:experiments/results/summary_tables.json#sweeps.llama3_1_8b__long15__inclora_adamw__const__r32__k64__b0p05.AA_mean
+   & 78.73 % @evidence:experiments/results/summary_tables.json#sweeps.llama3_1_8b__long15__inclora_adamw__const__r32__k64__b0p05.LA_mean
+   & -0.55 % @evidence:experiments/results/summary_tables.json#sweeps.llama3_1_8b__long15__inclora_adamw__const__r32__k64__b0p05.BWT_mean
+   & 2.56 % @evidence:experiments/results/summary_tables.json#sweeps.llama3_1_8b__long15__inclora_adamw__const__r32__k64__b0p05.Fgt_mean
+   & 5.16 % @evidence:experiments/results/summary_tables.json#sweeps.llama3_1_8b__long15__inclora_adamw__const__r32__k64__b0p05.mean_global_dW_fro_mean
+   & 7.46 % @evidence:experiments/results/summary_tables.json#sweeps.llama3_1_8b__long15__inclora_adamw__const__r32__k64__b0p05.mean_erank_renyi2_mean
+  \\
+\rowcolor{gray!12}
+\textbf{\textsc{VR-WhitenLoRA} ($r=32$)}
+   & 211.2 % @evidence:experiments/results/summary_tables.json#sweeps.llama3_1_8b__long15__vr_whiten_adamw__const__r32__k64__b0p05.persistent_state_mb
+   & \textbf{82.28} % @evidence:experiments/results/summary_tables.json#sweeps.llama3_1_8b__long15__vr_whiten_adamw__const__r32__k64__b0p05.AA_mean
+   & 79.84 % @evidence:experiments/results/summary_tables.json#sweeps.llama3_1_8b__long15__vr_whiten_adamw__const__r32__k64__b0p05.LA_mean
+   & \textbf{+2.62} % @evidence:experiments/results/summary_tables.json#sweeps.llama3_1_8b__long15__vr_whiten_adamw__const__r32__k64__b0p05.BWT_mean
+   & \textbf{0.44} % @evidence:experiments/results/summary_tables.json#sweeps.llama3_1_8b__long15__vr_whiten_adamw__const__r32__k64__b0p05.Fgt_mean
+   & 5.43 % @evidence:experiments/results/summary_tables.json#sweeps.llama3_1_8b__long15__vr_whiten_adamw__const__r32__k64__b0p05.mean_global_dW_fro_mean
+   & 10.07 % @evidence:experiments/results/summary_tables.json#sweeps.llama3_1_8b__long15__vr_whiten_adamw__const__r32__k64__b0p05.mean_erank_renyi2_mean
+  \\
+\midrule
+\multicolumn{8}{l}{\emph{(b) Sketch rank $k \in \{16, 32, 64, 128, 256\}$ sensitivity at fixed $r = 8, \beta_0 = 0.05$}} \\
+\textsc{VR-WhitenLoRA} ($k=16$)
+   & 55.2 % @evidence:experiments/results/summary_tables.json#sweeps.llama3_1_8b__long15__vr_whiten_adamw__const__r8__k16__b0p05.persistent_state_mb
+   & 80.32 % @evidence:experiments/results/summary_tables.json#sweeps.llama3_1_8b__long15__vr_whiten_adamw__const__r8__k16__b0p05.AA_mean
+   & 80.10 % @evidence:experiments/results/summary_tables.json#sweeps.llama3_1_8b__long15__vr_whiten_adamw__const__r8__k16__b0p05.LA_mean
+   & +0.23 % @evidence:experiments/results/summary_tables.json#sweeps.llama3_1_8b__long15__vr_whiten_adamw__const__r8__k16__b0p05.BWT_mean
+   & 1.03 % @evidence:experiments/results/summary_tables.json#sweeps.llama3_1_8b__long15__vr_whiten_adamw__const__r8__k16__b0p05.Fgt_mean
+   & 3.11 % @evidence:experiments/results/summary_tables.json#sweeps.llama3_1_8b__long15__vr_whiten_adamw__const__r8__k16__b0p05.mean_global_dW_fro_mean
+   & 4.64 % @evidence:experiments/results/summary_tables.json#sweeps.llama3_1_8b__long15__vr_whiten_adamw__const__r8__k16__b0p05.mean_erank_renyi2_mean
+  \\
+\textsc{VR-WhitenLoRA} ($k=32$)
+   & 107.2 % @evidence:experiments/results/summary_tables.json#sweeps.llama3_1_8b__long15__vr_whiten_adamw__const__r8__k32__b0p05.persistent_state_mb
+   & 79.52 % @evidence:experiments/results/summary_tables.json#sweeps.llama3_1_8b__long15__vr_whiten_adamw__const__r8__k32__b0p05.AA_mean
+   & 79.61 % @evidence:experiments/results/summary_tables.json#sweeps.llama3_1_8b__long15__vr_whiten_adamw__const__r8__k32__b0p05.LA_mean
+   & -0.09 % @evidence:experiments/results/summary_tables.json#sweeps.llama3_1_8b__long15__vr_whiten_adamw__const__r8__k32__b0p05.BWT_mean
+   & 1.09 % @evidence:experiments/results/summary_tables.json#sweeps.llama3_1_8b__long15__vr_whiten_adamw__const__r8__k32__b0p05.Fgt_mean
+   & 3.16 % @evidence:experiments/results/summary_tables.json#sweeps.llama3_1_8b__long15__vr_whiten_adamw__const__r8__k32__b0p05.mean_global_dW_fro_mean
+   & 4.64 % @evidence:experiments/results/summary_tables.json#sweeps.llama3_1_8b__long15__vr_whiten_adamw__const__r8__k32__b0p05.mean_erank_renyi2_mean
+  \\
+\textsc{VR-WhitenLoRA} ($k=64$, default)
+   & 211.2 % @evidence:experiments/results/summary_tables.json#aggregates.llama3_1_8b__long15__vr_whiten_adamw.persistent_state_mb
+   & 80.30 % @evidence:experiments/results/summary_tables.json#by_order.llama3_1_8b__long15__vr_whiten_adamw__order_4.AA
+   & 79.01 % @evidence:experiments/results/summary_tables.json#by_order.llama3_1_8b__long15__vr_whiten_adamw__order_4.LA
+   & +1.38 % @evidence:experiments/results/summary_tables.json#by_order.llama3_1_8b__long15__vr_whiten_adamw__order_4.BWT
+   & 0.36 % @evidence:experiments/results/summary_tables.json#by_order.llama3_1_8b__long15__vr_whiten_adamw__order_4.Fgt
+   & 3.22 % @evidence:experiments/results/summary_tables.json#by_order.llama3_1_8b__long15__vr_whiten_adamw__order_4.mean_global_dW_fro
+   & 4.61 % @evidence:experiments/results/summary_tables.json#by_order.llama3_1_8b__long15__vr_whiten_adamw__order_4.mean_erank_renyi2
+  \\
+\textsc{VR-WhitenLoRA} ($k=128$)
+   & 419.2 % @evidence:experiments/results/summary_tables.json#sweeps.llama3_1_8b__long15__vr_whiten_adamw__const__r8__k128__b0p05.persistent_state_mb
+   & 80.47 % @evidence:experiments/results/summary_tables.json#sweeps.llama3_1_8b__long15__vr_whiten_adamw__const__r8__k128__b0p05.AA_mean
+   & 79.20 % @evidence:experiments/results/summary_tables.json#sweeps.llama3_1_8b__long15__vr_whiten_adamw__const__r8__k128__b0p05.LA_mean
+   & +1.36 % @evidence:experiments/results/summary_tables.json#sweeps.llama3_1_8b__long15__vr_whiten_adamw__const__r8__k128__b0p05.BWT_mean
+   & 0.23 % @evidence:experiments/results/summary_tables.json#sweeps.llama3_1_8b__long15__vr_whiten_adamw__const__r8__k128__b0p05.Fgt_mean
+   & 3.26 % @evidence:experiments/results/summary_tables.json#sweeps.llama3_1_8b__long15__vr_whiten_adamw__const__r8__k128__b0p05.mean_global_dW_fro_mean
+   & 4.57 % @evidence:experiments/results/summary_tables.json#sweeps.llama3_1_8b__long15__vr_whiten_adamw__const__r8__k128__b0p05.mean_erank_renyi2_mean
+  \\
+\textsc{VR-WhitenLoRA} ($k=256$)
+   & 835.2 % @evidence:experiments/results/summary_tables.json#sweeps.llama3_1_8b__long15__vr_whiten_adamw__const__r8__k256__b0p05.persistent_state_mb
+   & 80.96 % @evidence:experiments/results/summary_tables.json#sweeps.llama3_1_8b__long15__vr_whiten_adamw__const__r8__k256__b0p05.AA_mean
+   & 79.49 % @evidence:experiments/results/summary_tables.json#sweeps.llama3_1_8b__long15__vr_whiten_adamw__const__r8__k256__b0p05.LA_mean
+   & +1.57 % @evidence:experiments/results/summary_tables.json#sweeps.llama3_1_8b__long15__vr_whiten_adamw__const__r8__k256__b0p05.BWT_mean
+   & 0.34 % @evidence:experiments/results/summary_tables.json#sweeps.llama3_1_8b__long15__vr_whiten_adamw__const__r8__k256__b0p05.Fgt_mean
+   & 3.27 % @evidence:experiments/results/summary_tables.json#sweeps.llama3_1_8b__long15__vr_whiten_adamw__const__r8__k256__b0p05.mean_global_dW_fro_mean
+   & 4.56 % @evidence:experiments/results/summary_tables.json#sweeps.llama3_1_8b__long15__vr_whiten_adamw__const__r8__k256__b0p05.mean_erank_renyi2_mean
+  \\
+\midrule
+\multicolumn{8}{l}{\emph{(c) Auxiliary schedule, RFD floor, and soft-clipping ablations (15-Task Order~4 / O4--O6 or canonical 8-Task TRACE)}} \\
+\textsc{IncLoRA} + \texttt{Muon} ($1/\sqrt{t}$ decay, \textbf{15-Task O4--O6})
+   & 0.0 % @evidence:experiments/results/summary_tables.json#sweeps.llama3_1_8b__long15__inclora_muon__tdecay__r8__k64__b0p05.persistent_state_mb
+   & 78.76$_{\pm 0.60}$ % @evidence:experiments/results/summary_tables.json#sweeps.llama3_1_8b__long15__inclora_muon__tdecay__r8__k64__b0p05.AA_mean
+   & 77.88$_{\pm 1.65}$ % @evidence:experiments/results/summary_tables.json#sweeps.llama3_1_8b__long15__inclora_muon__tdecay__r8__k64__b0p05.LA_mean
+   & +0.95$_{\pm 1.37}$ % @evidence:experiments/results/summary_tables.json#sweeps.llama3_1_8b__long15__inclora_muon__tdecay__r8__k64__b0p05.BWT_mean
+   & 0.76$_{\pm 0.36}$ % @evidence:experiments/results/summary_tables.json#sweeps.llama3_1_8b__long15__inclora_muon__tdecay__r8__k64__b0p05.Fgt_mean
+   & 1.05$_{\pm 0.01}$ % @evidence:experiments/results/summary_tables.json#sweeps.llama3_1_8b__long15__inclora_muon__tdecay__r8__k64__b0p05.mean_global_dW_fro_mean
+   & 7.07$_{\pm 0.08}$ % @evidence:experiments/results/summary_tables.json#sweeps.llama3_1_8b__long15__inclora_muon__tdecay__r8__k64__b0p05.mean_erank_renyi2_mean
+  \\
+\textsc{VR-WhitenLoRA} (Adaptive RFD floor; \citealp{luo2017online}, \textbf{15-Task O4})
+   & 211.2 % @evidence:experiments/results/summary_tables.json#sweeps.llama3_1_8b__long15__vr_rfd_adamw__const__r8__k64__b0p05.persistent_state_mb
+   & 80.30 % @evidence:experiments/results/summary_tables.json#sweeps.llama3_1_8b__long15__vr_rfd_adamw__const__r8__k64__b0p05.AA_mean
+   & 80.10 % @evidence:experiments/results/summary_tables.json#sweeps.llama3_1_8b__long15__vr_rfd_adamw__const__r8__k64__b0p05.LA_mean
+   & +0.22 % @evidence:experiments/results/summary_tables.json#sweeps.llama3_1_8b__long15__vr_rfd_adamw__const__r8__k64__b0p05.BWT_mean
+   & 1.09 % @evidence:experiments/results/summary_tables.json#sweeps.llama3_1_8b__long15__vr_rfd_adamw__const__r8__k64__b0p05.Fgt_mean
+   & 3.03 % @evidence:experiments/results/summary_tables.json#sweeps.llama3_1_8b__long15__vr_rfd_adamw__const__r8__k64__b0p05.mean_global_dW_fro_mean
+   & 4.62 % @evidence:experiments/results/summary_tables.json#sweeps.llama3_1_8b__long15__vr_rfd_adamw__const__r8__k64__b0p05.mean_erank_renyi2_mean
+  \\
+\textsc{VR-WhitenLoRA} (Adaptive RFD floor; \citealp{luo2017online}, \textbf{TRACE}; \textbf{GSM8K} $53.80\%$)
+   & 211.2 % @evidence:experiments/results/summary_tables.json#sweeps.llama3_1_8b__trace__vr_rfd_adamw__const__r8__k64__b0p05.persistent_state_mb
+   & 66.18 % @evidence:experiments/results/summary_tables.json#sweeps.llama3_1_8b__trace__vr_rfd_adamw__const__r8__k64__b0p05.OP_mean
+   & 66.05 % @evidence:experiments/results/summary_tables.json#sweeps.llama3_1_8b__trace__vr_rfd_adamw__const__r8__k64__b0p05.LA_mean
+   & +0.15 % @evidence:experiments/results/summary_tables.json#sweeps.llama3_1_8b__trace__vr_rfd_adamw__const__r8__k64__b0p05.BWT_mean
+   & 0.38 % @evidence:experiments/results/summary_tables.json#sweeps.llama3_1_8b__trace__vr_rfd_adamw__const__r8__k64__b0p05.Fgt_mean
+   & 5.46 % @evidence:experiments/results/summary_tables.json#sweeps.llama3_1_8b__trace__vr_rfd_adamw__const__r8__k64__b0p05.mean_global_dW_fro_mean
+   & 4.39 % @evidence:experiments/results/summary_tables.json#sweeps.llama3_1_8b__trace__vr_rfd_adamw__const__r8__k64__b0p05.mean_erank_renyi2_mean
+  \\
+\textsc{VR-WhitenLoRA} (Pos-0 \texttt{<bos>} unclipped, \textbf{15-Task O4})
+   & 211.2 % @evidence:experiments/results/summary_tables.json#sweeps.llama3_1_8b__long15__vr_whiten_bos_unclipped__const__r8__k64__b0p05.persistent_state_mb
+   & 80.26 % @evidence:experiments/results/summary_tables.json#sweeps.llama3_1_8b__long15__vr_whiten_bos_unclipped__const__r8__k64__b0p05.AA_mean
+   & 78.78 % @evidence:experiments/results/summary_tables.json#sweeps.llama3_1_8b__long15__vr_whiten_bos_unclipped__const__r8__k64__b0p05.LA_mean
+   & +1.59 % @evidence:experiments/results/summary_tables.json#sweeps.llama3_1_8b__long15__vr_whiten_bos_unclipped__const__r8__k64__b0p05.BWT_mean
+   & 0.21 % @evidence:experiments/results/summary_tables.json#sweeps.llama3_1_8b__long15__vr_whiten_bos_unclipped__const__r8__k64__b0p05.Fgt_mean
+   & 3.22 % @evidence:experiments/results/summary_tables.json#sweeps.llama3_1_8b__long15__vr_whiten_bos_unclipped__const__r8__k64__b0p05.mean_global_dW_fro_mean
+   & 4.62 % @evidence:experiments/results/summary_tables.json#sweeps.llama3_1_8b__long15__vr_whiten_bos_unclipped__const__r8__k64__b0p05.mean_erank_renyi2_mean
+  \\
+\textsc{VR-WhitenLoRA} (Pos-0 \texttt{<bos>} unclipped, \textbf{TRACE}; \textbf{GSM8K} $65.80\%$)
+   & 211.2 % @evidence:experiments/results/summary_tables.json#sweeps.llama3_1_8b__trace__vr_whiten_bos_unclipped__const__r8__k64__b0p05.persistent_state_mb
+   & 66.26 % @evidence:experiments/results/summary_tables.json#sweeps.llama3_1_8b__trace__vr_whiten_bos_unclipped__const__r8__k64__b0p05.OP_mean
+   & 66.61 % @evidence:experiments/results/summary_tables.json#sweeps.llama3_1_8b__trace__vr_whiten_bos_unclipped__const__r8__k64__b0p05.LA_mean
+   & -0.40 % @evidence:experiments/results/summary_tables.json#sweeps.llama3_1_8b__trace__vr_whiten_bos_unclipped__const__r8__k64__b0p05.BWT_mean
+   & 0.59 % @evidence:experiments/results/summary_tables.json#sweeps.llama3_1_8b__trace__vr_whiten_bos_unclipped__const__r8__k64__b0p05.Fgt_mean
+   & 5.60 % @evidence:experiments/results/summary_tables.json#sweeps.llama3_1_8b__trace__vr_whiten_bos_unclipped__const__r8__k64__b0p05.mean_global_dW_fro_mean
+   & 4.34 % @evidence:experiments/results/summary_tables.json#sweeps.llama3_1_8b__trace__vr_whiten_bos_unclipped__const__r8__k64__b0p05.mean_erank_renyi2_mean
+  \\
+\textsc{VR-WhitenLoRA} ($c_{\mathrm{clip}}=1.5$, \textbf{TRACE}; \textbf{GSM8K} $66.40\%$)
+   & 211.2 % @evidence:experiments/results/summary_tables.json#sweeps.llama3_1_8b__trace__vr_whiten_adamw__const__r8__k64__b0p05__c1p5.persistent_state_mb
+   & 66.47 % @evidence:experiments/results/summary_tables.json#sweeps.llama3_1_8b__trace__vr_whiten_adamw__const__r8__k64__b0p05__c1p5.OP_mean
+   & 66.21 % @evidence:experiments/results/summary_tables.json#sweeps.llama3_1_8b__trace__vr_whiten_adamw__const__r8__k64__b0p05__c1p5.LA_mean
+   & +0.30 % @evidence:experiments/results/summary_tables.json#sweeps.llama3_1_8b__trace__vr_whiten_adamw__const__r8__k64__b0p05__c1p5.BWT_mean
+   & 0.29 % @evidence:experiments/results/summary_tables.json#sweeps.llama3_1_8b__trace__vr_whiten_adamw__const__r8__k64__b0p05__c1p5.Fgt_mean
+   & 5.60 % @evidence:experiments/results/summary_tables.json#sweeps.llama3_1_8b__trace__vr_whiten_adamw__const__r8__k64__b0p05__c1p5.mean_global_dW_fro_mean
+   & 4.33 % @evidence:experiments/results/summary_tables.json#sweeps.llama3_1_8b__trace__vr_whiten_adamw__const__r8__k64__b0p05__c1p5.mean_erank_renyi2_mean
+  \\
+\textsc{VR-WhitenLoRA} ($c_{\mathrm{clip}}=5.0$, \textbf{TRACE}; \textbf{GSM8K} $67.80\%$)
+   & 211.2 % @evidence:experiments/results/summary_tables.json#sweeps.llama3_1_8b__trace__vr_whiten_adamw__const__r8__k64__b0p05__c5p0.persistent_state_mb
+   & 65.97 % @evidence:experiments/results/summary_tables.json#sweeps.llama3_1_8b__trace__vr_whiten_adamw__const__r8__k64__b0p05__c5p0.OP_mean
+   & 66.33 % @evidence:experiments/results/summary_tables.json#sweeps.llama3_1_8b__trace__vr_whiten_adamw__const__r8__k64__b0p05__c5p0.LA_mean
+   & -0.41 % @evidence:experiments/results/summary_tables.json#sweeps.llama3_1_8b__trace__vr_whiten_adamw__const__r8__k64__b0p05__c5p0.BWT_mean
+   & 0.58 % @evidence:experiments/results/summary_tables.json#sweeps.llama3_1_8b__trace__vr_whiten_adamw__const__r8__k64__b0p05__c5p0.Fgt_mean
+   & 5.61 % @evidence:experiments/results/summary_tables.json#sweeps.llama3_1_8b__trace__vr_whiten_adamw__const__r8__k64__b0p05__c5p0.mean_global_dW_fro_mean
+   & 4.34 % @evidence:experiments/results/summary_tables.json#sweeps.llama3_1_8b__trace__vr_whiten_adamw__const__r8__k64__b0p05__c5p0.mean_erank_renyi2_mean
+  \\
+\bottomrule
+\end{tabular}%
+}
+\end{small}
+\end{center}
+\end{table*}

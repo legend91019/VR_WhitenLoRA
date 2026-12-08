@@ -1,0 +1,38 @@
+[
+  {
+    "task_done": 0,
+    "mmlu_mini_acc": 60.9649
+  },
+  {
+    "task_done": 1,
+    "mmlu_mini_acc": 61.6228
+  },
+  {
+    "task_done": 2,
+    "mmlu_mini_acc": 60.7456
+  },
+  {
+    "task_done": 3,
+    "mmlu_mini_acc": 61.1842
+  },
+  {
+    "task_done": 4,
+    "mmlu_mini_acc": 60.9649
+  },
+  {
+    "task_done": 5,
+    "mmlu_mini_acc": 60.7456
+  },
+  {
+    "task_done": 6,
+    "mmlu_mini_acc": 60.9649
+  },
+  {
+    "task_done": 7,
+    "mmlu_mini_acc": 61.1842
+  },
+  {
+    "task_done": 8,
+    "mmlu_mini_acc": 60.307
+  }
+]

@@ -1,0 +1,34 @@
+{
+  "tasks": [
+    "yahoo",
+    "amazon",
+    "agnews",
+    "dbpedia"
+  ],
+  "R_matrix": [
+    [
+      68.7375,
+      null,
+      null,
+      null
+    ],
+    [
+      null,
+      60.521,
+      null,
+      null
+    ],
+    [
+      null,
+      null,
+      84.1683,
+      null
+    ],
+    [
+      69.3387,
+      60.3206,
+      83.7675,
+      97.3948
+    ]
+  ]
+}

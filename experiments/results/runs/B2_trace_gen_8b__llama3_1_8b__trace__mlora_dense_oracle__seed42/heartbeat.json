@@ -1,0 +1,14 @@
+{
+  "updated_at_utc": "2026-11-30T22:04:24.721849+00:00",
+  "out_dir": "B2_trace_gen_8b__llama3_1_8b__trace__mlora_dense_oracle__seed42",
+  "vram_alloc_gb": 15.21,
+  "vram_peak_gb": 44.52,
+  "disk_free_gb": 562.59,
+  "phase": "task_eval_done",
+  "method": "mlora_dense_oracle",
+  "completed_task": "8/8 (20Minuten)",
+  "diag_plasticity_score": 69.8888,
+  "avg_acc_so_far": 66.4,
+  "latest_mmlu_mini": null,
+  "last_task_dW_fro": 8.19543
+}

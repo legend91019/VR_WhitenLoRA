@@ -1,0 +1,14 @@
+{
+  "updated_at_utc": "2026-11-28T21:42:51.744228+00:00",
+  "out_dir": "B1_std_long_8b__llama3_1_8b__std_cl__vr_tslora__order_2",
+  "vram_alloc_gb": 15.34,
+  "vram_peak_gb": 40.23,
+  "disk_free_gb": 562.54,
+  "phase": "task_eval_done",
+  "method": "vr_tslora",
+  "completed_task": "4/4 (yahoo)",
+  "diag_plasticity_score": 67.7355,
+  "avg_acc_so_far": 75.1,
+  "latest_mmlu_mini": null,
+  "last_task_dW_fro": 0.65525
+}

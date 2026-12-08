@@ -1,0 +1,14 @@
+{
+  "updated_at_utc": "2026-11-30T08:58:30.150797+00:00",
+  "out_dir": "B2_trace_gen_8b__llama3_1_8b__trace__olora_clean__seed42",
+  "vram_alloc_gb": 15.21,
+  "vram_peak_gb": 40.68,
+  "disk_free_gb": 549.53,
+  "phase": "task_eval_done",
+  "method": "olora_clean",
+  "completed_task": "8/8 (20Minuten)",
+  "diag_plasticity_score": 69.7153,
+  "avg_acc_so_far": 62.38,
+  "latest_mmlu_mini": null,
+  "last_task_dW_fro": 7.13436
+}

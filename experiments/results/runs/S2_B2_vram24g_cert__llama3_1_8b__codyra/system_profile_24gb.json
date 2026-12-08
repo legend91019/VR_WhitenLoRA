@@ -1,0 +1,15 @@
+{
+  "method": "codyra",
+  "oom_under_24gb": 0.0,
+  "persistent_state_mb": 0.0,
+  "peak_vram_24g_cap_gb": 15.534,
+  "train_step_ms_median": 8945.72,
+  "sketch_update_sec": 0.0,
+  "thin_svd_ms_total": 0.0,
+  "thin_svd_gflops_total": 0.0,
+  "base_infer_tok_per_s": 296.55,
+  "merged_infer_tok_per_s": 274.09,
+  "infer_overhead_pct": 7.57,
+  "isolated_proc_step_ms_median": 9002.45,
+  "timing_protocol": "4x5_round_robin_interleaved_24gb_cap"
+}

@@ -1,0 +1,288 @@
+\begin{table*}[t]
+\caption{Complete per-task final performance ($R_{8,j}$, $\%$), diagonal learning plasticity (\textbf{LA}$\uparrow$), and overall score (\textbf{OP}$\uparrow$) across the canonical \textbf{8-Task TRACE} generative stream on \texttt{Llama-3.1-8B-Instruct}. Top-2 in the main $<\!24$\,GiB continual block are \textbf{bold}/\underline{underlined}. Whereas \textsc{O-LoRA} and \textsc{SLAO} retain \textbf{GSM8K} partly by under-fitting long-generation \texttt{MeetingBank} ($44.28\%$ and $42.84\%$), \textsc{VR-WhitenLoRA} maintains full generative plasticity (\textbf{LA} $= 66.51\%$, $59.99\%$ on \texttt{MeetingBank}) alongside $66.08\%$ \textbf{OP}.}
+\label{tab:app_trace_tasks}
+\vskip 0.06in
+\begin{center}
+\begin{small}
+\setlength{\tabcolsep}{4.2pt}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{l cccccccc cc}
+\toprule
+ & \multicolumn{8}{c}{\textbf{Final Per-Task Score $R_{8,j}$ After Merging All $8$ TRACE Tasks ($\%$)}} & \multicolumn{2}{c}{\textbf{Stream Summary}} \\
+\cmidrule(lr){2-9} \cmidrule(lr){10-11}
+\textbf{Method} & \textbf{C-STANCE} & \textbf{FOMC} & \textbf{MeetBank} & \textbf{Py150} & \textbf{SciQA} & \textbf{Num-cm} & \textbf{Num-ds} & \textbf{20Min} & \textbf{LA}$\uparrow$ & \textbf{OP}$\uparrow$ \\
+\midrule
+Zero-Shot Pretrained
+   & 55.91 % @evidence:experiments/results/runs/B2_trace_gen_8b__llama3_1_8b__trace__zeroshot_base__seed42/task_matrix.json#R_matrix.7.0
+   & 48.99 % @evidence:experiments/results/runs/B2_trace_gen_8b__llama3_1_8b__trace__zeroshot_base__seed42/task_matrix.json#R_matrix.7.1
+   & 11.88 % @evidence:experiments/results/runs/B2_trace_gen_8b__llama3_1_8b__trace__zeroshot_base__seed42/task_matrix.json#R_matrix.7.2
+   & 20.39 % @evidence:experiments/results/runs/B2_trace_gen_8b__llama3_1_8b__trace__zeroshot_base__seed42/task_matrix.json#R_matrix.7.3
+   & 23.05 % @evidence:experiments/results/runs/B2_trace_gen_8b__llama3_1_8b__trace__zeroshot_base__seed42/task_matrix.json#R_matrix.7.4
+   & 11.11 % @evidence:experiments/results/runs/B2_trace_gen_8b__llama3_1_8b__trace__zeroshot_base__seed42/task_matrix.json#R_matrix.7.5
+   & 20.00 % @evidence:experiments/results/runs/B2_trace_gen_8b__llama3_1_8b__trace__zeroshot_base__seed42/task_matrix.json#R_matrix.7.6
+   & 68.81 % @evidence:experiments/results/runs/B2_trace_gen_8b__llama3_1_8b__trace__zeroshot_base__seed42/task_matrix.json#R_matrix.7.7
+   & 32.52 % @evidence:experiments/results/runs/B2_trace_gen_8b__llama3_1_8b__trace__zeroshot_base__seed42/metrics.json#LA
+   & 32.52 % @evidence:experiments/results/runs/B2_trace_gen_8b__llama3_1_8b__trace__zeroshot_base__seed42/metrics.json#OP
+  \\
+Multi-Task Joint (\textsc{MTL})
+   & 54.71 % @evidence:experiments/results/runs/B2_trace_gen_8b__llama3_1_8b__trace__mtl_adamw__seed42/task_matrix.json#R_matrix.7.0
+   & 61.69 % @evidence:experiments/results/runs/B2_trace_gen_8b__llama3_1_8b__trace__mtl_adamw__seed42/task_matrix.json#R_matrix.7.1
+   & 63.68 % @evidence:experiments/results/runs/B2_trace_gen_8b__llama3_1_8b__trace__mtl_adamw__seed42/task_matrix.json#R_matrix.7.2
+   & 52.61 % @evidence:experiments/results/runs/B2_trace_gen_8b__llama3_1_8b__trace__mtl_adamw__seed42/task_matrix.json#R_matrix.7.3
+   & 89.18 % @evidence:experiments/results/runs/B2_trace_gen_8b__llama3_1_8b__trace__mtl_adamw__seed42/task_matrix.json#R_matrix.7.4
+   & 75.31 % @evidence:experiments/results/runs/B2_trace_gen_8b__llama3_1_8b__trace__mtl_adamw__seed42/task_matrix.json#R_matrix.7.5
+   & 58.77 % @evidence:experiments/results/runs/B2_trace_gen_8b__llama3_1_8b__trace__mtl_adamw__seed42/task_matrix.json#R_matrix.7.6
+   & 69.94 % @evidence:experiments/results/runs/B2_trace_gen_8b__llama3_1_8b__trace__mtl_adamw__seed42/task_matrix.json#R_matrix.7.7
+   & 65.74 % @evidence:experiments/results/runs/B2_trace_gen_8b__llama3_1_8b__trace__mtl_adamw__seed42/metrics.json#LA
+   & 65.74 % @evidence:experiments/results/runs/B2_trace_gen_8b__llama3_1_8b__trace__mtl_adamw__seed42/metrics.json#OP
+  \\
+\textsc{Dense-Whiten-Oracle} (30.5\,GiB)
+   & 54.51 % @evidence:experiments/results/runs/B2_trace_gen_8b__llama3_1_8b__trace__mlora_dense_oracle__seed42/task_matrix.json#R_matrix.7.0
+   & 65.32 % @evidence:experiments/results/runs/B2_trace_gen_8b__llama3_1_8b__trace__mlora_dense_oracle__seed42/task_matrix.json#R_matrix.7.1
+   & 60.12 % @evidence:experiments/results/runs/B2_trace_gen_8b__llama3_1_8b__trace__mlora_dense_oracle__seed42/task_matrix.json#R_matrix.7.2
+   & 52.82 % @evidence:experiments/results/runs/B2_trace_gen_8b__llama3_1_8b__trace__mlora_dense_oracle__seed42/task_matrix.json#R_matrix.7.3
+   & 91.38 % @evidence:experiments/results/runs/B2_trace_gen_8b__llama3_1_8b__trace__mlora_dense_oracle__seed42/task_matrix.json#R_matrix.7.4
+   & 76.54 % @evidence:experiments/results/runs/B2_trace_gen_8b__llama3_1_8b__trace__mlora_dense_oracle__seed42/task_matrix.json#R_matrix.7.5
+   & 60.62 % @evidence:experiments/results/runs/B2_trace_gen_8b__llama3_1_8b__trace__mlora_dense_oracle__seed42/task_matrix.json#R_matrix.7.6
+   & 69.89 % @evidence:experiments/results/runs/B2_trace_gen_8b__llama3_1_8b__trace__mlora_dense_oracle__seed42/task_matrix.json#R_matrix.7.7
+   & 66.38 % @evidence:experiments/results/runs/B2_trace_gen_8b__llama3_1_8b__trace__mlora_dense_oracle__seed42/metrics.json#LA
+   & 66.40 % @evidence:experiments/results/runs/B2_trace_gen_8b__llama3_1_8b__trace__mlora_dense_oracle__seed42/metrics.json#OP
+  \\
+\midrule
+\textsc{IncLoRA} + \texttt{AdamW}
+   & 51.50 % @evidence:experiments/results/runs/B2_trace_gen_8b__llama3_1_8b__trace__inclora_adamw__seed42/task_matrix.json#R_matrix.7.0
+   & \underline{68.75} % @evidence:experiments/results/runs/B2_trace_gen_8b__llama3_1_8b__trace__inclora_adamw__seed42/task_matrix.json#R_matrix.7.1
+   & 54.41 % @evidence:experiments/results/runs/B2_trace_gen_8b__llama3_1_8b__trace__inclora_adamw__seed42/task_matrix.json#R_matrix.7.2
+   & \textbf{53.34} % @evidence:experiments/results/runs/B2_trace_gen_8b__llama3_1_8b__trace__inclora_adamw__seed42/task_matrix.json#R_matrix.7.3
+   & 88.58 % @evidence:experiments/results/runs/B2_trace_gen_8b__llama3_1_8b__trace__inclora_adamw__seed42/task_matrix.json#R_matrix.7.4
+   & 66.67 % @evidence:experiments/results/runs/B2_trace_gen_8b__llama3_1_8b__trace__inclora_adamw__seed42/task_matrix.json#R_matrix.7.5
+   & \textbf{61.54} % @evidence:experiments/results/runs/B2_trace_gen_8b__llama3_1_8b__trace__inclora_adamw__seed42/task_matrix.json#R_matrix.7.6
+   & 69.74 % @evidence:experiments/results/runs/B2_trace_gen_8b__llama3_1_8b__trace__inclora_adamw__seed42/task_matrix.json#R_matrix.7.7
+   & \textbf{67.00} % @evidence:experiments/results/runs/B2_trace_gen_8b__llama3_1_8b__trace__inclora_adamw__seed42/metrics.json#LA
+   & 64.32 % @evidence:experiments/results/runs/B2_trace_gen_8b__llama3_1_8b__trace__inclora_adamw__seed42/metrics.json#OP
+  \\
+\textsc{LoRA+} ($\eta_B\!=\!16\eta_A$)
+   & 36.27 % @evidence:experiments/results/runs/B2_trace_gen_8b__llama3_1_8b__trace__loraplus_adamw__seed42/task_matrix.json#R_matrix.7.0
+   & 64.72 % @evidence:experiments/results/runs/B2_trace_gen_8b__llama3_1_8b__trace__loraplus_adamw__seed42/task_matrix.json#R_matrix.7.1
+   & 37.37 % @evidence:experiments/results/runs/B2_trace_gen_8b__llama3_1_8b__trace__loraplus_adamw__seed42/task_matrix.json#R_matrix.7.2
+   & 50.76 % @evidence:experiments/results/runs/B2_trace_gen_8b__llama3_1_8b__trace__loraplus_adamw__seed42/task_matrix.json#R_matrix.7.3
+   & 85.77 % @evidence:experiments/results/runs/B2_trace_gen_8b__llama3_1_8b__trace__loraplus_adamw__seed42/task_matrix.json#R_matrix.7.4
+   & 61.73 % @evidence:experiments/results/runs/B2_trace_gen_8b__llama3_1_8b__trace__loraplus_adamw__seed42/task_matrix.json#R_matrix.7.5
+   & 59.38 % @evidence:experiments/results/runs/B2_trace_gen_8b__llama3_1_8b__trace__loraplus_adamw__seed42/task_matrix.json#R_matrix.7.6
+   & 69.32 % @evidence:experiments/results/runs/B2_trace_gen_8b__llama3_1_8b__trace__loraplus_adamw__seed42/task_matrix.json#R_matrix.7.7
+   & 62.47 % @evidence:experiments/results/runs/B2_trace_gen_8b__llama3_1_8b__trace__loraplus_adamw__seed42/metrics.json#LA
+   & 58.17 % @evidence:experiments/results/runs/B2_trace_gen_8b__llama3_1_8b__trace__loraplus_adamw__seed42/metrics.json#OP
+  \\
+\textsc{IncLoRA} + \texttt{Muon}
+   & 52.30 % @evidence:experiments/results/runs/B2_trace_gen_8b__llama3_1_8b__trace__inclora_muon__seed42/task_matrix.json#R_matrix.7.0
+   & 63.91 % @evidence:experiments/results/runs/B2_trace_gen_8b__llama3_1_8b__trace__inclora_muon__seed42/task_matrix.json#R_matrix.7.1
+   & 55.77 % @evidence:experiments/results/runs/B2_trace_gen_8b__llama3_1_8b__trace__inclora_muon__seed42/task_matrix.json#R_matrix.7.2
+   & 52.59 % @evidence:experiments/results/runs/B2_trace_gen_8b__llama3_1_8b__trace__inclora_muon__seed42/task_matrix.json#R_matrix.7.3
+   & 82.77 % @evidence:experiments/results/runs/B2_trace_gen_8b__llama3_1_8b__trace__inclora_muon__seed42/task_matrix.json#R_matrix.7.4
+   & \underline{71.60} % @evidence:experiments/results/runs/B2_trace_gen_8b__llama3_1_8b__trace__inclora_muon__seed42/task_matrix.json#R_matrix.7.5
+   & 57.54 % @evidence:experiments/results/runs/B2_trace_gen_8b__llama3_1_8b__trace__inclora_muon__seed42/task_matrix.json#R_matrix.7.6
+   & 69.64 % @evidence:experiments/results/runs/B2_trace_gen_8b__llama3_1_8b__trace__inclora_muon__seed42/task_matrix.json#R_matrix.7.7
+   & 65.75 % @evidence:experiments/results/runs/B2_trace_gen_8b__llama3_1_8b__trace__inclora_muon__seed42/metrics.json#LA
+   & 63.27 % @evidence:experiments/results/runs/B2_trace_gen_8b__llama3_1_8b__trace__inclora_muon__seed42/metrics.json#OP
+  \\
+\textsc{EWC-LoRA}
+   & \underline{52.71} % @evidence:experiments/results/runs/B2_trace_gen_8b__llama3_1_8b__trace__ewclora_clean__seed42/task_matrix.json#R_matrix.7.0
+   & 67.54 % @evidence:experiments/results/runs/B2_trace_gen_8b__llama3_1_8b__trace__ewclora_clean__seed42/task_matrix.json#R_matrix.7.1
+   & 55.06 % @evidence:experiments/results/runs/B2_trace_gen_8b__llama3_1_8b__trace__ewclora_clean__seed42/task_matrix.json#R_matrix.7.2
+   & \underline{53.02} % @evidence:experiments/results/runs/B2_trace_gen_8b__llama3_1_8b__trace__ewclora_clean__seed42/task_matrix.json#R_matrix.7.3
+   & 89.78 % @evidence:experiments/results/runs/B2_trace_gen_8b__llama3_1_8b__trace__ewclora_clean__seed42/task_matrix.json#R_matrix.7.4
+   & \textbf{74.07} % @evidence:experiments/results/runs/B2_trace_gen_8b__llama3_1_8b__trace__ewclora_clean__seed42/task_matrix.json#R_matrix.7.5
+   & 58.77 % @evidence:experiments/results/runs/B2_trace_gen_8b__llama3_1_8b__trace__ewclora_clean__seed42/task_matrix.json#R_matrix.7.6
+   & \underline{69.85} % @evidence:experiments/results/runs/B2_trace_gen_8b__llama3_1_8b__trace__ewclora_clean__seed42/task_matrix.json#R_matrix.7.7
+   & \underline{66.77} % @evidence:experiments/results/runs/B2_trace_gen_8b__llama3_1_8b__trace__ewclora_clean__seed42/metrics.json#LA
+   & \underline{65.10} % @evidence:experiments/results/runs/B2_trace_gen_8b__llama3_1_8b__trace__ewclora_clean__seed42/metrics.json#OP
+  \\
+\textsc{O-LoRA}
+   & 49.70 % @evidence:experiments/results/runs/B2_trace_gen_8b__llama3_1_8b__trace__olora_clean__seed42/task_matrix.json#R_matrix.7.0
+   & 65.32 % @evidence:experiments/results/runs/B2_trace_gen_8b__llama3_1_8b__trace__olora_clean__seed42/task_matrix.json#R_matrix.7.1
+   & 44.28 % @evidence:experiments/results/runs/B2_trace_gen_8b__llama3_1_8b__trace__olora_clean__seed42/task_matrix.json#R_matrix.7.2
+   & 51.90 % @evidence:experiments/results/runs/B2_trace_gen_8b__llama3_1_8b__trace__olora_clean__seed42/task_matrix.json#R_matrix.7.3
+   & 89.58 % @evidence:experiments/results/runs/B2_trace_gen_8b__llama3_1_8b__trace__olora_clean__seed42/task_matrix.json#R_matrix.7.4
+   & \underline{71.60} % @evidence:experiments/results/runs/B2_trace_gen_8b__llama3_1_8b__trace__olora_clean__seed42/task_matrix.json#R_matrix.7.5
+   & 56.92 % @evidence:experiments/results/runs/B2_trace_gen_8b__llama3_1_8b__trace__olora_clean__seed42/task_matrix.json#R_matrix.7.6
+   & 69.72 % @evidence:experiments/results/runs/B2_trace_gen_8b__llama3_1_8b__trace__olora_clean__seed42/task_matrix.json#R_matrix.7.7
+   & 64.32 % @evidence:experiments/results/runs/B2_trace_gen_8b__llama3_1_8b__trace__olora_clean__seed42/metrics.json#LA
+   & 62.38 % @evidence:experiments/results/runs/B2_trace_gen_8b__llama3_1_8b__trace__olora_clean__seed42/metrics.json#OP
+  \\
+\textsc{InfLoRA}
+   & 50.90 % @evidence:experiments/results/runs/B2_trace_gen_8b__llama3_1_8b__trace__inflora_clean__seed42/task_matrix.json#R_matrix.7.0
+   & 64.92 % @evidence:experiments/results/runs/B2_trace_gen_8b__llama3_1_8b__trace__inflora_clean__seed42/task_matrix.json#R_matrix.7.1
+   & \textbf{62.60} % @evidence:experiments/results/runs/B2_trace_gen_8b__llama3_1_8b__trace__inflora_clean__seed42/task_matrix.json#R_matrix.7.2
+   & 52.50 % @evidence:experiments/results/runs/B2_trace_gen_8b__llama3_1_8b__trace__inflora_clean__seed42/task_matrix.json#R_matrix.7.3
+   & \textbf{90.98} % @evidence:experiments/results/runs/B2_trace_gen_8b__llama3_1_8b__trace__inflora_clean__seed42/task_matrix.json#R_matrix.7.4
+   & \underline{71.60} % @evidence:experiments/results/runs/B2_trace_gen_8b__llama3_1_8b__trace__inflora_clean__seed42/task_matrix.json#R_matrix.7.5
+   & 55.08 % @evidence:experiments/results/runs/B2_trace_gen_8b__llama3_1_8b__trace__inflora_clean__seed42/task_matrix.json#R_matrix.7.6
+   & 69.71 % @evidence:experiments/results/runs/B2_trace_gen_8b__llama3_1_8b__trace__inflora_clean__seed42/task_matrix.json#R_matrix.7.7
+   & 65.59 % @evidence:experiments/results/runs/B2_trace_gen_8b__llama3_1_8b__trace__inflora_clean__seed42/metrics.json#LA
+   & 64.79 % @evidence:experiments/results/runs/B2_trace_gen_8b__llama3_1_8b__trace__inflora_clean__seed42/metrics.json#OP
+  \\
+\textsc{SLAO}
+   & 51.50 % @evidence:experiments/results/runs/B2_trace_gen_8b__llama3_1_8b__trace__slao__seed42/task_matrix.json#R_matrix.7.0
+   & 63.31 % @evidence:experiments/results/runs/B2_trace_gen_8b__llama3_1_8b__trace__slao__seed42/task_matrix.json#R_matrix.7.1
+   & 42.84 % @evidence:experiments/results/runs/B2_trace_gen_8b__llama3_1_8b__trace__slao__seed42/task_matrix.json#R_matrix.7.2
+   & 52.18 % @evidence:experiments/results/runs/B2_trace_gen_8b__llama3_1_8b__trace__slao__seed42/task_matrix.json#R_matrix.7.3
+   & 88.58 % @evidence:experiments/results/runs/B2_trace_gen_8b__llama3_1_8b__trace__slao__seed42/task_matrix.json#R_matrix.7.4
+   & \underline{71.60} % @evidence:experiments/results/runs/B2_trace_gen_8b__llama3_1_8b__trace__slao__seed42/task_matrix.json#R_matrix.7.5
+   & 57.85 % @evidence:experiments/results/runs/B2_trace_gen_8b__llama3_1_8b__trace__slao__seed42/task_matrix.json#R_matrix.7.6
+   & 69.47 % @evidence:experiments/results/runs/B2_trace_gen_8b__llama3_1_8b__trace__slao__seed42/task_matrix.json#R_matrix.7.7
+   & 63.72 % @evidence:experiments/results/runs/B2_trace_gen_8b__llama3_1_8b__trace__slao__seed42/metrics.json#LA
+   & 62.17 % @evidence:experiments/results/runs/B2_trace_gen_8b__llama3_1_8b__trace__slao__seed42/metrics.json#OP
+  \\
+\textsc{CoDyRA}
+   & 51.70 % @evidence:experiments/results/runs/B2_trace_gen_8b__llama3_1_8b__trace__codyra__seed42/task_matrix.json#R_matrix.7.0
+   & \textbf{69.15} % @evidence:experiments/results/runs/B2_trace_gen_8b__llama3_1_8b__trace__codyra__seed42/task_matrix.json#R_matrix.7.1
+   & 55.67 % @evidence:experiments/results/runs/B2_trace_gen_8b__llama3_1_8b__trace__codyra__seed42/task_matrix.json#R_matrix.7.2
+   & 52.34 % @evidence:experiments/results/runs/B2_trace_gen_8b__llama3_1_8b__trace__codyra__seed42/task_matrix.json#R_matrix.7.3
+   & 89.18 % @evidence:experiments/results/runs/B2_trace_gen_8b__llama3_1_8b__trace__codyra__seed42/task_matrix.json#R_matrix.7.4
+   & 67.90 % @evidence:experiments/results/runs/B2_trace_gen_8b__llama3_1_8b__trace__codyra__seed42/task_matrix.json#R_matrix.7.5
+   & \underline{60.31} % @evidence:experiments/results/runs/B2_trace_gen_8b__llama3_1_8b__trace__codyra__seed42/task_matrix.json#R_matrix.7.6
+   & 69.68 % @evidence:experiments/results/runs/B2_trace_gen_8b__llama3_1_8b__trace__codyra__seed42/task_matrix.json#R_matrix.7.7
+   & 66.61 % @evidence:experiments/results/runs/B2_trace_gen_8b__llama3_1_8b__trace__codyra__seed42/metrics.json#LA
+   & 64.49 % @evidence:experiments/results/runs/B2_trace_gen_8b__llama3_1_8b__trace__codyra__seed42/metrics.json#OP
+  \\
+\rowcolor{gray!12}
+\textbf{\textsc{VR-WhitenLoRA} (Ours)}
+   & \textbf{54.11} % @evidence:experiments/results/runs/B2_trace_gen_8b__llama3_1_8b__trace__vr_whiten_adamw__seed42/task_matrix.json#R_matrix.7.0
+   & 65.93 % @evidence:experiments/results/runs/B2_trace_gen_8b__llama3_1_8b__trace__vr_whiten_adamw__seed42/task_matrix.json#R_matrix.7.1
+   & \underline{59.99} % @evidence:experiments/results/runs/B2_trace_gen_8b__llama3_1_8b__trace__vr_whiten_adamw__seed42/task_matrix.json#R_matrix.7.2
+   & 52.62 % @evidence:experiments/results/runs/B2_trace_gen_8b__llama3_1_8b__trace__vr_whiten_adamw__seed42/task_matrix.json#R_matrix.7.3
+   & \underline{90.38} % @evidence:experiments/results/runs/B2_trace_gen_8b__llama3_1_8b__trace__vr_whiten_adamw__seed42/task_matrix.json#R_matrix.7.4
+   & \textbf{74.07} % @evidence:experiments/results/runs/B2_trace_gen_8b__llama3_1_8b__trace__vr_whiten_adamw__seed42/task_matrix.json#R_matrix.7.5
+   & \textbf{61.54} % @evidence:experiments/results/runs/B2_trace_gen_8b__llama3_1_8b__trace__vr_whiten_adamw__seed42/task_matrix.json#R_matrix.7.6
+   & \textbf{69.97} % @evidence:experiments/results/runs/B2_trace_gen_8b__llama3_1_8b__trace__vr_whiten_adamw__seed42/task_matrix.json#R_matrix.7.7
+   & 66.51 % @evidence:experiments/results/runs/B2_trace_gen_8b__llama3_1_8b__trace__vr_whiten_adamw__seed42/metrics.json#LA
+   & \textbf{66.08} % @evidence:experiments/results/runs/B2_trace_gen_8b__llama3_1_8b__trace__vr_whiten_adamw__seed42/metrics.json#OP
+  \\
+\midrule
+\multicolumn{11}{l}{\emph{Causal mechanism, optimizer, and robustness variants ($3.2\text{--}211.2$\,MiB state; see \cref{tab:ablation_opt}a--c)}} \\
+\textsc{Diagonal-Only} ($k\!=\!0$, $3.2$\,MiB)
+   & 50.30 % @evidence:experiments/results/runs/S2_B5_mech_trace_8b__llama3_1_8b__trace__vr_diag_only_adamw__seed42/task_matrix.json#R_matrix.7.0
+   & 67.54 % @evidence:experiments/results/runs/S2_B5_mech_trace_8b__llama3_1_8b__trace__vr_diag_only_adamw__seed42/task_matrix.json#R_matrix.7.1
+   & 60.02 % @evidence:experiments/results/runs/S2_B5_mech_trace_8b__llama3_1_8b__trace__vr_diag_only_adamw__seed42/task_matrix.json#R_matrix.7.2
+   & 52.79 % @evidence:experiments/results/runs/S2_B5_mech_trace_8b__llama3_1_8b__trace__vr_diag_only_adamw__seed42/task_matrix.json#R_matrix.7.3
+   & 89.98 % @evidence:experiments/results/runs/S2_B5_mech_trace_8b__llama3_1_8b__trace__vr_diag_only_adamw__seed42/task_matrix.json#R_matrix.7.4
+   & 70.37 % @evidence:experiments/results/runs/S2_B5_mech_trace_8b__llama3_1_8b__trace__vr_diag_only_adamw__seed42/task_matrix.json#R_matrix.7.5
+   & 60.62 % @evidence:experiments/results/runs/S2_B5_mech_trace_8b__llama3_1_8b__trace__vr_diag_only_adamw__seed42/task_matrix.json#R_matrix.7.6
+   & 69.94 % @evidence:experiments/results/runs/S2_B5_mech_trace_8b__llama3_1_8b__trace__vr_diag_only_adamw__seed42/task_matrix.json#R_matrix.7.7
+   & 65.97 % @evidence:experiments/results/runs/S2_B5_mech_trace_8b__llama3_1_8b__trace__vr_diag_only_adamw__seed42/metrics.json#LA
+   & 65.19 % @evidence:experiments/results/runs/S2_B5_mech_trace_8b__llama3_1_8b__trace__vr_diag_only_adamw__seed42/metrics.json#OP
+  \\
+Rung 2: \textsc{Hard-Null} ($\text{FD-}\mathbf{P}_\perp$)
+   & 54.11 % @evidence:experiments/results/runs/B2_trace_gen_8b__llama3_1_8b__trace__hard_null_adamw__seed42/task_matrix.json#R_matrix.7.0
+   & 65.93 % @evidence:experiments/results/runs/B2_trace_gen_8b__llama3_1_8b__trace__hard_null_adamw__seed42/task_matrix.json#R_matrix.7.1
+   & 60.97 % @evidence:experiments/results/runs/B2_trace_gen_8b__llama3_1_8b__trace__hard_null_adamw__seed42/task_matrix.json#R_matrix.7.2
+   & 52.80 % @evidence:experiments/results/runs/B2_trace_gen_8b__llama3_1_8b__trace__hard_null_adamw__seed42/task_matrix.json#R_matrix.7.3
+   & 90.78 % @evidence:experiments/results/runs/B2_trace_gen_8b__llama3_1_8b__trace__hard_null_adamw__seed42/task_matrix.json#R_matrix.7.4
+   & 75.31 % @evidence:experiments/results/runs/B2_trace_gen_8b__llama3_1_8b__trace__hard_null_adamw__seed42/task_matrix.json#R_matrix.7.5
+   & 60.92 % @evidence:experiments/results/runs/B2_trace_gen_8b__llama3_1_8b__trace__hard_null_adamw__seed42/task_matrix.json#R_matrix.7.6
+   & 70.09 % @evidence:experiments/results/runs/B2_trace_gen_8b__llama3_1_8b__trace__hard_null_adamw__seed42/task_matrix.json#R_matrix.7.7
+   & 66.18 % @evidence:experiments/results/runs/B2_trace_gen_8b__llama3_1_8b__trace__hard_null_adamw__seed42/metrics.json#LA
+   & 66.36 % @evidence:experiments/results/runs/B2_trace_gen_8b__llama3_1_8b__trace__hard_null_adamw__seed42/metrics.json#OP
+  \\
+\textsc{Shuffled-$\boldsymbol{\rho}$} ($\pi(\boldsymbol{\rho}_{<t})$)
+   & 53.31 % @evidence:experiments/results/runs/S2_B5_mech_trace_8b__llama3_1_8b__trace__vr_shuffled_rho_adamw__seed42/task_matrix.json#R_matrix.7.0
+   & 65.73 % @evidence:experiments/results/runs/S2_B5_mech_trace_8b__llama3_1_8b__trace__vr_shuffled_rho_adamw__seed42/task_matrix.json#R_matrix.7.1
+   & 60.08 % @evidence:experiments/results/runs/S2_B5_mech_trace_8b__llama3_1_8b__trace__vr_shuffled_rho_adamw__seed42/task_matrix.json#R_matrix.7.2
+   & 53.42 % @evidence:experiments/results/runs/S2_B5_mech_trace_8b__llama3_1_8b__trace__vr_shuffled_rho_adamw__seed42/task_matrix.json#R_matrix.7.3
+   & 90.78 % @evidence:experiments/results/runs/S2_B5_mech_trace_8b__llama3_1_8b__trace__vr_shuffled_rho_adamw__seed42/task_matrix.json#R_matrix.7.4
+   & 75.31 % @evidence:experiments/results/runs/S2_B5_mech_trace_8b__llama3_1_8b__trace__vr_shuffled_rho_adamw__seed42/task_matrix.json#R_matrix.7.5
+   & 60.31 % @evidence:experiments/results/runs/S2_B5_mech_trace_8b__llama3_1_8b__trace__vr_shuffled_rho_adamw__seed42/task_matrix.json#R_matrix.7.6
+   & 70.12 % @evidence:experiments/results/runs/S2_B5_mech_trace_8b__llama3_1_8b__trace__vr_shuffled_rho_adamw__seed42/task_matrix.json#R_matrix.7.7
+   & 66.02 % @evidence:experiments/results/runs/S2_B5_mech_trace_8b__llama3_1_8b__trace__vr_shuffled_rho_adamw__seed42/metrics.json#LA
+   & 66.13 % @evidence:experiments/results/runs/S2_B5_mech_trace_8b__llama3_1_8b__trace__vr_shuffled_rho_adamw__seed42/metrics.json#OP
+  \\
+Rung 3: \textsc{Iso-FD} (w/o $\boldsymbol{\rho}_{<t}$)
+   & 54.31 % @evidence:experiments/results/runs/B2_trace_gen_8b__llama3_1_8b__trace__iso_fd_adamw__seed42/task_matrix.json#R_matrix.7.0
+   & 65.52 % @evidence:experiments/results/runs/B2_trace_gen_8b__llama3_1_8b__trace__iso_fd_adamw__seed42/task_matrix.json#R_matrix.7.1
+   & 60.09 % @evidence:experiments/results/runs/B2_trace_gen_8b__llama3_1_8b__trace__iso_fd_adamw__seed42/task_matrix.json#R_matrix.7.2
+   & 53.01 % @evidence:experiments/results/runs/B2_trace_gen_8b__llama3_1_8b__trace__iso_fd_adamw__seed42/task_matrix.json#R_matrix.7.3
+   & 90.38 % @evidence:experiments/results/runs/B2_trace_gen_8b__llama3_1_8b__trace__iso_fd_adamw__seed42/task_matrix.json#R_matrix.7.4
+   & 76.54 % @evidence:experiments/results/runs/B2_trace_gen_8b__llama3_1_8b__trace__iso_fd_adamw__seed42/task_matrix.json#R_matrix.7.5
+   & 60.92 % @evidence:experiments/results/runs/B2_trace_gen_8b__llama3_1_8b__trace__iso_fd_adamw__seed42/task_matrix.json#R_matrix.7.6
+   & 70.13 % @evidence:experiments/results/runs/B2_trace_gen_8b__llama3_1_8b__trace__iso_fd_adamw__seed42/task_matrix.json#R_matrix.7.7
+   & 66.62 % @evidence:experiments/results/runs/B2_trace_gen_8b__llama3_1_8b__trace__iso_fd_adamw__seed42/metrics.json#LA
+   & 66.36 % @evidence:experiments/results/runs/B2_trace_gen_8b__llama3_1_8b__trace__iso_fd_adamw__seed42/metrics.json#OP
+  \\
+\textsc{Down-Only $\boldsymbol{\rho}$} (\texttt{down\_proj} only)
+   & 55.51 % @evidence:experiments/results/runs/S2_B5_mech_trace_8b__llama3_1_8b__trace__vr_down_only_adamw__seed42/task_matrix.json#R_matrix.7.0
+   & 66.53 % @evidence:experiments/results/runs/S2_B5_mech_trace_8b__llama3_1_8b__trace__vr_down_only_adamw__seed42/task_matrix.json#R_matrix.7.1
+   & 59.33 % @evidence:experiments/results/runs/S2_B5_mech_trace_8b__llama3_1_8b__trace__vr_down_only_adamw__seed42/task_matrix.json#R_matrix.7.2
+   & 52.55 % @evidence:experiments/results/runs/S2_B5_mech_trace_8b__llama3_1_8b__trace__vr_down_only_adamw__seed42/task_matrix.json#R_matrix.7.3
+   & 90.38 % @evidence:experiments/results/runs/S2_B5_mech_trace_8b__llama3_1_8b__trace__vr_down_only_adamw__seed42/task_matrix.json#R_matrix.7.4
+   & 76.54 % @evidence:experiments/results/runs/S2_B5_mech_trace_8b__llama3_1_8b__trace__vr_down_only_adamw__seed42/task_matrix.json#R_matrix.7.5
+   & 60.31 % @evidence:experiments/results/runs/S2_B5_mech_trace_8b__llama3_1_8b__trace__vr_down_only_adamw__seed42/task_matrix.json#R_matrix.7.6
+   & 69.98 % @evidence:experiments/results/runs/S2_B5_mech_trace_8b__llama3_1_8b__trace__vr_down_only_adamw__seed42/task_matrix.json#R_matrix.7.7
+   & 65.96 % @evidence:experiments/results/runs/S2_B5_mech_trace_8b__llama3_1_8b__trace__vr_down_only_adamw__seed42/metrics.json#LA
+   & 66.39 % @evidence:experiments/results/runs/S2_B5_mech_trace_8b__llama3_1_8b__trace__vr_down_only_adamw__seed42/metrics.json#OP
+  \\
+\textsc{VR-Whiten} + \texttt{Muon} (Dual-factor)
+   & 54.91 % @evidence:experiments/results/runs/S2_B5_mech_trace_8b__llama3_1_8b__trace__vr_whiten_muon__seed42/task_matrix.json#R_matrix.7.0
+   & 64.72 % @evidence:experiments/results/runs/S2_B5_mech_trace_8b__llama3_1_8b__trace__vr_whiten_muon__seed42/task_matrix.json#R_matrix.7.1
+   & 56.35 % @evidence:experiments/results/runs/S2_B5_mech_trace_8b__llama3_1_8b__trace__vr_whiten_muon__seed42/task_matrix.json#R_matrix.7.2
+   & 52.42 % @evidence:experiments/results/runs/S2_B5_mech_trace_8b__llama3_1_8b__trace__vr_whiten_muon__seed42/task_matrix.json#R_matrix.7.3
+   & 90.38 % @evidence:experiments/results/runs/S2_B5_mech_trace_8b__llama3_1_8b__trace__vr_whiten_muon__seed42/task_matrix.json#R_matrix.7.4
+   & 70.37 % @evidence:experiments/results/runs/S2_B5_mech_trace_8b__llama3_1_8b__trace__vr_whiten_muon__seed42/task_matrix.json#R_matrix.7.5
+   & 59.38 % @evidence:experiments/results/runs/S2_B5_mech_trace_8b__llama3_1_8b__trace__vr_whiten_muon__seed42/task_matrix.json#R_matrix.7.6
+   & 69.82 % @evidence:experiments/results/runs/S2_B5_mech_trace_8b__llama3_1_8b__trace__vr_whiten_muon__seed42/task_matrix.json#R_matrix.7.7
+   & 64.75 % @evidence:experiments/results/runs/S2_B5_mech_trace_8b__llama3_1_8b__trace__vr_whiten_muon__seed42/metrics.json#LA
+   & 64.79 % @evidence:experiments/results/runs/S2_B5_mech_trace_8b__llama3_1_8b__trace__vr_whiten_muon__seed42/metrics.json#OP
+  \\
+\textsc{VR-Frozen-}$\mathbf{A}$ + \texttt{Muon}
+   & 52.51 % @evidence:experiments/results/runs/B2_trace_gen_8b__llama3_1_8b__trace__vr_sketch_mlora_qr__seed42/task_matrix.json#R_matrix.7.0
+   & 68.35 % @evidence:experiments/results/runs/B2_trace_gen_8b__llama3_1_8b__trace__vr_sketch_mlora_qr__seed42/task_matrix.json#R_matrix.7.1
+   & 60.34 % @evidence:experiments/results/runs/B2_trace_gen_8b__llama3_1_8b__trace__vr_sketch_mlora_qr__seed42/task_matrix.json#R_matrix.7.2
+   & 51.23 % @evidence:experiments/results/runs/B2_trace_gen_8b__llama3_1_8b__trace__vr_sketch_mlora_qr__seed42/task_matrix.json#R_matrix.7.3
+   & 87.58 % @evidence:experiments/results/runs/B2_trace_gen_8b__llama3_1_8b__trace__vr_sketch_mlora_qr__seed42/task_matrix.json#R_matrix.7.4
+   & 74.07 % @evidence:experiments/results/runs/B2_trace_gen_8b__llama3_1_8b__trace__vr_sketch_mlora_qr__seed42/task_matrix.json#R_matrix.7.5
+   & 57.85 % @evidence:experiments/results/runs/B2_trace_gen_8b__llama3_1_8b__trace__vr_sketch_mlora_qr__seed42/task_matrix.json#R_matrix.7.6
+   & 69.69 % @evidence:experiments/results/runs/B2_trace_gen_8b__llama3_1_8b__trace__vr_sketch_mlora_qr__seed42/task_matrix.json#R_matrix.7.7
+   & 64.94 % @evidence:experiments/results/runs/B2_trace_gen_8b__llama3_1_8b__trace__vr_sketch_mlora_qr__seed42/metrics.json#LA
+   & 65.20 % @evidence:experiments/results/runs/B2_trace_gen_8b__llama3_1_8b__trace__vr_sketch_mlora_qr__seed42/metrics.json#OP
+  \\
+\textsc{VR-TSLoRA} (Tangent \texttt{NS}$_5$)
+   & 8.82 % @evidence:experiments/results/runs/B2_trace_gen_8b__llama3_1_8b__trace__vr_tslora__seed42/task_matrix.json#R_matrix.7.0
+   & 0.40 % @evidence:experiments/results/runs/B2_trace_gen_8b__llama3_1_8b__trace__vr_tslora__seed42/task_matrix.json#R_matrix.7.1
+   & 58.57 % @evidence:experiments/results/runs/B2_trace_gen_8b__llama3_1_8b__trace__vr_tslora__seed42/task_matrix.json#R_matrix.7.2
+   & 51.10 % @evidence:experiments/results/runs/B2_trace_gen_8b__llama3_1_8b__trace__vr_tslora__seed42/task_matrix.json#R_matrix.7.3
+   & 42.89 % @evidence:experiments/results/runs/B2_trace_gen_8b__llama3_1_8b__trace__vr_tslora__seed42/task_matrix.json#R_matrix.7.4
+   & 66.67 % @evidence:experiments/results/runs/B2_trace_gen_8b__llama3_1_8b__trace__vr_tslora__seed42/task_matrix.json#R_matrix.7.5
+   & 58.77 % @evidence:experiments/results/runs/B2_trace_gen_8b__llama3_1_8b__trace__vr_tslora__seed42/task_matrix.json#R_matrix.7.6
+   & 69.89 % @evidence:experiments/results/runs/B2_trace_gen_8b__llama3_1_8b__trace__vr_tslora__seed42/task_matrix.json#R_matrix.7.7
+   & 53.81 % @evidence:experiments/results/runs/B2_trace_gen_8b__llama3_1_8b__trace__vr_tslora__seed42/metrics.json#LA
+   & 44.64 % @evidence:experiments/results/runs/B2_trace_gen_8b__llama3_1_8b__trace__vr_tslora__seed42/metrics.json#OP
+  \\
+\textsc{VR-WhitenLoRA} (Unclipped $c_{\mathrm{clip}}\!\to\!\infty$)
+   & 54.51 % @evidence:experiments/results/runs/S2_B4_sens_trace_8b__llama3_1_8b__trace__vr_whiten_unclipped_adamw__seed42/task_matrix.json#R_matrix.7.0
+   & 66.13 % @evidence:experiments/results/runs/S2_B4_sens_trace_8b__llama3_1_8b__trace__vr_whiten_unclipped_adamw__seed42/task_matrix.json#R_matrix.7.1
+   & 59.97 % @evidence:experiments/results/runs/S2_B4_sens_trace_8b__llama3_1_8b__trace__vr_whiten_unclipped_adamw__seed42/task_matrix.json#R_matrix.7.2
+   & 52.62 % @evidence:experiments/results/runs/S2_B4_sens_trace_8b__llama3_1_8b__trace__vr_whiten_unclipped_adamw__seed42/task_matrix.json#R_matrix.7.3
+   & 90.58 % @evidence:experiments/results/runs/S2_B4_sens_trace_8b__llama3_1_8b__trace__vr_whiten_unclipped_adamw__seed42/task_matrix.json#R_matrix.7.4
+   & 72.84 % @evidence:experiments/results/runs/S2_B4_sens_trace_8b__llama3_1_8b__trace__vr_whiten_unclipped_adamw__seed42/task_matrix.json#R_matrix.7.5
+   & 61.23 % @evidence:experiments/results/runs/S2_B4_sens_trace_8b__llama3_1_8b__trace__vr_whiten_unclipped_adamw__seed42/task_matrix.json#R_matrix.7.6
+   & 70.03 % @evidence:experiments/results/runs/S2_B4_sens_trace_8b__llama3_1_8b__trace__vr_whiten_unclipped_adamw__seed42/task_matrix.json#R_matrix.7.7
+   & 66.44 % @evidence:experiments/results/runs/S2_B4_sens_trace_8b__llama3_1_8b__trace__vr_whiten_unclipped_adamw__seed42/metrics.json#LA
+   & 65.99 % @evidence:experiments/results/runs/S2_B4_sens_trace_8b__llama3_1_8b__trace__vr_whiten_unclipped_adamw__seed42/metrics.json#OP
+  \\
+\textsc{VR-WhitenLoRA} (\texttt{Kaiming-Uniform} init)
+   & 55.11 % @evidence:experiments/results/runs/S2_B4_sens_trace_8b__llama3_1_8b__trace__vr_whiten_kaiming_adamw__seed42/task_matrix.json#R_matrix.7.0
+   & 65.52 % @evidence:experiments/results/runs/S2_B4_sens_trace_8b__llama3_1_8b__trace__vr_whiten_kaiming_adamw__seed42/task_matrix.json#R_matrix.7.1
+   & 60.84 % @evidence:experiments/results/runs/S2_B4_sens_trace_8b__llama3_1_8b__trace__vr_whiten_kaiming_adamw__seed42/task_matrix.json#R_matrix.7.2
+   & 51.16 % @evidence:experiments/results/runs/S2_B4_sens_trace_8b__llama3_1_8b__trace__vr_whiten_kaiming_adamw__seed42/task_matrix.json#R_matrix.7.3
+   & 91.78 % @evidence:experiments/results/runs/S2_B4_sens_trace_8b__llama3_1_8b__trace__vr_whiten_kaiming_adamw__seed42/task_matrix.json#R_matrix.7.4
+   & 70.37 % @evidence:experiments/results/runs/S2_B4_sens_trace_8b__llama3_1_8b__trace__vr_whiten_kaiming_adamw__seed42/task_matrix.json#R_matrix.7.5
+   & 60.00 % @evidence:experiments/results/runs/S2_B4_sens_trace_8b__llama3_1_8b__trace__vr_whiten_kaiming_adamw__seed42/task_matrix.json#R_matrix.7.6
+   & 70.01 % @evidence:experiments/results/runs/S2_B4_sens_trace_8b__llama3_1_8b__trace__vr_whiten_kaiming_adamw__seed42/task_matrix.json#R_matrix.7.7
+   & 65.43 % @evidence:experiments/results/runs/S2_B4_sens_trace_8b__llama3_1_8b__trace__vr_whiten_kaiming_adamw__seed42/metrics.json#LA
+   & 65.60 % @evidence:experiments/results/runs/S2_B4_sens_trace_8b__llama3_1_8b__trace__vr_whiten_kaiming_adamw__seed42/metrics.json#OP
+  \\
+\bottomrule
+\end{tabular}%
+}
+\end{small}
+\end{center}
+\end{table*}

@@ -1,0 +1,500 @@
+{"pred": "There are 700 bees. There are twice as many worker bees as baby bees. So there are 700 / 2 = 350 baby bees. There are twice as many babies as queens. So there are 350 / 2 = 175 queens.", "gold": "400", "correct": false}
+{"pred": "Janet bought the brooch for $500. She paid $800 for the material. She paid $800 for the jeweler to construct it. 10% of $800 is 0.1 x 800 = 80. 500 + 800 + 80 = 1480.", "gold": "1430", "correct": false}
+{"pred": "3500", "gold": "525", "correct": false}
+{"pred": "Elijah’s dog is 60 / 4 = 15 pounds. Kory’s dog is 60 pounds. So Elijah’s dog is 15 pounds.", "gold": "105", "correct": false}
+{"pred": "The boat took 10 seconds to row 1 foot. 10 x 20 = 200. The boat took 64 - 200 = 44 seconds to reach shore.", "gold": "16", "correct": false}
+{"pred": "The average age of the group is (3 + 4 + 2 + 5) / 4 = 3.5. Since Helene is twice as old as the average age, she is 2 x 3.5 = 7.5.", "gold": "3", "correct": false}
+{"pred": "The starting value is 20. Half of the number is 10. 20 + 10 = 30. 30 / 5 = 6. 6 * 20 - 12 = 120 - 12 = 108.", "gold": "48", "correct": false}
+{"pred": "If 9 is 3 quarters of the novels she has written this year, then 9 / 3 = 3. So she has written 3 + 9 = 12 novels this year.", "gold": "12", "correct": true}
+{"pred": "9", "gold": "10", "correct": false}
+{"pred": "Janet makes 10 + 15 = 25 dollars per hour. She wants to save 20% of 10000 dollars. 20% of 10000 is 0.20 x 10000 = 2000. 25 x 2000 = 5000. 5000 / 25 = 200", "gold": "2", "correct": false}
+{"pred": "4", "gold": "17", "correct": false}
+{"pred": "David buys 9 ride bracelets for 9 x 30 = 270 dollars. He buys 9 ride tickets for 9 x 2 = 18 dollars. 270 - 18 = 252.", "gold": "6", "correct": false}
+{"pred": "Uncle Ben has 4 horses. Each horse consumes 5 pounds of oats per meal. He feeds his horses twice a day. So each horse consumes 5 x 2 = 10 pounds of oats per day. 10 x 5 = 50.", "gold": "4", "correct": false}
+{"pred": "Janet started with 22 green pens. She bought 6 bags of blue pens, so she had 22 + 6 = 28. She bought 2 bags of red pens, so she had 28 + 2 = 30.", "gold": "98", "correct": false}
+{"pred": "Let A = number of books Anne has. Then Sofie has A + 25 books. Fawn has A + 12 books. Together they have 85 books. A + (A + 25) + (A + 12) = 85", "gold": "28", "correct": false}
+{"pred": "Will buys 15 oranges. The oldest son is 8 years old. The youngest is 4 years old. 15 - 8 - 4 = 3", "gold": "3", "correct": true}
+{"pred": "Amy started with 8 eyeshadow palettes. 2 palettes were stolen. 8 - 2 = 6.", "gold": "19", "correct": false}
+{"pred": "Rafaela received 40 x 20 = 800 dollars. Julieta received 10% less than Rafaela, so 800 - (10/100)800 = 720. 800 + 720 = 1520.", "gold": "1520", "correct": true}
+{"pred": "Zack's locker is 5 x 2 = 10. Peter's locker is 5 x 4 = 20.", "gold": "40", "correct": false}
+{"pred": "Carrie started with 10 x 20 = 200 dollars. She spent 140 quarters, which is 140 x 0.25 = 35 dollars. 200 - 35 = 165.", "gold": "155", "correct": false}
+{"pred": "Elvis traveled 5 miles west and then 8 miles east. So he traveled a total of 5 + 8 = 13 miles.", "gold": "54", "correct": false}
+{"pred": "Sofie will walk 10 x 7 = 70 miles. Brian will walk 10 - 70 = -60 miles.", "gold": "35", "correct": false}
+{"pred": "Rick killed 10 wolves and 15 cougars last night. Today he killed 3 x 10 = 30 wolves and 3 fewer cougars than last night, so 15 - 3 = 12 cougars. 10 + 30 + 12 = 52", "gold": "73", "correct": false}
+{"pred": "6,030", "gold": "62", "correct": false}
+{"pred": "Carmen started with 0 minutes. 10 minutes for each crossword puzzle will be 3 x 10 = 30 minutes. 5 minutes for each sudoku puzzle will be 8 x 5 = 40 minutes. 30 + 40 = 70.", "gold": "70", "correct": true}
+{"pred": "32 - 9 - 6 + 3 = 16", "gold": "20", "correct": false}
+{"pred": "John bought 3 goats for 500 dollars each. 3 x 500 = 1500 dollars. He also bought 2 cows for 1500 dollars each. 2 x 1500 = 3000 dollars.", "gold": "4500", "correct": false}
+{"pred": "Jen works 7.5 hours a day 6 days a week. 7.5 x 6 = 45. 45 x 4 = 180.", "gold": "280", "correct": false}
+{"pred": "The pirates dug 10 + 13 + 8 = 31 holes in the first three days. The island had four times as many holes as it did at the end of the first day. So it had 4 x 31 = 124 holes. 124 - 31 = 93", "gold": "11", "correct": false}
+{"pred": "Finley started off in first. She fell back 5 spots, so she was 6th. She moved ahead 2 spots, so she was 4th. She fell behind 3 spots, so she was 7th. She jumped ahead 1 spot, so she was 5th.", "gold": "6", "correct": false}
+{"pred": "1955 - 325 = 1220", "gold": "655", "correct": false}
+{"pred": "James runs 3 sprints 3 times a week. 3 x 3 = 9.", "gold": "540", "correct": false}
+{"pred": "The price of the red car is 40% less than the price of the blue car. 40% of 100 is 40. 100 - 40 = 60. The red car costs 60.", "gold": "160", "correct": false}
+{"pred": "The average score is the sum of the scores divided by the number of tests. The sum of the scores is 89 + 71 + 92 + 100 + 86 = 446. The number of tests is 5. The average is 446 / 5 = 89. The score Brinley needs on the sixth test is 93 - 89 = 4.", "gold": "98", "correct": false}
+{"pred": "40", "gold": "8", "correct": false}
+{"pred": "Jana started with 27 puppies. Two thirds of 27 is 18. 18 is one third of 54. 54 - 18 = 36.", "gold": "6", "correct": false}
+{"pred": "120", "gold": "110", "correct": false}
+{"pred": "The company sold 4000 gallons of milk at $3.5 per gallon. 4000 x 3.5 = 14000. 2/5 of 14000 is 5600. The company returned 5600 gallons of milk. 14000 - 5600 = 8400.", "gold": "5600", "correct": false}
+{"pred": "Marcy makes 50000 candles. 5% of 50000 is 2500.", "gold": "25", "correct": false}
+{"pred": "Annika started with 50 dollars. She spent 50 / 2 = 25 dollars on food and snacks. She spent 10 more dollars for rides. 50 - 25 - 10 = 15.", "gold": "15", "correct": true}
+{"pred": "6", "gold": "56", "correct": false}
+{"pred": "James runs 12 x 5 = 60 miles a week. 60 / 10 = 6", "gold": "6", "correct": true}
+{"pred": "Tyson runs 5000 meters every day. If he trains for a month, he will run 5000 x 30 = 150000 meters.", "gold": "180000", "correct": false}
+{"pred": "The first scene has 2 x 54 = 108 lines. The second scene has 6 + 4/5 x 54 = 54 + 36 = 90 lines.", "gold": "138", "correct": false}
+{"pred": "James pays 5000 dollars a month to rent a hanger.  He spends 5000 * 12 = 60,000 dollars on fuel.  The plane cost 150,000 dollars.  So the total cost is 150,000 + 60,000 = 210,000.", "gold": "330000", "correct": false}
+{"pred": "Terry sold 6 milkshakes for 6 x 5.50 = 33 dollars. He sold 9 burger platters for 9 x 11 = 99 dollars. He sold 20 sodas for 20 x 1.50 = 30 dollars. 33 + 99 + 30 = 162.", "gold": "162", "correct": true}
+{"pred": "Marilyn sold 10 x 88,000 = 880,000 copies.", "gold": "8000", "correct": false}
+{"pred": "Audrey needs to get 70% of 110 questions correct on the first test. 70% of 110 is 0.7 x 110 = 77. She got 60% of 70 questions correct on the first test. 60% of 70 is 0.6 x 70 = 42. The second test has 40 questions. 77 - 42 = 35.", "gold": "35", "correct": true}
+{"pred": "75", "gold": "25", "correct": false}
+{"pred": "The regular price of popcorn is $1", "gold": "4", "correct": false}
+{"pred": "After 15 days, the person will grow 5 extra arms and 3 extra legs", "gold": "8", "correct": false}
+{"pred": "Jack drives 75 miles each way. 75 + 75 = 150. He spends 6 hours at the museum. 150 + 6 = 156.", "gold": "10", "correct": false}
+{"pred": "Martha has 3 grandchildren. She wants to make a hat, scarf, sweater, mittens, and socks for each. It takes 2 skeins of wool for a hat, 4 for a scarf, 12 for a sweater, 1 for a pair of mittens, and 2 for a pair of socks. 3 x 2 = 6 for hats, 3 x 4 = 12 for scarves, 3 x 12 = 36 for sweaters, 3 x 1 = 3 for mittens, and 3 x 2 = 6 for socks. 6 + 12 + 36 + 3 + 6 = 63", "gold": "63", "correct": true}
+{"pred": "Mattison is 60 inches tall. The first floor is 3 times as high as he is. So the first floor is 60 x 3 = 180 inches. The second floor is 7 times as high as he is. So the second floor is 60 x 7 = 420 inches.", "gold": "240", "correct": false}
+{"pred": "Jairus gets 20 x 0.8 = 16 dollars. Jenny gets 20 x 0.5 = 10 dollars. 16 - 10 = 6", "gold": "6", "correct": true}
+{"pred": "Henry needs 4 wheels for each car and 2 wheels for each motorcycle. He needs 57 cars and 73 motorcycles. So he needs 4 x 57 + 2 x 73 = 228 + 146 = 374 wheels.", "gold": "276", "correct": false}
+{"pred": "Jim gets 4 x 50,000 = 200,000 dollars from the loans. He also gets 25 x 4 = 100,000 dollars from the 25k a year job. 200,000 + 100,000 = 300,000", "gold": "4", "correct": false}
+{"pred": "Anthony will send 700 small coupons. 700 x 5 = 3500 cents. He will send 1400 big coupons. 1400 x 15 = 21,000 cents. 3500 + 21,000 = 25,500 cents.", "gold": "245", "correct": false}
+{"pred": "Dale started with 100 candies. He sold 150. He ordered 100 more. 100 + 150 + 100 = 350", "gold": "50", "correct": false}
+{"pred": "Randy started with 9 + 4 + 5 = 18 cookies. He ate 3 for an early snack, 1 of each flavor for lunch, 2 for dinner, and 4 of each flavor for dinner. 18 - 3 - 1 - 2 - 4 = 8", "gold": "23", "correct": false}
+{"pred": "Ophelia has 20 - 2 = 18 sofas. Jenna has 3 x 18 = 54 chairs.", "gold": "172", "correct": false}
+{"pred": "Lauren needs 20 years to save for retirement. She needs 40% of her current salary, which is 40% of 100,000, or 0.4 x 100,000 = 40,000.", "gold": "40", "correct": false}
+{"pred": "The 5-year-old tree produces 50 fruits. The 6-year-old tree produces 3 x 50 = 150 fruits. The 7-year-old tree produces 7 x 150 = 1050 fruits. The 8-year-old tree produces 200 fruits. The 9-year-old tree produces 20 x 1050 = 21000 fruits. The 10-year-old tree produces 21000 + 20 = 21200 fruits.", "gold": "2350", "correct": false}
+{"pred": "Howard started with 100 dollars. On Monday, he spent 8 dollars. On Tuesday, he spent 8 * 2 = 16 dollars. On Wednesday, he spent 16 * 4 = 64 dollars. 100 - 8 - 16 - 64 = 8.", "gold": "12", "correct": false}
+{"pred": "2 x 13 = 26. 26 - 11 - 2 x 0.5 = 26 - 11 - 1 = 14", "gold": "6", "correct": false}
+{"pred": "6", "gold": "12", "correct": false}
+{"pred": "Jenna starts with 8 sapphires. She trades 3 for 2 rubies. 8 + 3 = 11. 11 sapphires are worth 11 x 800 = 8800. 2 rubies are worth 2 x 1200 = 2400. 8800 + 2400 = 11200.", "gold": "6400", "correct": false}
+{"pred": "There are 12 blue gumballs. 4 times the number of blue gumballs is 4 x 12 = 48. 48 + 22 = 70.", "gold": "70", "correct": true}
+{"pred": "John started with 20 people. He beat 80% of them. 0.8 x 20 = 16", "gold": "4", "correct": false}
+{"pred": "30", "gold": "12", "correct": false}
+{"pred": "Patty charged $40 to visit the house. She charged $35 per hour for labor. The job took 2.25 hours. 40 + 35 x 2.25 = 40 + 79.50 = 119.50", "gold": "205", "correct": false}
+{"pred": "The girls had 11 + 7 = 18 dollars. They gave 9 dollars to their father. 18 - 9 = 9.", "gold": "14", "correct": false}
+{"pred": "10", "gold": "1", "correct": false}
+{"pred": "The toy was originally $40. In November, it was $40. In December, it was 40 + 40 x 0.8 = 40 + 32 = 72. In January, it was 72 - 72 x 0.5 = 72 - 36 = 36.", "gold": "36", "correct": true}
+{"pred": "Tasha made 3 x 5 = 15 times as much from mowing lawns as from selling lemonade. She made 80 + 15 = 95.", "gold": "26", "correct": false}
+{"pred": "Sally started with 200 dollars. She received 420 dollars. 420 - 200 = 220", "gold": "80", "correct": false}
+{"pred": "Alain's mom bought 5 packs of red pens. She bought twice the amount of black pens than the red pens. So she bought 5 x 2 = 10 packs of black pens. Each pack has 5 pens. 5 x 10 = 50.", "gold": "75", "correct": false}
+{"pred": "Craig started with 2 twenty dollar bills. 6 squirt guns for 2 dollars each will be 6 x 2 = 12 dollars. 3 packs of water balloons for 3 dollars each will be 3 x 3 = 9 dollars. 2 + 12 + 9 = 23", "gold": "19", "correct": false}
+{"pred": "Let's say Jerry has R red chickens and W white chickens. Jerry collects 42 eggs. 3R + 5W = 42", "gold": "4", "correct": false}
+{"pred": "Andy's car consumes 10 MPG. If the price of gas is $3 per gallon, then 10 MPG will cost 10 x 3 = 30 dollars per week.", "gold": "15", "correct": false}
+{"pred": "20 playlists will last 20 x 10 = 200 hours.", "gold": "60000", "correct": false}
+{"pred": "Melanie's father started with 50 cows and 20 chickens. Milkie Cows Limited brought him 20 cows per day for 21 days, so 20 x 21 = 420 cows. Broilers Limited brought him 10 chickens per day for 21 days, so 10 x 21 = 210 chickens. 50 + 420 + 210 = 680", "gold": "700", "correct": false}
+{"pred": "Naomi caught 17 fish. Tommy caught 3 more than Naomi. So Tommy caught 17 + 3 = 20.", "gold": "14", "correct": false}
+{"pred": "500 + 1500 + 125 = 2000", "gold": "2,125", "correct": false}
+{"pred": "Becky ate 10 slices. Jake ate 3 - 10 = -7. Silvia ate 2 x 7 = 14.", "gold": "31", "correct": false}
+{"pred": "2 pounds of passion fruit and 1.5 pounds of jackfruit are needed for 1 jar. 2 x 1.5 = 3 pounds of fruit are needed for 10 jars. 3 x 10 = 30 pounds of fruit are needed. 30 x 6 = 180 dollars is the cost of the fruit. 180 + 50 = 230.", "gold": "60", "correct": false}
+{"pred": "The team played 22 games. They won 8 more than they lost. So they won 22 + 8 = 30.", "gold": "15", "correct": false}
+{"pred": "The train travels 75 + 100 + 50 = 225 miles.  It does this trip 3 times a day.  225 / 3 = 75.  75 / 18,000 = 0.00417", "gold": "20", "correct": false}
+{"pred": "The first dog needs 1 mile. The second dog needs 4 miles. The third dog needs 3 miles. 1 + 4 + 3 = 8", "gold": "4", "correct": false}
+{"pred": "Cindy has 4 pets. Marcia has 2 more than Cindy. So Marcia has 4 + 2 = 6 pets. Jan has 3 times 6, which is 18. 4 + 6 + 18 = 28.", "gold": "28", "correct": true}
+{"pred": "James delivered 66 messages to Ms. Thompson. He delivered 1/3 as many messages to Mr. Yu. 1/3 of 66 is 22. 66 + 22 = 88.", "gold": "88", "correct": true}
+{"pred": "There were 175 diamonds. There were 35 fewer rubies than diamonds. So there were 175 - 35 = 140 rubies. There were twice the number of emeralds than rubies. So there were 140 x 2 = 280 emeralds.", "gold": "595", "correct": false}
+{"pred": "Mike has 600 movies. A third of the movies are in series. 600 / 3 = 200. 200 movies are in series. 200 / 40 = 5. 5 movies are older. 5 x 5 = 25. 600 - 200 - 5 = 395.", "gold": "4400", "correct": false}
+{"pred": "Christina had 12 good days and 8 bad days. The first 8 days were good, the next 8 were bad, and the last 8 were good. So the last 8 days were neutral. 12 + 8 + 8 = 28", "gold": "2", "correct": false}
+{"pred": "Newton started with 5 apples. 2 fell out of the tree, 1 landed on his head, 5 more fell out of the tree, 1 more fell out of the tree, and 6 more fell out of the tree.  So he brought home 5 + 1 + 5 + 1 + 6 = 18.", "gold": "11", "correct": false}
+{"pred": "Doctor Jones will have 9 x 20 = 180 minutes. 180 / 60 = 3", "gold": "1", "correct": false}
+{"pred": "Hannah burns 500 + 600 = 1100 calories. 1100 / 200 = 5.5", "gold": "800", "correct": false}
+{"pred": "Christina invited 16 friends. 16 x .75 = 12 gift bags. 12 x 2 = 24.", "gold": "24", "correct": true}
+{"pred": "Kimo has 3 x 1 = 3 hours on Mondays, Wednesdays, and Fridays.  He has 2 x 2 = 4 hours on Tuesdays and Thursdays.  So in total, he has 3 + 4 = 7 hours per week.  16 x 7 = 112", "gold": "272", "correct": false}
+{"pred": "The bush has 6 x 20 = 120 clusters of fruit. 120 + 67 = 187.", "gold": "187", "correct": true}
+{"pred": "John has 6 periods a day.  He has 2 extra classes.  6 + 2 = 8.  He has 40 minutes per class.  8 x 40 = 320.  He spends 1/16 of his time on Saturday and Sunday.  1/16 x 10 = 5.  320 + 5 = 325.", "gold": "30", "correct": false}
+{"pred": "John buys 3 bags of 10 ounces each. 3 x 10 = 30 ounces. 30 / 30 = 1", "gold": "90", "correct": false}
+{"pred": "The first guess is 80. The second guess is 20 + 40 = 60. The third guess is 80 + 10 = 90. The average guess is (80 + 60 + 90) / 3 = 70.", "gold": "80", "correct": false}
+{"pred": "Walt walked 4 miles on Monday. 6 times that is 6 x 4 = 24. 24 + 41 = 65.", "gold": "13", "correct": false}
+{"pred": "10 packs of balloons have 30 balloons per pack. 10 x 30 = 300. 300 - 12 = 288.", "gold": "288", "correct": true}
+{"pred": "There are 30 sheets of paper on a pad of paper. Miguel uses 2 pads a week. 30 x 2 = 60.", "gold": "240", "correct": false}
+{"pred": "The Adams family made 7995 cookies. They made 7995 - 7990 = 5 cookies.", "gold": "2325", "correct": false}
+{"pred": "There are 6 Pomeranian girls. If two thirds of the puppies are Pomeranians, then 6 / 3 = 2. So there are 2 more Pomeranians. 6 + 2 = 8", "gold": "27", "correct": false}
+{"pred": "The groomer charges 100 dollars. A 30% discount is 30/100 x 100 = 30 dollars. 100 - 30 = 70.", "gold": "70", "correct": true}
+{"pred": "The mechanic charges $60 for truck tires and $40 for car tires. On Thursday, the mechanic repaired 6 truck tires and 4 car tires. 6 + 4 = 10. On Friday, the mechanic repaired 12 car tires and didn't repair any truck tires. 12 + 0 = 12.", "gold": "40", "correct": false}
+{"pred": "There are 4 movies on Saturday. There are 4 - 1 = 3 movies on Sunday. 4 + 3 = 7. 7 x 4 = 28.", "gold": "24", "correct": false}
+{"pred": "There are 31 days in March. 1000 members x 3 posts per day = 3000.", "gold": "93000", "correct": false}
+{"pred": "Saanvi had 14 mL of the first medicine. She had to combine it with 3 times that amount of the second medicine. So she had 14 x 3 = 42 mL of the second medicine. 14 + 42 = 56.", "gold": "448", "correct": false}
+{"pred": "Seth started with 56 stickers. He gave 28 stickers to Luis. Luis had 28. He gave 7 stickers to Kris. Kris had 7. So Seth had 56 - 28 - 7 = 21", "gold": "64", "correct": false}
+{"pred": "The mural used 12 pints of paint in all. Half of the mural is yellow. 12 / 2 = 6.", "gold": "2", "correct": false}
+{"pred": "Ram starts with 25 pens. He can make 5 pens from 5 empty pens. 25 - 5 = 20", "gold": "31", "correct": false}
+{"pred": "Tom found 214 seashells. Nancy found 432 seashells. Benny found 86 seashells. 214 + 432 + 86 = 748", "gold": "665", "correct": false}
+{"pred": "10 - 15 = -5", "gold": "3", "correct": false}
+{"pred": "Lisa sold 3.5 boxes. Peter sold 4.5 boxes. 3.5 + 4.5 = 8.", "gold": "8", "correct": true}
+{"pred": "Boris produces 50,000 bars each month. The first week he produces 50,000 + 8,000 = 58,000 bars. The second week he produces 29,000 bars. The third week he produces 29,000 x 3 = 87,000 bars. 58,000 + 29,000 + 87,000 = 164,000", "gold": "14,000", "correct": false}
+{"pred": "The big pool had twice as much water as the small pool 4 minutes ago. So it had 2 x 4 = 8 gallons. The big pool now has 8 + 4 = 12 gallons. The small pool now has 12 - 8 = 4 gallons.", "gold": "8", "correct": false}
+{"pred": "The difference between the number of snails in the two aquariums is 32 - 4 = 28. This difference is twice the number of fish in both aquariums. So the number of fish in each aquarium is 28 / 2 = 14.", "gold": "7", "correct": false}
+{"pred": "The plane travels 1200 miles in 3 hours. To travel 2000 miles, it will take 2000 / 1200 = 5/3 hours.", "gold": "5", "correct": false}
+{"pred": "The cost of the tickets was 20.25. The cost of the food was 4.50 less. 20.25 - 4.50 = 15.75. The cost of the tickets and food was 15.75 + 15.75 = 31.50. 31.50 / 3 = 10.50", "gold": "34", "correct": false}
+{"pred": "Charmaine is currently 5 years old. 4 years from now, she will be 5 + 4 = 9.", "gold": "8", "correct": false}
+{"pred": "Juice Box A is 4 dollars. Juice Box B is 5 dollars more than Juice Box A. So Juice Box B is 4 + 5 = 9 dollars. Juice Box C is 7 dollars more than Juice Box A. So Juice Box C is 4 + 7 = 11 dollars. 9 - 11 = -2", "gold": "2", "correct": false}
+{"pred": "The price of each computer was 700 + 700 x 0.10 = 770. 500 computers at 770 dollars each will be 500 x 770 = 385000.", "gold": "385000", "correct": true}
+{"pred": "The makeup artist charges 250 dollars per hour.  She works 6 hours a day, 4 times a week.  6 x 4 = 24.  250 x 24 = 6000.  6000 - 600 = 5400.", "gold": "27000", "correct": false}
+{"pred": "Adrianne started with 20 beads. Her mother gave her 20. Her sister gave her 10 more. Her friend gave her 20 * 2 = 40. 20 + 20 + 10 + 40 = 90.", "gold": "90", "correct": true}
+{"pred": "The phone is at 60% charged. 60% is 3/5. 3/5 = 0.6", "gold": "2", "correct": false}
+{"pred": "The crocodile grows 8 inches in 4 years. So in 1 year it will grow 8 / 4 = 2 inches. In 13 years it will grow 2 * 13 = 26 inches.", "gold": "26", "correct": true}
+{"pred": "There are 35 marshmallows in the bag. John and DeSean made 9 S'mores each. They dropped 3 marshmallows on the ground. 35 - 9 - 9 = 17", "gold": "7", "correct": false}
+{"pred": "Sasha bought 10 boards for 10 x 10 = 100 dollars. She also bought 5 boards for 16 x 5 = 80 dollars. 100 + 80 = 180.", "gold": "90", "correct": false}
+{"pred": "Jeff started with 8 dozen glasses. 12 dozen is 96. 8 + 96 = 104. 4 dozen plates. 12 dozen is 48. 104 + 48 = 152", "gold": "128", "correct": false}
+{"pred": "Violetta needs 5 crayons. 5 x 2 = 10. She has 20 dollars. 20 - 10 = 10.", "gold": "10", "correct": true}
+{"pred": "Carol spent 4 hours writing the song. She spent half of that time recording it, which is 4 / 2 = 2 hours. She spent 90 minutes editing it. 4 + 2 + 90 = 96. 96 / 60 = 1.6", "gold": "20", "correct": false}
+{"pred": "Jordan plays 7 x 2 = 14 hours of video games. He earns 10 dollars an hour. 14 x 10 = 140.", "gold": "140", "correct": true}
+{"pred": "Mr. Jackson needs 27 / 2 = 13.5", "gold": "7", "correct": false}
+{"pred": "8 pens will cost 8 x 1.20 = 12 dollars.", "gold": "12", "correct": true}
+{"pred": "Tobias started with 60 pieces. On the first day, he ate 2/5 of 60. 2/5 * 60 = 24. 60 - 24 = 36. On the second day, he ate 10. 36 + 10 = 46.", "gold": "48", "correct": false}
+{"pred": "The soup cost 25% more than the bagel. 25% of 4 is 1. So the soup cost 4 + 1 = 5 dollars. The cake cost half of the bagel. The bagel cost 4 dollars. So the cake cost 4 / 2 = 2 dollars. 5 + 2 = 7.", "gold": "11", "correct": false}
+{"pred": "Grace weighs 125 pounds. 4 times 125 is 500. 500 - 2 = 498.", "gold": "623", "correct": false}
+{"pred": "The DIY wallpaper will cost 80% of the original price. 80% of 400 is 0.8 x 400 = 320.", "gold": "320", "correct": true}
+{"pred": "The ratio of popsicles that Betty and Sam have is 5:6. This means that for every 5 popsicles Betty has, Sam has 6. The total number of popsicles they have together is 165. 5 + 6 = 11. 165 - 11 = 154.", "gold": "15", "correct": false}
+{"pred": "120", "gold": "210", "correct": false}
+{"pred": "Each raised bed is 2 x 8 x 2 = 32 cubic feet. 10 raised beds is 10 x 32 = 320 cubic feet. 320 / 2 = 160.", "gold": "1920", "correct": false}
+{"pred": "On Monday, the tank had 17 feet of water. On Tuesday, it had 7 feet more, so 17 + 7 = 24 feet. On Wednesday, it was two thirds of 24, so 24 * 2/3 = 16.", "gold": "16", "correct": true}
+{"pred": "The biggest waterslide is 300 feet long. The second biggest is 240 feet long. 300 - 240 = 60.", "gold": "2", "correct": false}
+{"pred": "The news website published 20 x 28 = 560 articles. The sister company published 10 x 28 = 280 articles. 560 + 280 = 840", "gold": "840", "correct": true}
+{"pred": "450 - 120 = 330", "gold": "255", "correct": false}
+{"pred": "Aries gets 40% of 60, which is 24. The rest is 26. Aries is sure to get 75% of 24, which is 18.", "gold": "36", "correct": false}
+{"pred": "Jack started with 100 dollars. Sophia gave him 1/5 of her 100 dollars. 1/5 x 100 = 20. So Jack has 100 + 20 = 120.", "gold": "120", "correct": true}
+{"pred": "There are 9 red sticks. There are 5 more blue sticks than red. So there are 9 + 5 = 14 blue sticks. There are 3 less yellow sticks than blue. So there are 14 - 3 = 11 yellow sticks.", "gold": "34", "correct": false}
+{"pred": "To dig a hole, Bob will need to dig 6 x 4 x 3 = 72 cubic feet. 72 / 3 = 24", "gold": "216", "correct": false}
+{"pred": "Ryan plants 2 flowers a day. 15 days is 15 * 2 = 30 flowers. 30 - 5 = 25.", "gold": "25", "correct": true}
+{"pred": "There are 27 unicorns. One third of them are in the Scottish Highlands. 27 / 3 = 9. So 9 unicorns are in the Scottish Highlands. 27 - 9 = 18.", "gold": "6", "correct": false}
+{"pred": "There were 24 liters of water. Two girls each got 1/6 of that. 1/6 * 24 = 4. So 4 liters were taken. 24 - 4 = 20.", "gold": "10", "correct": false}
+{"pred": "Pam rode the roller coaster 2 times. She rode the luge 2 times. So she used 2 + 2 = 4 tickets.", "gold": "60", "correct": false}
+{"pred": "Rose bought 5 x 12 = 60 eggs. 60 / 12 = 5. 5 x 1 = 5. 2.40 - 5 =  - 0.60", "gold": "8", "correct": false}
+{"pred": "Digimon was 20 years old. John is 28. 28 - 20 = 8", "gold": "24", "correct": false}
+{"pred": "There are 100 hats. Half of the hats are red. 100 / 2 = 50. 50 - 25 = 25. 25 is the number of white hats.", "gold": "20", "correct": false}
+{"pred": "Mr. Smith started with 55 goats in Farm X and 45 goats in Farm Y. He sold 10 goats from Farm X. 55 - 10 = 45. He sold twice as many goats from Farm Y, so 2 x 10 = 20. 45 + 20 = 65.", "gold": "70", "correct": false}
+{"pred": "Henry started with 60 miles. He traveled 20 miles first. Then he traveled 15 miles. 60 - 20 - 15 = 25.", "gold": "25", "correct": true}
+{"pred": "Aliya is 3 years old. Shawna is 3 x 3 = 9 years old. Shawna's father is 5 x 9 = 45 years old.", "gold": "45", "correct": true}
+{"pred": "There were originally 82 teachers. 13 were sick. 82 - 13 = 69.", "gold": "78", "correct": false}
+{"pred": "25", "gold": "60", "correct": false}
+{"pred": "The ratio of Gerald's money to Julia's money is 3:2. This means that for every 5 parts of money, 3 parts are Gerald's and 2 parts are Julia's. If Gerald spent $10, then 10/5 = 2 parts of the money. 2 parts is 2/5 of the money. 2/5 of 100 is 40. 100 - 40 = 60.", "gold": "50", "correct": false}
+{"pred": "Jason earned 3 x 14 = 42 dollars for doing his laundry.  Jason earned 1 x 14 = 14 dollars for cleaning his room.  Jason earned 6 x 0.75 = 4.50 dollars for taking the trash out twice.  Jason earned 6 x 0.50 = 3.00 dollars for emptying the dishwasher.  So Jason earned 42 + 14 + 4.50 + 3.00 = 57.50", "gold": "9", "correct": false}
+{"pred": "200 / 10 = 20", "gold": "10", "correct": false}
+{"pred": "Ava jumped on 8 more enemies than Emma. So Ava got 10 + 5 + 30 = 45 points. Emma got 10 + 5 + 30 = 45 points. The difference between their scores is 0.", "gold": "25", "correct": false}
+{"pred": "Sam sold 120 - 20 = 100 crates. He was closed on 3 days. 100 - 3 = 97.", "gold": "55", "correct": false}
+{"pred": "The store sold 14 pairs on Friday. The next day they sold double that number, 14 x 2 = 28. The day before that they sold one-half the amount of the day before, 28 / 2 = 14. 14 + 28 + 14 = 56", "gold": "50", "correct": false}
+{"pred": "The average square footage of a level is the total square footage of all levels divided by the number of levels. 16 + 8 + 4 + 2 + 1 = 31. 31 / 5 = 6.2", "gold": "60", "correct": false}
+{"pred": "5", "gold": "75", "correct": false}
+{"pred": "Lori wants a pair of shoes and a belt. The shoes cost 320. The belt costs 32. 320 + 32 = 352. 352 / 8 = 44.", "gold": "44", "correct": true}
+{"pred": "The bakery has 7 x 40 = 280 loaves of bread. Sam had 70. 280 - 70 = 210", "gold": "450", "correct": false}
+{"pred": "Mark bought a radiator for 400 dollars. He got it for 80% off.  400 - (400 * 0.80) = 400 - 320 = 80. He paid 80 dollars to the mechanic.  80 + 3 x 50 = 80 + 150 = 230.", "gold": "230", "correct": true}
+{"pred": "Ezra read 300 books in one hour. He read 150 more, so he read 300 + 150 = 450 books.", "gold": "675", "correct": false}
+{"pred": "The trains traveled 80 + 150 = 230 miles.", "gold": "230", "correct": true}
+{"pred": "Janet takes 2 bus trips 5 days a week. That is 2 x 5 = 10 bus trips. 10 x 2.20 = 22.00", "gold": "2", "correct": false}
+{"pred": "The first book is 31 mm thick. The second book is 50 mm thick. The third book is 5 mm less than the second book, so it is 50 - 5 = 45 mm thick. The fourth book is twice as thick as the first book, so it is 2 x 31 = 62 mm thick. 31 + 50 + 45 + 62 = 188", "gold": "188", "correct": true}
+{"pred": "Mr Hezekiah had 20 trucks. Each truck was carrying 20 tons of fertiliser. 20 x 20 = 400. Two hours later, 5 trucks failed. 5 x 20 = 100. 400 - 100 = 300", "gold": "300", "correct": true}
+{"pred": "Steve took 10 hours. Anna took 2 hours more than half of 10. Half of 10 is 5. 5 + 2 = 7.", "gold": "7", "correct": true}
+{"pred": "Mara started with 2 slices. She added 3 more. 2 + 3 = 5. Then her friend took 5. 5 - 5 = 0", "gold": "8", "correct": false}
+{"pred": "Brittany's mom gave the cashier 12 - 10 = 2 dollars for the adult ticket. She gave the cashier 8 dollars in change.", "gold": "30", "correct": false}
+{"pred": "Jerry is currently 15. 5 years ago he was 10. 10 + 5 = 15. 15 + 5 = 20. 20 + 5 = 25.", "gold": "13", "correct": false}
+{"pred": "Mr. Sylas started with 20 cows in 10 stalls. He bought 40 cows. 40 - 20 = 20. He put 20 cows in each of the 10 stalls. 20 x 10 = 200. 200 - 8 = 192", "gold": "192", "correct": true}
+{"pred": "The pet shop had 6 cages. 3 have 10 hamsters and 3 have 5 guinea pigs. 10 + 5 = 15", "gold": "45", "correct": false}
+{"pred": "The shop sells 5 notebooks for 5 x 1.50 = 7.50 dollars. The shop sells 2 pens for 2 x 0.25 = 0.50 dollars. The shop sells 1 calculator for 1 x 12 = 12 dollars. The shop sells 1 geometry set for 1 x 10 = 10 dollars. The shop gives a 10% discount on all the purchased items. 10% of 7.50 is 0.75. 7.50 - 0.75 = 6.75. 6.75 + 0.50 + 12 + 10 = 29.", "gold": "27", "correct": false}
+{"pred": "Winston picked 6 pounds of peaches for 6 x 2 = 12 dollars. He picked 8 pounds of plums for 8 x 1 = 8 dollars. He picked 6 pounds of apricots for 6 x 3 = 18 dollars. 12 + 8 + 18 = 38", "gold": "38", "correct": true}
+{"pred": "Farmer Brown has 60 animals. He has twice as many chickens as cows. So he has 60 / 2 = 30 cows. Chickens have 2 legs each. 30 x 2 = 60.", "gold": "160", "correct": false}
+{"pred": "Sandy walked 8 hours on the first day. On the second day, she walked half as many hours as the first day. So she walked 8 / 2 = 4 hours on the second day. 8 + 4 = 12", "gold": "720", "correct": false}
+{"pred": "The pink frog weighs 50 pounds. The blue beetle weighs 50 - 10 = 40 pounds. The green toad weighs 50 - 10 = 40 pounds. The yellow snake weighs 50 + 20 = 70 pounds.", "gold": "260", "correct": false}
+{"pred": "There are 6 girls. If there are twice the number of boys, then there are 6 x 2 = 12 boys. 6 + 12 = 18", "gold": "18", "correct": true}
+{"pred": "Peter exercised for 16 + 23 = 39 minutes on Monday and Sunday combined. He wants to exercise for twice that amount, so 2 x 39 = 78 minutes.", "gold": "78", "correct": true}
+{"pred": "Deandre caught 3 tunas. 3 x 56 = 168 kilograms of tuna. 168 x 0.50 = 84 dollars", "gold": "64", "correct": false}
+{"pred": "Matthew will dig 30 small holes in 30 x 3 = 90 minutes. He will dig 15 large holes in 15 x 10 = 150 minutes. 90 + 150 = 240.", "gold": "4", "correct": false}
+{"pred": "Ford has 40 roses per week. The first shop orders 20, the second 15, and the third 30. 40 + 20 + 15 + 30 = 105. 105", "gold": "100", "correct": false}
+{"pred": "There were 25 men and 15 women. 1/4 of the total number of people left is 25 + 15 = 40. 40 - 22 = 18", "gold": "8", "correct": false}
+{"pred": "16", "gold": "17", "correct": false}
+{"pred": "Tanya makes enough to fill a 10-ounce jar each time.", "gold": "4", "correct": false}
+{"pred": "The first house needs 1/2 of the second. The second house needs 1/2 of the first. The third house needs double the first. So the third house needs 1/2 * 1/2 * 2 = 1 case.", "gold": "100", "correct": false}
+{"pred": "Ted started with 200 dollars. 3 books for 16 dollars each will be 3 x 16 = 48 dollars. 6 pencils for 6 dollars each will be 6 x 6 = 36 dollars. 48 + 36 = 84.", "gold": "66", "correct": false}
+{"pred": "12", "gold": "227", "correct": false}
+{"pred": "They make 125 chimichangas on Tuesdays and Wednesdays. 2 x 125 = 250. 125 + 250 = 375.", "gold": "500", "correct": false}
+{"pred": "There were 20 helmets. Half as many helmets as robots is 20 / 2 = 10. Half as many robots as helmets is 10 / 2 = 5. 20 + 10 + 5 = 35", "gold": "70", "correct": false}
+{"pred": "300 + 250 + 200 = 750", "gold": "2450", "correct": false}
+{"pred": "On the first day, Darren did 100 pushups, 50 squats, and 20 dumbbell presses. On the second day, he did 100 + 20 = 120 pushups, 50 - 10 = 40 squats, and 20 x 2 = 40 dumbbell presses. 100 + 120 + 40 + 40 = 300", "gold": "370", "correct": false}
+{"pred": "In the first year, they built 12 homes. In the second year, they built 3 x 12 = 36 homes. In the third year, they built 2 x 36 = 72 homes. 12 + 36 + 72 = 120", "gold": "144", "correct": false}
+{"pred": "Adam started with 100 dollars. He can buy rocks for 5 dollars each and sell them for 7 dollars each. He will sell 60% of his rocks, so he will sell 0.6 x 100 = 60 rocks. 60 x 7 = 420. He will lose 100 - 420 =  -20", "gold": "16", "correct": false}
+{"pred": "The body of the sweater takes 900 stitches. The collar takes 900 / 10 = 90 stitches. The rosette takes 90 x 2 = 180 stitches.", "gold": "315", "correct": false}
+{"pred": "Tom travels 10 miles in 1 hour.  He travels 10 miles in 2 hours.  10 / 2 = 5", "gold": "5", "correct": true}
+{"pred": "Dijana rowed 50 miles. Anis rowed 1/5 times more miles than Dijana. 1/5 of 50 is 10. So Anis rowed 50 + 10 = 60 miles. The total distance they rowed is 50 + 60 = 110.", "gold": "110", "correct": true}
+{"pred": "Anne purchased 15 packs of sweets. Each pack has 60 pieces. 15 x 60 = 900. She kept 2 packs. 900 - 2 = 898.", "gold": "78", "correct": false}
+{"pred": "Josh runs a car shop and services 3 cars a day.  He is open 5 days a week.  So he makes 3 * 5 = 15 dollars a day.  15 * 2 = 30", "gold": "120", "correct": false}
+{"pred": "Verna bought 3 apples for 3 x 1.50 = 4.50 dollars. She bought 5 oranges for 5 x 0.80 = 4 dollars. She bought 6 peaches for 6 x 0.75 = 4.50 dollars. 4.50 + 4 + 4.50 = 13.", "gold": "7", "correct": false}
+{"pred": "The price for a crate of fruit depends on the price of its individual fruits.", "gold": "32", "correct": false}
+{"pred": "120", "gold": "100", "correct": false}
+{"pred": "The average highest temperature is (21 + (-48) + (-3)) / 3 = -24 / 3 = -8", "gold": "-10", "correct": false}
+{"pred": "Valerie earns 5000 dollars per month. Her brother earns 5000 / 2 = 2500 dollars. Their mother earns 2 x 5000 = 10000 dollars. 5000 + 2500 + 10000 = 17500.", "gold": "45000", "correct": false}
+{"pred": "The pool is 14 feet wide, 25 feet long, and 4 feet deep. The volume of the pool is 14 x 25 x 4 = 2800. 2800 x 0.10 = 280", "gold": "826", "correct": false}
+{"pred": "The circumference of the earth is 40,000 kilometers. Half of the circumference is 40,000 / 2 = 20,000. 400 x 20,000 = 8,000,000", "gold": "50", "correct": false}
+{"pred": "Avery needs 3 place settings. 3 x 6 = 18. 3 x 5 = 15. 3 x 4 = 12. 18 + 15 + 12 = 45.", "gold": "180", "correct": false}
+{"pred": "Matteo traveled 4 x 55 = 220 miles. Shandy traveled 10 x 45 = 450 miles. 450 - 220 = 230.", "gold": "230", "correct": true}
+{"pred": "The first monkey eats 10 bananas each day. The second monkey eats 4 more bananas than the first monkey. So the second monkey eats 10 + 4 = 14 bananas each day.", "gold": "21", "correct": false}
+{"pred": "44 seniors need 44 picture frames. 44 x 20 = 880. 44 x 1.2 = 53.2. 44 x 0.25 = 11. 44 x 12 = 528. 880 + 53.2 + 11 + 528 = 1150.", "gold": "1198", "correct": false}
+{"pred": "Mulan started with 40 dollars. Her father gave her 100 dollars. She bought 2 pairs of jeans for 30 dollars each and a bag for 20 dollars. 40 + 100 + 2 x 30 + 20 = 40 + 100 + 60 + 20 = 200.", "gold": "60", "correct": false}
+{"pred": "Carl ate 5 sandwiches. Each sandwich had 2 slices of cheese. 5 x 2 = 10", "gold": "31", "correct": false}
+{"pred": "Monica has 6 + 4 + 2 = 12 gifts. She has 144 inches of ribbon. 12 x 144 = 1724", "gold": "12", "correct": false}
+{"pred": "The seller bought 5 phones for 700 dollars each. 5 x 700 = 3500 dollars. The seller gave 4000 dollars in bills. 4000 - 3500 = 500", "gold": "500", "correct": true}
+{"pred": "45", "gold": "225", "correct": false}
+{"pred": "Ashley’s internet connection speed is 20 kb per second. 1 Mb is 1000 kb. 20 / 1000 = 0.02", "gold": "72", "correct": false}
+{"pred": "The candle will melt 2 centimeters per hour. It will melt 5 - 1 = 4 hours. 4 x 2 = 8", "gold": "8", "correct": true}
+{"pred": "Six years ago, Cera was 23. Noah was 23 / 2 = 11.5. The population of Chile six years ago was 3000 * 11.5 = 34500.", "gold": "120000", "correct": false}
+{"pred": "Stan has caught 4 * 13 - 5 = 53 Pokemon.", "gold": "147", "correct": false}
+{"pred": "The charity raised $175,000. 20 students worked together. 175,000 / 20 = 7,500.", "gold": "6,250", "correct": false}
+{"pred": "Mike bought 5 face masks. If Johnny bought 2 more than thrice as many as Mike, then 3 * 5 + 2 = 17.", "gold": "17", "correct": true}
+{"pred": "The Doubtfire family started with 7 kittens. Patchy had 3 times as many as Trixie. So Patchy had 3 x 12 = 36 kittens. 7 + 36 = 43", "gold": "40", "correct": false}
+{"pred": "Aiden and 12 friends are going to see a film. 7 more friends will meet up there. They will save seats and buy drinks and snacks.", "gold": "200", "correct": false}
+{"pred": "Scarlett started with 10 dollars. 2 bags of rocks for 2 x 3 = 6 dollars. 3 pieces of coral for 3 x 2 = 6 dollars. 20 fish for 20 x 0.50 = 10 dollars. 6 + 6 + 10 = 22", "gold": "33", "correct": false}
+{"pred": "Milo has 144 chips. 12 chips per square inch. 3 x 3 = 9. 9 x 12 = 108. 108 - 36 = 72.", "gold": "4", "correct": false}
+{"pred": "The book was originally $19.50. A 25% discount is 25% of 19.50. 0.25 x 19.50 = 4.75", "gold": "26", "correct": false}
+{"pred": "There are 40 white shirts. Half of the white shirts have collars. 40 / 2 = 20. There are 50 floral shirts. 20 of the floral shirts have buttons. 50 - 20 = 30.", "gold": "10", "correct": false}
+{"pred": "Kelly has 5 quarters and 2 dimes. 5 quarters is 5 x 25 = 125 cents. 2 dimes is 2 x 10 = 20 cents. 125 + 20 = 145.", "gold": "90", "correct": false}
+{"pred": "Joey started with 214 points. He scored 26 points. So he now has 214 + 26 = 240. Marcy scored 10 points. 240 - 10 = 230.", "gold": "5", "correct": false}
+{"pred": "75", "gold": "450", "correct": false}
+{"pred": "Jonathan needs 2 more toys than James. James has 80. So Jonathan needs 80 + 2 = 82.", "gold": "398", "correct": false}
+{"pred": "The board is 40 feet. The longer piece is 4 times longer than the shorter piece. So the shorter piece is 40 / 4 = 10. The longer piece is 4 x 10 = 40.", "gold": "32", "correct": false}
+{"pred": "There were 70 corn chips.  Amora and Lainey each got 70. 70 + 70 = 140", "gold": "225", "correct": false}
+{"pred": "There are 12 team members. Each team member brings 2 guests. So 12 x 2 = 24 guests. A pizza will serve 3 people. 24 / 3 = 8. 8 x 15 = 120.", "gold": "195", "correct": false}
+{"pred": "3 + 5 + 4 = 12", "gold": "4", "correct": false}
+{"pred": "Gordy's truck can haul 4,000 + 800 = 5,800 pounds.  The three trucks can haul 11,600 pounds.  11,600 - 5,800 = 5,800.", "gold": "2800", "correct": false}
+{"pred": "Susan orders 3 magazines. 3 magazines send 12 issues a year. 1 magazine sends 6 issues a year. 3 + 12 + 6 = 21", "gold": "66", "correct": false}
+{"pred": "15 x 20 = 300", "gold": "135", "correct": false}
+{"pred": "There are 4 schools. Each school has 2 teams. So there are 4 x 2 = 8 teams. Each team has 5 players. So there are 8 x 5 = 40 players.", "gold": "48", "correct": false}
+{"pred": "The total number of parts in the ratio is 5 + 9 = 14. The number of men is 5 x 84 = 420. The number of women is 9 x 84 = 756. 420 + 756 = 1176", "gold": "34", "correct": false}
+{"pred": "James has 4 tables. Each table needs 4 legs. 4 x 4 = 16 legs. He has 40 screws. 40 - 16 = 24.", "gold": "8", "correct": false}
+{"pred": "Erin scored 14 points. Three times Sara's points is 3 x 8 = 24. Erin now has 14 + 24 = 38 points.", "gold": "18", "correct": false}
+{"pred": "The cost of the hotel was 80 dollars. The cost of the bus trips was 80 x 0.10 = 8 dollars. 80 + 8 = 88.", "gold": "296", "correct": false}
+{"pred": "Bryce and four friends ordered 4 x 12 = 48 slices of pizza. 2/3 of 48 is 32. 4 friends ate 32. 48 - 32 = 16. 2 friends ate 16. 16 - 4 = 12", "gold": "18", "correct": false}
+{"pred": "Jason started with 1000 minutes. He had 300 extra minutes. 1000 + 300 = 1300.", "gold": "250", "correct": false}
+{"pred": "Marcus ordered 5 croissants for 3 dollars each, so 5 x 3 = 15 dollars. He ordered 4 cinnamon rolls for 2.50 each, so 4 x 2.50 = 10 dollars. He ordered 3 mini quiches for 4 dollars each, so 3 x 4 = 12 dollars. He ordered 13 blueberry muffins for 1 dollar each, so 13 x 1 = 13 dollars. 15 + 10 + 12 + 13 = 50.", "gold": "45", "correct": false}
+{"pred": "The daisies have 10 petals. The orchids have 5 petals. 10 - 5 = 5", "gold": "15", "correct": false}
+{"pred": "Carlos collected 27 seashells. Jim collected 5 more than Carlos, so Jim collected 32 seashells. Carlos collected twice as many as Jim, so Carlos collected 64 seashells. 27 + 32 + 64 = 123", "gold": "20", "correct": false}
+{"pred": "Mark works 8 hours a day for 5 days a week. 8 x 5 = 40. He used to make 10 dollars an hour. 40 x 10 = 400.", "gold": "480", "correct": false}
+{"pred": "58 - 20 = 38", "gold": "6", "correct": false}
+{"pred": "The first recipe has 20 instructions. The second recipe has 40 instructions. 20 + 40 = 60", "gold": "60", "correct": true}
+{"pred": "Martin is 55 kg. Carl is 16 kg more than Martin. So Carl is 55 + 16 = 71 kg. Christian is 8 kg more than Carl. So Christian is 71 + 8 = 79 kg. Harry is 5 kg less than Christian. So Harry is 79 - 5 = 74 kg.", "gold": "74", "correct": true}
+{"pred": "Harold sleeps for 10 hours. He works 2 hours less than that, so he works 10 - 2 = 8 hours. He also walks his dog for 1 hour each day, so that is 8 + 1 = 9 hours. 10 - 9 = 1", "gold": "5", "correct": false}
+{"pred": "40", "gold": "50", "correct": false}
+{"pred": "Colby earns 20 dollars per hour. 10 less than 50 is 40. 40 * 8 = 320", "gold": "64", "correct": false}
+{"pred": "Judy read 15 x 7 = 105 pages in the first week. In the second week, she read 100 pages. 105 + 100 = 205.", "gold": "240", "correct": false}
+{"pred": "Lloyd has 7 days a week. 252 eggs per day will be 252 x 7 = 1764. He sells 1764 / 12 = 147 eggs per week.", "gold": "294", "correct": false}
+{"pred": "24", "gold": "2", "correct": false}
+{"pred": "Jackie will lose 3 hours x 35 dollars/hour = 105 dollars.", "gold": "15", "correct": false}
+{"pred": "Norman High School has 4000 students. Butler High School has 4000 * 3/4 = 3000 students. The difference is 4000 - 3000 = 1000.", "gold": "1000", "correct": true}
+{"pred": "Lorraine starts with 30 small stickers and 40 large stickers. She trades 90% of her small stickers for large buttons. 90% of 30 is 27. 40 - 27 = 13. She trades 50% of her large stickers for large buttons. 50% of 40 is 20. 40 - 20 = 20. She trades the rest of her large stickers for small buttons. 20 - 13 = 7.", "gold": "89", "correct": false}
+{"pred": "The amount of water passing through the river at one point in time is 4000 gallons. After a day of heavy rain, the amount of water passing through the river doubles at the same point. So the amount of water passing through the river at that point is 4000 * 2 = 8000 gallons. On the third day, the amount of water passing through the river increases by 6000 gallons. So the amount of water passing through the river at that point is 8000 + 6000 = 14000 gallons.", "gold": "14000", "correct": true}
+{"pred": "John does 30 x 5 = 150 cycles. 150 x 1.20 = 180 dollars.", "gold": "1260", "correct": false}
+{"pred": "Duncan's age eight years ago was 60 - 8 = 52. Adam's age four years ago was 52 - 4 = 48. 2 x 48 = 96.", "gold": "38", "correct": false}
+{"pred": "Leo started with 100 stickers. Last year he had 50 stickers. This year he collected twice as many, so 2 x 50 = 100.", "gold": "250", "correct": false}
+{"pred": "Peter started with 32 ounces. He made 3 giant cubes, 7 medium cubes, and 8 small cubes. 32 - 3 - 7 - 8 = 4.", "gold": "2", "correct": false}
+{"pred": "The average amount of stuffing for a Rottweiler bed is 8. The average amount of stuffing for a chihuahua bed is 2. The average amount of stuffing for a collie bed is (8 + 2) / 2 = 5.", "gold": "23", "correct": false}
+{"pred": "Sam ran 3 + 5 = 8 miles.", "gold": "19", "correct": false}
+{"pred": "Prince Thaddeus slew 100 dragons. Prince Arthur slew 3/4 * 100 = 75 dragons. Prince Walter slew 2 * 75 = 150 dragons. Prince Bruce slew 1/5 * 150 = 30 dragons.", "gold": "30", "correct": true}
+{"pred": "Mark weighs 150 pounds. Susan weighs 150 - 20 = 130 pounds. Bob weighs 2 x 130 = 260 pounds. The average weight is (150 + 130 + 260) / 3 = 630 / 3 = 210.", "gold": "180", "correct": false}
+{"pred": "The older brother is 16. The younger brother is 12. The two sisters are 16. So the total age is 16 + 12 + 16 = 44.", "gold": "84", "correct": false}
+{"pred": "John brought 125 dollars. The 2 vaccines are 20 x 2 = 40 dollars. The heartworm check is 60% of 40 dollars, which is 0.6 x 40 = 24 dollars. 125 - 40 - 24 = 61.", "gold": "25", "correct": false}
+{"pred": "10 acres produce 10 x 5 = 50 tons of grapes per year. 50 tons of grapes make 50 x 2 = 100 barrels of wine per year.", "gold": "100", "correct": true}
+{"pred": "The area of a room is length x width.  The area of the living room is 5 x 20 = 100.  The area of the bedrooms is 4 x 12 = 48.  The area of the rest of the house is 1000.  100 + 48 + 1000 = 1108.", "gold": "3160", "correct": false}
+{"pred": "Movie C was 1.25 hours. 1.25 x 60 = 75.", "gold": "20", "correct": false}
+{"pred": "Tom paid 48 dollars. He paid 4 dollars for the CD. He paid 48 - 4 = 44 dollars for the headphone set.", "gold": "11", "correct": false}
+{"pred": "Kenny started with 50 cards. He sold 1/3 of them. 50 x 1/3 = 16.5", "gold": "150", "correct": false}
+{"pred": "John cuts down an 80-foot tree. 80% of it is 80 * 0.8 = 64 feet.  He can make logs out of 64 feet.  He cuts it into 4-foot logs.  From each log, he cuts 5 planks.  He sells each plank for 1.2 dollars.  64 * 5 * 1.2 = 3840", "gold": "96", "correct": false}
+{"pred": "Samantha has 12 fewer paintings than Shelley. If Samantha has 27 paintings, then Shelley has 27 + 12 = 39 paintings.", "gold": "31", "correct": false}
+{"pred": "5", "gold": "4", "correct": false}
+{"pred": "Ali has 22 medals. His friend Izzy has 5 less medals than Ali. So Izzy has 22 - 5 = 17 medals. Together they have 22 + 17 = 39 medals.", "gold": "390", "correct": false}
+{"pred": "Mason needs 30 + 70 = 100 ounces of sugar.", "gold": "310", "correct": false}
+{"pred": "Kira started with 3 + 5 + 6 = 14 pieces of fruit. 2 pieces were eaten. 14 - 2 = 12.", "gold": "12", "correct": true}
+{"pred": "64 x 4 = 256", "gold": "112", "correct": false}
+{"pred": "Carly ordered 5 hamburgers for 5 x 4 = 20 dollars. 10 packs of potato fries for 10 x 0.30 = 3 dollars. 5 cans of fruit drinks for 5 x 2 = 10 dollars. 20 + 3 + 10 = 33.", "gold": "17", "correct": false}
+{"pred": "Jamie earns 20 dollars per hour. She worked 11 hours. 20 x 11 = 220.", "gold": "250", "correct": false}
+{"pred": "Mark completed 5 x 75 = 375 questions yesterday. He completed 5 x 100 = 500 questions today.", "gold": "105", "correct": false}
+{"pred": "Each whale has 40 gallons of blood. A shark has 3 times as much blood as a whale. So a shark has 40 x 3 = 120 gallons of blood. Ten sharks have 120 x 10 = 1200 gallons of blood.", "gold": "1200", "correct": true}
+{"pred": "The redwood is 200 feet tall. 10 feet of wood will be 10 x 400 = 4000. 30% of 4000 is 4000 x 0.3 = 1200. 4000 - 1200 = 2800.", "gold": "5600", "correct": false}
+{"pred": "Boris started with 100 apples. Beck has 23 fewer apples than Boris. So Boris has 100 - 23 = 77. After giving Beck 10 apples, Boris has 77 - 10 = 67.", "gold": "3", "correct": false}
+{"pred": "Chris started with 100 problems. On Monday, he completed 12. On Tuesday, he completed 3 x 12 = 36. On Wednesday, he completed 1/4 of 100, which is 25. 100 - 36 - 25 = 49.", "gold": "39", "correct": false}
+{"pred": "Gary walks 1.5 x 6 = 9. He walks 3 miles/hour. 9 / 3 = 3", "gold": "5", "correct": false}
+{"pred": "Mark scored 20 less goals than Richie. So Mark scored 80 - 20 = 60. Anna scored 45 less goals than Richie. So Anna scored 80 - 45 = 35. 3 x 35 = 105.", "gold": "175", "correct": false}
+{"pred": "Gary does laundry twice a week. 52 / 2 = 26. 26 x 20 = 520. 520 / 100 = 5.2", "gold": "312", "correct": false}
+{"pred": "Tara bought 8 x 5 = 40 bags. She sold them for 8 dollars each. 40 x 8 = 320.", "gold": "160", "correct": false}
+{"pred": "To find the average speed, you need to divide the total distance traveled by the total time. 110 + 140 = 250. 2 + 3 = 5. 250 / 5 = 50.", "gold": "50", "correct": true}
+{"pred": "Sam needs 5 kilograms of oranges for 1 liter. For 4 liters, he needs 5 x 4 = 20 kilograms of oranges. 20 x 3 = 60", "gold": "60", "correct": true}
+{"pred": "Alphas found 40% of 700 shells. 40% of 700 is 0.4 x 700 = 280. The finders found 60% of the remaining 700. 60% of 700 is 0.6 x 700 = 420. 700 - 280 - 420 = 0.", "gold": "168", "correct": false}
+{"pred": "Marie ordered 5 packs of milk that cost 3 dollars each. 5 x 3 = 15 dollars. She ordered 4 apples that cost 1.50 dollars each. 4 x 1.50 = 6 dollars. 15 + 6 = 21 dollars. 21 + 8 = 29", "gold": "2", "correct": false}
+{"pred": "Julia bought 1 package of spoons.  She used 3 spoons to sample her stew.  She had 12 spoons left.  1 + 3 + 12 = 16", "gold": "10", "correct": false}
+{"pred": "Ryan started with 6 dollars. He did his chores for 3 weeks. 3 x 6 = 18 dollars. He bought 3 cones for 3 x 1.25 = 3.75 dollars. 18 + 3.75 = 21.5", "gold": "2", "correct": false}
+{"pred": "9 kids will eat 2 smores apiece. 9 x 2 = 18. 6 adults will eat 1 smore apiece. 6 x 1 = 6. 18 + 6 = 24", "gold": "1", "correct": false}
+{"pred": "Melissa is paid 15 dollars per day. She spends 6 dollars per day for parking. 15 - 6 = 9.", "gold": "2", "correct": false}
+{"pred": "Faraday sold 56 bouquets per day. 56 x 3 = 168. He sold 168 sunflowers per day. 168 x 12 = 2016", "gold": "291", "correct": false}
+{"pred": "James walked 4 miles to the store.  He walked 4 miles back. 4 + 4 = 8", "gold": "2", "correct": false}
+{"pred": "Harry slept 9 hours. James slept 2/3 of 9. 9 * 2/3 = 6. So James slept 6 hours. 9 - 6 = 3.", "gold": "3", "correct": true}
+{"pred": "Bob started with 7 fish. He had 17 fish taken out of the tank. 7 + 17 = 24. He had twice as many orange fish as white fish. So he bought 24 / 2 = 12 white fish.", "gold": "4", "correct": false}
+{"pred": "The introductory deal was for 6 months. The normal price is $12 a month. After 6 months, the price went up to $12. After 12 months, the price went up to $14.", "gold": "284", "correct": false}
+{"pred": "25", "gold": "25", "correct": true}
+{"pred": "James bought 2 packs of candles. 5 x 3 = 15", "gold": "12", "correct": false}
+{"pred": "Billy was paid 10 x 20 = 200 dollars.  After a raise, he was paid 10 + 0.50 = 10.50 dollars per hour.  Sally was paid 0.50 + 1 = 1.50 dollars per hour.  20 x 1.50 = 30", "gold": "20", "correct": false}
+{"pred": "Bill starts on the 3rd floor. The floor that's equal to 4 times his starting floor plus 6 is 4 x 3 + 6 = 18. So Bill is on the 18th floor.", "gold": "18", "correct": true}
+{"pred": "Mike was a pen pal with 5 people.  He stopped being penpals with 2 of them.  So he was a pen pal with 5 - 2 = 3 people.  He sends 2 letters a week that are 5 pages long.  He responds in kind.  He can write a page every 6 minutes.  So he writes 5 x 2 x 6 = 60 pages a week.  60 / 60 = 1", "gold": "3", "correct": false}
+{"pred": "20", "gold": "17", "correct": false}
+{"pred": "Marcy works for 20 years. She gets a $50,000 annual pension. After 20 years, she gets 5% of the pension per year. 5% of 50,000 is 2,500. 20 + 2,500 = 22,500.", "gold": "25000", "correct": false}
+{"pred": "Caroline is 3 x 4 = 12", "gold": "24", "correct": false}
+{"pred": "The average of their ages is (16 + 40) / 2 = 56 / 2 = 28.", "gold": "48", "correct": false}
+{"pred": "The watermelons that were ready to be harvested were 30% of 120. 30% of 120 is 0.3 x 120 = 36. The watermelons that were ready to be harvested were 36. The watermelons that were not ready to be harvested were 120 - 36 = 84.", "gold": "21", "correct": false}
+{"pred": "Cherrie bought 2 x 5 = 10 gifts for the first 2 friends. She bought 3 x 2 = 6 gifts for the other 3 friends. She bought 10 more gifts. 10 + 10 = 20", "gold": "26", "correct": false}
+{"pred": "Let's start with the brother's age. Let's call his age B. Then I am B - 3. My sister is B - 2. My mom is 3B - 1. The sum of their ages is 87. So 3B - 1 + B - 3 + B - 2 = 87. 6B - 6 = 87. 6B = 93. B = 15.", "gold": "13", "correct": false}
+{"pred": "Emily has 4 kids. Amy is 5 years older than Jackson. So Jackson is 5 - 1 = 4 years old. Amy is 2 years younger than Corey. So Corey is 4 + 2 = 6 years old.", "gold": "4", "correct": false}
+{"pred": "20 percent of 50 is 10. 10 deer are bucks.  20 percent of 10 is 2. 2 deer are 8 point bucks.", "gold": "5", "correct": false}
+{"pred": "The farmer currently has 15 liters of milk a day. He needs 25. 25 - 15 = 10.", "gold": "2", "correct": false}
+{"pred": "Azibo scored 10 points.", "gold": "5", "correct": false}
+{"pred": "Julie started with 500 dollars. 20% of 500 is 100. 500 - 100 = 400. 25% of 400 is 100. 400 - 100 = 300.", "gold": "300", "correct": true}
+{"pred": "Julie sold 14 glasses. The boys sold an equal number of glasses. 14 - 14 = 0.", "gold": "5", "correct": false}
+{"pred": "Jaime has 64 eggs. 2 trays will hold 24 eggs. 64 - 24 = 40", "gold": "16", "correct": false}
+{"pred": "Argo started with 200 toys. He gave 40 + 80 + 30 = 150 toys away. 200 - 150 = 50.", "gold": "50", "correct": true}
+{"pred": "The first time it went off, it rang 4 times. The second time, it rang 3 x 4 = 12 times. The third time, it rang 3/2 x 12 = 18 times. 4 + 12 + 18 = 34", "gold": "22", "correct": false}
+{"pred": "Sally started with 25 + 7 + 12 = 44 balloons. 40% of 25 is 10, 75% of 12 is 9. 10 + 9 = 19.", "gold": "34", "correct": false}
+{"pred": "James sold 10 cars for 25,000 dollars each.  10 x 25,000 = 250,000.  The company paid 30% of that price, which is 0.3 x 250,000 = 75,000.  James got a 10% commission, which is 0.1 x 250,000 = 25,000.  So he made 75,000 + 25,000 = 100,000.", "gold": "17500", "correct": false}
+{"pred": "300", "gold": "200", "correct": false}
+{"pred": "Steve is 60 years old. His wife is 4 years older. So his wife is 60 + 4 = 64. His son is half as old as his mom, so his mom is 64 / 2 = 32. His son's wife is 3 years younger than her husband, so she is 32 - 3 = 29.", "gold": "29", "correct": true}
+{"pred": "A whirligig spins 5 x 11 = 55 times per second.", "gold": "55", "correct": true}
+{"pred": "The Kennel house has 3 German Shepherds and 2 Bulldogs. Each German Shepherd consumes 5 kilograms of dog food per day. So 3 German Shepherds consume 3 x 5 = 15 kilograms per day. 15 x 7 = 105", "gold": "147", "correct": false}
+{"pred": "The New York Times will earn 6 x 0.10 = 0.60. The Wall Street Journal will earn 10 x 0.08 = 0.80.", "gold": "15", "correct": false}
+{"pred": "There are 20 students who do not have a desktop computer. 3/4 of the students have a desktop computer. 3/4 * 20 = 15", "gold": "80", "correct": false}
+{"pred": "The company spent 15000 dollars on advertising for the first year. A third of that amount is 15000 / 3 = 5000. So the company spent 15000 + 5000 = 20000 dollars on advertising for the two years.", "gold": "20000", "correct": true}
+{"pred": "10", "gold": "15", "correct": false}
+{"pred": "There are originally 20 pencils. 4 pencils are missing. 20 - 4 = 16", "gold": "8", "correct": false}
+{"pred": "Cole saved 1/3 of the total savings from the jogger jeans. 1/3 of 6 is 2. The rest of the savings is 6 - 2 = 4. The tattered jeans cost 28. The jogger jeans cost 28 - 4 = 24.", "gold": "8", "correct": false}
+{"pred": "10 x 1 + 20 x 0.9 + 5 x 0.6 = 10 + 18 + 3 = 31", "gold": "41", "correct": false}
+{"pred": "Each chocolate bar weighs 40g. 25 chocolate bars will be 25 x 40 = 1000 grams. 80 candied apples will be 80 x 20 = 1600 grams. 1000 + 1600 = 2600.", "gold": "2600", "correct": true}
+{"pred": "Judy teaches 5 x 5 = 25 dance classes on weekdays. 25 x 15 = 375. 25 + 375 = 400.", "gold": "7425", "correct": false}
+{"pred": "The factory makes 100 quarts in 2 hours.  It makes 50 quarts in 4 hours.  So in 6 hours, it makes 100 + 50 = 150 quarts.  In 48 hours, it will make 150 x 4 = 600 quarts.", "gold": "3000", "correct": false}
+{"pred": "The first player ate 6 ounces. The second player ate 8 ounces. The third player ate 1 pound. 5 x 16 = 80", "gold": "30", "correct": false}
+{"pred": "Thomas started with 1000 dollars.  He lost 10 dollars, so he had 1000 - 10 = 990 dollars.  He used half of the remaining 990 dollars, so he had 990 / 2 = 495 dollars.  He tripled his money, so he had 3 x 495 = 1475 dollars.  He converted all his bills to 5 dollar bills.  1475 / 5 = 295", "gold": "240", "correct": false}
+{"pred": "There were originally 30 cars. 5 cars took an exit. 30 - 5 = 25", "gold": "5", "correct": false}
+{"pred": "David found 21. Bodhi found 21 / 2 = 10.5. 7 + 10.5 = 17.5", "gold": "16", "correct": false}
+{"pred": "Jean started with 30 lollipops. She ate 2. 30 - 2 = 28. She wants to package 2 lollipops in one bag. 28 / 2 = 14.", "gold": "14", "correct": true}
+{"pred": "Cynthia eats 15 servings per day. 15 x 60 = 900.", "gold": "16", "correct": false}
+{"pred": "The comforter needs to be 6 + 2 = 8 feet long and 8 + 2 = 10 feet wide. 8 x 10 = 80", "gold": "160", "correct": false}
+{"pred": "210", "gold": "3", "correct": false}
+{"pred": "4", "gold": "25", "correct": false}
+{"pred": "Imma has 3 cats. She feeds her cats twice a day with 60 grams of cat food. So 3 x 2 = 6. 720 / 6 = 120.", "gold": "2", "correct": false}
+{"pred": "Mark bought 3 packs for 1800 each. 3 x 1800 = 5400. He got 1 card worth 4000 and another worth 1000. 4000 + 1000 = 5000. 5400 - 5000 = 400.", "gold": "1100", "correct": false}
+{"pred": "Jill worked 2 hours on Saturday and 1 hour on Sunday.  John worked 2 x 2 = 4 hours on Saturday and 3 x 1 = 3 hours on Sunday.  So John earned 4 + 3 = 7 dollars more than Jill.", "gold": "40", "correct": false}
+{"pred": "Matt wants 5 cookies. He gets half as many as the carrot sticks. So he gets 5 / 2 = 2.5. Since you can't have half a carrot stick, Matt must have eaten 5 carrot sticks.", "gold": "6", "correct": false}
+{"pred": "John started with 13 lego sets. He sold 13 x 15 = 195 lego sets. He had 195 - 13 = 182 lego sets left.", "gold": "2", "correct": false}
+{"pred": "Felix made 105 dollars. 105 / 5 = 21", "gold": "60", "correct": false}
+{"pred": "The cat can run 15 feet/second. Martha's turtle is 5 times faster than the cat. So the turtle can run 15 x 5 = 75 feet in 40 seconds.", "gold": "120", "correct": false}
+{"pred": "Derrick makes 10 x 12 = 120 doughnuts per day. 120 x 2 = 240 dollars per day. 240 x 30 = 7200 dollars.", "gold": "7200", "correct": true}
+{"pred": "Rissa was given 3 x 5 = 15 dollars. After giving an equal amount to her sister, Rissa has 15 - 5 = 10. Rissa is left with 4/5 of 10, which is 8.", "gold": "2", "correct": false}
+{"pred": "Sylvie's salary last December was 600. 10% of 600 is 60. 600 + 60 = 660.", "gold": "9360", "correct": false}
+{"pred": "48 - 8 = 40. 40 + 5 x 8 = 40 + 40 = 80", "gold": "66", "correct": false}
+{"pred": "The factory made 100 x 10 = 1000 tractors. Now they make 220 x 5 = 1100 silos. 1100 - 1000 = 100. 100 / 1000 = 1", "gold": "10", "correct": false}
+{"pred": "On Monday, Sue ate 4 x 5 = 20 cookies. On Tuesday, Sue ate 2 x 13 = 26 cookies. Her sister ate 5 + 13 = 18 cookies. 20 + 26 = 46. 46 - 18 = 28.", "gold": "5,600", "correct": false}
+{"pred": "Greta bakes 30 cookies. Celinda bakes twice as many, so she bakes 2 x 30 = 60 cookies. They ate 10 cookies, so there are 60 - 10 = 50 cookies in the box.", "gold": "80", "correct": false}
+{"pred": "Carol and Jennifer have 20 + 44 = 64 signatures. They need 100 signatures.", "gold": "36", "correct": false}
+{"pred": "40", "gold": "160", "correct": false}
+{"pred": "The car drove 60 mph for 2 hours, and then 30 mph for 1 hour. 60 + 30 = 90. 90 / 3 = 30.", "gold": "50", "correct": false}
+{"pred": "Paul has 8 chocolate cupcakes and 40 toffee cupcakes. 63 - 8 - 40 = 5.", "gold": "15", "correct": false}
+{"pred": "John has 10 hectares. 100 pineapples per hectare will be 10 x 100 = 1000. John can harvest his pineapples every 3 months. 1000 / 3 = 333.33", "gold": "4000", "correct": false}
+{"pred": "Maria bought 8 shares for 8 dollars each. The stock price increased 50% the first year. 8 + 8 * 1.5 = 8 + 12 = 20. The stock price decreased 25% the second year. 20 - 20 * 0.25 = 20 - 5 = 15.", "gold": "72", "correct": false}
+{"pred": "The soup will fill 4 bowls. 8 - 4 = 4", "gold": "1", "correct": false}
+{"pred": "Brendan started with 10 marbles. He dropped half of them, so he had 10 / 2 = 5 marbles. He picked up 3 more marbles, so he had 5 + 3 = 8.", "gold": "7", "correct": false}
+{"pred": "Monday’s rain was 2 inches. Twice that is 4 inches. 4 + 1 = 5", "gold": "5", "correct": true}
+{"pred": "Jasmine started with 15 stickers. She lost 7 stickers. 15 - 7 = 8.", "gold": "13", "correct": false}
+{"pred": "Charisma works 8 hours a day. 8 x 5 = 40 minutes", "gold": "200", "correct": false}
+{"pred": "Mel uses 900 watts of energy per hour. He uses it for 8 hours a day. So he uses 900 * 8 = 7200 watts per day. 7200 / 30 = 240.", "gold": "81", "correct": false}
+{"pred": "The cobra has 70 spots. The mamba has 40 spots. 70 + 40 = 110. Half of 110 is 55.", "gold": "2450", "correct": false}
+{"pred": "20", "gold": "72000", "correct": false}
+{"pred": "The cost of supplies is 400. The cost of tickets is 50% more than the cost of supplies. 50% of 400 is 200. So the cost of tickets is 400 + 200 = 600.", "gold": "1000", "correct": false}
+{"pred": "The watch was originally $2000. Mr. Rogers bought it at 75% of its price. So he paid 2000 x 0.75 = 1500. Mr. Rogers sold it to his friend at 120% of the price he bought it. So he sold it for 2000 x 1.2 = 2400. The discount is 2000 - 2400 = 400.", "gold": "10", "correct": false}
+{"pred": "John has 96 class hours. 4 times a week for 6 weeks is 4 x 6 = 24. 24 / 1.5 = 16", "gold": "32", "correct": false}
+{"pred": "Rose bought 4 cakes on Monday. 4 x 3 = 12 cakes on Tuesday. 12 x 5 = 60 cakes on Wednesday. 60", "gold": "76", "correct": false}
+{"pred": "The car in the slow lane traveled at 30 miles per hour. 480 / 30 = 16", "gold": "16", "correct": true}
+{"pred": "Juan starts with 4 x 12 = 48 croissants per day. 48 x 7 = 336 croissants. 336 x 1/4 = 84 pounds of butter.", "gold": "7", "correct": false}
+{"pred": "Aaron ran 8 miles. Vanessa ran 4 miles.", "gold": "64", "correct": false}
+{"pred": "Mazie started with 52 marbles. Dallas had 21 after dropping 4. So Mazie gave Darla 52 - 21 - 4 = 27 marbles.", "gold": "27", "correct": true}
+{"pred": "Pierson scored 278 points. Half of that is 278 / 2 = 139. Nikita scored 139 + 11 = 150 points. 278 + 150 = 428.", "gold": "428", "correct": true}
+{"pred": "Juan's house is 30% less expensive than Herb's. 30% of 76,000 is 22,400. 76,000 - 22,400 = 53,600.", "gold": "129200", "correct": false}
+{"pred": "Wendy has 6 rows and 6 columns. Double that is 12. 20 + 12 = 32", "gold": "92", "correct": false}
+{"pred": "The total amount invested is 1200. 3 invested 1200 * 2/5 = 480. 1200 - 480 = 720. 720 * 2/3 = 480. 480 + 480 = 960", "gold": "240", "correct": false}
+{"pred": "Angela needs 4 + 2 + 10 = 16 items.  The cost of the items is 16 x 15 = 240.  The cost of the installation is 129.  240 + 129 = 369.", "gold": "324", "correct": false}
+{"pred": "The merchant will make $5,000 x 1.012 = $5,100.", "gold": "125", "correct": false}
+{"pred": "The Hortex company produces 4200 bottles of juice per day. Each bottle covers 20% of 1 person's daily energy demand. 20% of 1 person's daily energy demand is 0.2. 4200 x 0.2 = 840. 840 is 4,800. 100% of 2300 people's daily energy demand is 2300 x 0.2 = 460. 460 is 4,600.", "gold": "7300", "correct": false}
+{"pred": "Allan started with 40 cannolis. He bought 60 more. 40 + 60 = 100. He also bought 40 fewer corns than cannolis. 100 - 40 = 60", "gold": "200", "correct": false}
+{"pred": "The farmer buys 2 boxes of sugar cubes. 2 x 1 = 2. The farmer buys 4 bags of carrots. 4 x 12 = 48. The farmer buys 42 bales of hay. 42 x 75 = 3150. The farmer buys 20 sacks of oats. 20 x 65 = 1300. The farmer buys 2 x 2250 = 4500.", "gold": "2", "correct": false}
+{"pred": "2", "gold": "2", "correct": true}
+{"pred": "100 + 40 = 140", "gold": "45", "correct": false}
+{"pred": "The interest rate is 3/4. 300 * 3/4 = 225.", "gold": "975", "correct": false}
+{"pred": "The height of the tallest tree is 30.", "gold": "34", "correct": false}
+{"pred": "The price of a laptop is 1000 dollars. A 20% discount is 20/100 * 1000 = 200 dollars. So you have to pay 1000 - 200 = 800.", "gold": "800", "correct": true}
+{"pred": "The concert is twice as long as her usual concerts.", "gold": "25", "correct": false}
+{"pred": "5", "gold": "25", "correct": false}
+{"pred": "Trinity bought the magazines at 11/8 of the price she bought them. 11/8 * 72 = 99.", "gold": "27", "correct": false}
+{"pred": "Jack collected 60 dishes. Since Jack collected twice as many dishes as socks, he has 60 / 2 = 30 socks. Since Jack collected twice as many socks as dishes, he has 30 x 2 = 60 dishes.", "gold": "180", "correct": false}
+{"pred": "On Monday, Alice counts 3 clouds. On Tuesday, she counts 6 clouds. On Wednesday, she counts 12 clouds. On Thursday, she counts 24 clouds. On Friday, she counts 48 clouds. 3 + 6 + 12 + 24 + 48 = 93.", "gold": "93", "correct": true}
+{"pred": "The students sold 30 x 10 = 300 lollipops. They bought 30 x 0.5 = 15 lollipops. 300 - 15 = 285.", "gold": "90", "correct": false}
+{"pred": "Jamal's phone can hold 1800 photographs. 1800 is 50 times 36. 36 is the number of ducks in Jamal's photograph of ducks at the zoo.", "gold": "6", "correct": false}
+{"pred": "Tyson needs 20 x 4 = 80 sandwiches. 80 / 1 = 80. 80 / 7 = 11.43", "gold": "50", "correct": false}
+{"pred": "At the first stop, 5 people got on. At the second stop, 7 people got down and 8 more got in. So 7 + 8 = 15 people got on. 20 - 15 = 5", "gold": "14", "correct": false}
+{"pred": "Kylie collected 5 more shells on Monday than Robert. So Robert collected 5 - 1 = 4 shells on Monday. On Tuesday, Kylie collected 2 x 4 = 8 shells.", "gold": "50", "correct": false}
+{"pred": "Mary has 6 jars of sprinkles. Each jar can decorate 8 cupcakes. So she has 6 x 8 = 48 cupcakes. 48 / 12 = 4", "gold": "4", "correct": true}
+{"pred": "Ali started with 40 dollars. She gave her sister 4 x 10 = 40 dollars. She had 40 - 40 = 0 dollars left. She used 3/5 of 40 dollars to buy dinner. 40 * 3/5 = 24. 0 - 24 = -24", "gold": "32", "correct": false}
+{"pred": "The faster team will win by 3 seconds.", "gold": "2", "correct": false}
+{"pred": "The original price is 20 dollars. The price increases by 20% of 20, which is 4 dollars. The price increases by 4 dollars twice a year. So the price increases 8 dollars. 20 + 8 = 28.", "gold": "92", "correct": false}
+{"pred": "16 minutes cost 16 x 0.25 = 4 dollars. 36 - 16 = 20. 20 x 0.2 = 4.", "gold": "8", "correct": false}
+{"pred": "Sidney ordered 10 sub sandwiches. 3 less than 10 is 7. 7 + 4 = 11.", "gold": "24", "correct": false}
+{"pred": "56", "gold": "8", "correct": false}
+{"pred": "James started with 30 teeth. The dentist fixed 4 teeth. 30 - 4 = 26. The dentist fixed 7 more teeth than James drilled. 7 / 26 = 0.26", "gold": "50", "correct": false}
+{"pred": "Mason traveled 8 miles per hour for 4 hours. 8 x 4 = 32. Then he traveled 8 miles per hour for 6 hours. 8 x 6 = 48. 32 + 48 = 80.", "gold": "80", "correct": true}
+{"pred": "Candice started with 80 post-it notes. She used 23. 80 - 23 = 57", "gold": "163", "correct": false}
+{"pred": "Raymond started with 21 dollars. He saved 11 dollars. He spent 5 dollars on a comic book and 19 dollars on a puzzle. 21 + 11 - 5 - 19 = 3.", "gold": "8", "correct": false}
+{"pred": "18", "gold": "2", "correct": false}
+{"pred": "Chase and Rider ride 3 x 5 = 15 times a day. 15 x 2 = 30 times a week.", "gold": "54", "correct": false}
+{"pred": "The manicure and pedicure cost 35 + 40 = 75. A 20% discount on 75 is 75 * 0.2 = 15. The manicure and pedicure cost 75 - 15 = 60.", "gold": "90", "correct": false}
+{"pred": "Elizabeth bought 1 + 2 = 3 packs of red beads. Margareth bought 3 + 4 = 7 packs of red beads.", "gold": "80", "correct": false}
+{"pred": "John spent 6 hours boating. 6 / 2 = 3 hours swimming. 3 + 3 = 6 hours watching shows. 6 + 40 = 46. 46", "gold": "20", "correct": false}
+{"pred": "Tate started with 4 + 7 = 11 male guppies. He bought 2 more. 11 + 2 = 13. Tate started with 3 + 5 = 8 male goldfishes. He bought 2 more. 8 + 2 = 10.", "gold": "5", "correct": false}
+{"pred": "The orange drink is 10 x 2/3 = 20/3 liters. The pineapple drink is 15 x 3/5 = 9 liters. The orange drink spilled is 1/3. So the orange drink is 20/3 - 1/3 = 19/3 liters. The total amount of liquid is 20/3 + 9 = 49/3.", "gold": "15", "correct": false}
+{"pred": "Peter bought 20 popsicles for 20 x 0.25 = 5 dollars. He also bought 4 ice cream bars for 4 x 0.50 = 2 dollars. 5 + 2 = 7.", "gold": "7", "correct": true}
+{"pred": "8 x 2 = 16", "gold": "48", "correct": false}
+{"pred": "Toulouse has 2 x 20 = 40 sheep. Charleston has 4 x 20 = 80 sheep. 40 + 80 = 120", "gold": "260", "correct": false}
+{"pred": "The boots cost $16 on Amazon. Shipping costs $4. On eBay, shipping costs twice as much, so it costs 4 x 2 = 8 dollars. The boots cost 16 + 8 = 24 dollars.", "gold": "1", "correct": false}
+{"pred": "The first round of calls will contact 3 families. The second round will contact 3 x 3 = 9 families. The third round will contact 3 x 9 = 27 families. The fourth round will contact 3 x 27 = 81 families.", "gold": "81", "correct": true}
+{"pred": "The salesman bought the sneakers for $576. He sold 17 of them for $20 each. 48 x 17 = 816. 816 - 576 = 240", "gold": "539", "correct": false}
+{"pred": "Samantha is 31. Raymond was born 6 years before Samantha. So 31 - 6 = 25", "gold": "14", "correct": false}
+{"pred": "Dave started with 28 french fries. He ate 14, so 28 - 14 = 14. The seagull ate 7, so 14 - 7 = 7. The pigeons ate 3, so 7 - 3 = 4. The raccoon ate 2, so 4 - 2 = 2. The ants ate 1, so 2 - 1 = 1.", "gold": "48", "correct": false}
+{"pred": "Beatrice bought 6 x 8 = 48 crayons from the packets with 8 pieces of colors. She also bought 4 x 16 = 64 crayons from the packets with 16 pieces of colors. 48 + 64 = 112.", "gold": "112", "correct": true}
+{"pred": "Artemis and her father bought 30 pounds of soil. They will use 4 + 10 = 14 pounds for the sunflowers and carnations. 30 - 14 = 16.", "gold": "3", "correct": false}
+{"pred": "The area of a rectangle is length times width. 3 x 12 = 36. 360 = 36", "gold": "98", "correct": false}
+{"pred": "Rory ordered 2 x 7.50 = 15 dollars for subs. 2 x 1.50 = 3 dollars for chips. 2 x 1 = 2 dollars for cookies. 15 + 3 + 2 = 20. 20 + 0.20 = 20. 20 + 5 = 25", "gold": "29", "correct": false}
+{"pred": "Nancy owes 8 x 0.50 = 4 dollars. She also owes a 2.00 fee. 4 + 2 = 6", "gold": "6", "correct": true}
+{"pred": "Ali started with 21 dollars. Leila gave him 100 / 2 = 50 dollars. 21 + 50 = 71.", "gold": "71", "correct": true}
+{"pred": "John buys 10 bottles of scotch for a total cost of 10 x 600 = 6000 dollars. He buys twice as many bottles of cognac, so that is 10 x 2 = 20 bottles. The cognac costs 50% more per bottle, so it costs 1.5 times as much per bottle. 20 x 1.5 = 30 dollars per bottle. 20 x 30 = 600 dollars.", "gold": "2400", "correct": false}
+{"pred": "Emily can peel 6 shrimp a minute. She can saute 30 shrimp in 10 minutes. So she can peel and saute 6 + 30 = 36 shrimp in 10 minutes. 90 / 36 = 2.5", "gold": "45", "correct": false}
+{"pred": "Ray started with 25 lollipops. He kept 5. So he had 25 - 5 = 20. 20 divided by 4 is 5.", "gold": "5", "correct": true}
+{"pred": "The kids get 1/8 of the watermelon. The adults get 2/8 of the watermelon. 2/8 + 1/8 = 3/8", "gold": "25", "correct": false}
+{"pred": "Mr. Tan sold his house for 400 000 dollars. Transfer fees are 3% of 400 000 dollars, which is 12 000 dollars. A brokerage fee is 5% of 400 000 dollars, which is 20 000 dollars. The loan amount is 400 000 - 12 000 - 20 000 = 368 000 dollars.", "gold": "118000", "correct": false}
+{"pred": "Claire earns 1 badge per month. Amber earns 2 badges per month. Wendy earns 3 badges per month. 1 + 2 + 3 = 6", "gold": "30", "correct": false}
+{"pred": "John collects garbage from 3 apartment complexes. The first two have 200 apartments each. The last one is 60% bigger than the other two combined. 200 + 200 + 1.6 * 200 = 1600. 3 x 200 = 600. 600 + 600 = 1200. 1200 * .4 = 480", "gold": "1248", "correct": false}
+{"pred": "5000", "gold": "1000", "correct": false}
+{"pred": "Johnny started with 20 dollars. He added 10 dollars. 20 + 10 = 30. The money tripled in a year. 30 * 3 = 90.", "gold": "90", "correct": true}
+{"pred": "Grayson earns 2 cents per aluminum can. She earns 3 cents per plastic bottle. 3 + 5 = 8", "gold": "84", "correct": false}
+{"pred": "The book weighs 4 pounds and costs $32. The shipping cost will be 4 x 0.35 = 1.40. The cost of returning the book will be 32 x 0.08 = 2.56. The total cost will be 1.40 + 2.56 = 4.96.", "gold": "11", "correct": false}
+{"pred": "James delivers 600 newspapers in a day. He delivers 198 to District A and 209 to District C. 600 - 198 - 209 = 183", "gold": "193", "correct": false}
+{"pred": "The number of junior programmers is 2/5 * 100 = 40. Each junior programmer is paid 2000 dollars per month. So the company pays 40 x 2000 = 80,000 dollars per month.", "gold": "224000", "correct": false}
+{"pred": "There are 4 blue blocks. There are twice as many yellow blocks as blue blocks. So there are 2 x 4 = 8 yellow blocks. The total number of blocks is 32. 4 + 8 + x = 32. 12 + x = 32. x = 20", "gold": "20", "correct": true}
+{"pred": "George has 200 bananas. 45% of 200 is 0.45 x 200 = 90. So George has 200 + 90 = 290 fruits.", "gold": "490", "correct": false}
+{"pred": "Jim spends 2 hours watching TV and then reading for 1 hour.  He does this 3 times a week.  So he spends 2 + 1 = 3 hours a week watching TV and reading.  3 x 4 = 12", "gold": "36", "correct": false}
+{"pred": "There are 8 stars in each row. There are 3 rows of 8 stars. 3 x 8 = 24. There are 6 stars in each row. There are 2 rows of 6 stars. 2 x 6 = 12. 24 + 12 = 36", "gold": "8", "correct": false}
+{"pred": "20", "gold": "12", "correct": false}
+{"pred": "Carlos will pay 30 x 3 = 90 dollars. Benji will pay 18 x 5 = 90 dollars. 90 + 90 = 180.", "gold": "180", "correct": true}
+{"pred": "Jamaar started with 10 dollars. He spent 3 + 4 + 2 + 5 = 14 dollars on peaches, pears, kiwis, and apples. 10 - 14 = -4.", "gold": "3", "correct": false}
+{"pred": "Rachel started with 23 cookies. 42 + 44 = 86. 86 - 44 = 42.", "gold": "21", "correct": false}
+{"pred": "Indras' name has 6 letters. Half of 6 is 3. 4 more letters than 3 is 7. So Indras' sister has 7 letters.", "gold": "13", "correct": false}
+{"pred": "11 x 3 = 33", "gold": "101", "correct": false}
+{"pred": "Seth is twice as old as Brooke. Let B be Brooke's age. Then Seth's age is 2B. In 2 years, Seth's age will be 2B + 2. The sum of their ages will be 28. So 2B + 2 + B = 28. 3B = 26. B = 26/3.", "gold": "16", "correct": false}
+{"pred": "Cole hid 36 eggs. 3 dozen is 36.", "gold": "9", "correct": false}
+{"pred": "5 + 5 + 5 + 5 + 5 + 5 = 35", "gold": "30", "correct": false}
+{"pred": "Gabriel has 20 songs. Luri has 3 x 20 = 60 songs. 60 - 20 = 40", "gold": "40", "correct": true}
+{"pred": "Doxa started with 8 pieces. Her sister ate 1 more than her, so her sister ate 8 + 1 = 9. Her brother ate 1 more than her sister, so he ate 9 + 1 = 10. 8 + 9 + 10 = 27", "gold": "6", "correct": false}
+{"pred": "Goldy bought 20 sacks of rice. 20 x 25 = 500 kilograms of rice. She gave 3 + 4 = 7 sacks to her cousin and brother. 500 - 7 = 493", "gold": "175", "correct": false}
+{"pred": "The farmer has 900 eggs. The tray holds 30 eggs. 900 / 30 = 30 trays. 30 x 2.5 = 75.", "gold": "75", "correct": true}
+{"pred": "Jerry counts 6 birds. 2/3 of 6 is 4. 4 + 3 x 8 = 4 + 24 = 28.", "gold": "34", "correct": false}
+{"pred": "James reads 3 pages for 10 minutes. 3 x 10 = 30.", "gold": "60", "correct": false}
+{"pred": "30000 + 7500 + 500 + 1500 = 37500", "gold": "43,500", "correct": false}
+{"pred": "Andrea started with 36 dollars. She spent 11 dollars on a sweater and gave her brother 4 dollars. 36 - 11 - 4 = 21.", "gold": "21", "correct": true}
+{"pred": "Tracy used 4 feet of wire. 1 foot is 12 inches. 4 x 12 = 48. Tracy cut the wire into 48 pieces.", "gold": "8", "correct": false}
+{"pred": "John started with 20 - 4 = 16 hot dogs. 16 hot dogs will be 16 x 2 = 32. He already has 4 hot dogs left over. 32 - 4 = 28.", "gold": "12", "correct": false}
+{"pred": "Artie sells 12 marigolds for 12 x 2.74 = 33.33. He sells 9 petunias for 9 x 1.87 = 16.43. He sells 17 begonias for 17 x 2.12 = 36.24.", "gold": "88", "correct": false}
+{"pred": "Timothy's locker is 24. Zack's locker is 24 / 2 = 12. Peter's locker is 12 / 4 = 3.", "gold": "3", "correct": true}

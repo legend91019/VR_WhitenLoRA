@@ -1,0 +1,13 @@
+{
+  "gpu_name": "NVIDIA RTX 6000 Ada Generation",
+  "total_vram_gb": 47.37,
+  "vr_whiten_r32_k256_peak_vram_gb": 40.501,
+  "mlora_dense_oracle_ckpt_peak_vram_gb": 36.32,
+  "ewclora_cpu_stream_peak_vram_gb": 39.685,
+  "worst_case_peak_vram_gb": 40.501,
+  "vram_headroom_gb": 6.871,
+  "peak_cpu_rss_gb": 34.23,
+  "steady_step_ms": 28042.89,
+  "free_disk_gb": 562.45,
+  "passed": true
+}

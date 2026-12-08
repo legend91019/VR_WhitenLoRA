@@ -1,0 +1,14 @@
+{
+  "updated_at_utc": "2026-12-06T15:36:20.699360+00:00",
+  "out_dir": "S2_B4_sens_trace_8b__llama3_1_8b__trace__vr_whiten_unclipped_adamw__seed42",
+  "vram_alloc_gb": 15.41,
+  "vram_peak_gb": 45.86,
+  "disk_free_gb": 158.33,
+  "phase": "task_eval_done",
+  "method": "vr_whiten_unclipped_adamw",
+  "completed_task": "8/8 (20Minuten)",
+  "diag_plasticity_score": 70.0345,
+  "avg_acc_so_far": 65.99,
+  "latest_mmlu_mini": null,
+  "last_task_dW_fro": 7.07925
+}

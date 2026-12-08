@@ -1,0 +1,14 @@
+{
+  "updated_at_utc": "2026-12-01T17:42:57.742489+00:00",
+  "out_dir": "B4_sens_norm_8b__llama3_1_8b__trace__vr_rfd_adamw__seed42",
+  "vram_alloc_gb": 15.41,
+  "vram_peak_gb": 45.48,
+  "disk_free_gb": 549.37,
+  "phase": "task_eval_done",
+  "method": "vr_rfd_adamw",
+  "completed_task": "8/8 (20Minuten)",
+  "diag_plasticity_score": 70.0977,
+  "avg_acc_so_far": 66.18,
+  "latest_mmlu_mini": null,
+  "last_task_dW_fro": 6.94715
+}

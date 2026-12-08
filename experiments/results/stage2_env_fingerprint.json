@@ -1,0 +1,8 @@
+{
+  "checked_at_utc": "2026-12-08T03:37:32.215326+00:00",
+  "python": "3.13.5",
+  "evaluator_sha256": "ea039a4bb29073593964d55cc891fa3d775d6f17e124d1adcfe841105b051f6f",
+  "torch_version": "2.13.0+cpu",
+  "cuda_version": null,
+  "cuda_available": false
+}

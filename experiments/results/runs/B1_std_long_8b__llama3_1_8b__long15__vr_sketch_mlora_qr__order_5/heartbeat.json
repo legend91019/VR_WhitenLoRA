@@ -1,0 +1,14 @@
+{
+  "updated_at_utc": "2026-11-29T17:36:06.411677+00:00",
+  "out_dir": "B1_std_long_8b__llama3_1_8b__long15__vr_sketch_mlora_qr__order_5",
+  "vram_alloc_gb": 15.36,
+  "vram_peak_gb": 46.48,
+  "disk_free_gb": 562.54,
+  "phase": "task_eval_done",
+  "method": "vr_sketch_mlora_qr",
+  "completed_task": "15/15 (yahoo)",
+  "diag_plasticity_score": 69.7395,
+  "avg_acc_so_far": 80.23,
+  "latest_mmlu_mini": null,
+  "last_task_dW_fro": 0.43725
+}

@@ -1,0 +1,26 @@
+{
+  "updated_at_utc": "2026-12-08T03:37:33.622770+00:00",
+  "total_items": 17,
+  "completed_count": 17,
+  "pending_count": 0,
+  "completed_ids": [
+    "S2_B1_zeroshot_1b__llama3_2_1b__trace__zeroshot_base__seed42",
+    "S2_B2_vram24g_cert__llama3_1_8b__inclora_adamw",
+    "S2_B2_vram24g_cert__llama3_1_8b__olora_clean",
+    "S2_B2_vram24g_cert__llama3_1_8b__inflora_clean",
+    "S2_B2_vram24g_cert__llama3_1_8b__codyra",
+    "S2_B2_vram24g_cert__llama3_1_8b__vr_whiten_adamw",
+    "S2_B3_surrogate_diag__llama3_1_8b",
+    "S2_B4_sens_trace_8b__llama3_1_8b__trace__vr_whiten_kaiming_adamw__seed42",
+    "S2_B4_sens_trace_8b__llama3_1_8b__trace__vr_whiten_unclipped_adamw__seed42",
+    "S2_B4_sens_trace_8b__llama3_1_8b__trace__vr_whiten_clip1p5__seed42",
+    "S2_B4_sens_trace_8b__llama3_1_8b__trace__vr_whiten_clip5p0__seed42",
+    "S2_B4_sens_trace_8b__llama3_1_8b__trace__vr_whiten_beta0p01__seed42",
+    "S2_B4_sens_trace_8b__llama3_1_8b__trace__vr_whiten_beta0p20__seed42",
+    "S2_B5_mech_trace_8b__llama3_1_8b__trace__vr_diag_only_adamw__seed42",
+    "S2_B5_mech_trace_8b__llama3_1_8b__trace__vr_shuffled_rho_adamw__seed42",
+    "S2_B5_mech_trace_8b__llama3_1_8b__trace__vr_down_only_adamw__seed42",
+    "S2_B5_mech_trace_8b__llama3_1_8b__trace__vr_whiten_muon__seed42"
+  ],
+  "pending_ids": []
+}

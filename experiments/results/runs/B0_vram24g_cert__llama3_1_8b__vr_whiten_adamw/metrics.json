@@ -1,0 +1,11 @@
+{
+  "method": "vr_whiten_adamw",
+  "oom_under_24gb": 0.0,
+  "persistent_state_mb": 211.25,
+  "peak_vram_24g_cap_gb": 15.743,
+  "train_step_ms_median": 11291.06,
+  "sketch_update_sec": 13.17,
+  "base_infer_tok_per_s": 272.7,
+  "merged_infer_tok_per_s": 263.49,
+  "infer_overhead_pct": 3.38
+}

@@ -1,0 +1,14 @@
+{
+  "updated_at_utc": "2026-11-30T22:28:38.210738+00:00",
+  "out_dir": "B3_scale_family__qwen2_5_3b__std_cl__olora_clean__order_2",
+  "vram_alloc_gb": 5.93,
+  "vram_peak_gb": 42.67,
+  "disk_free_gb": 562.59,
+  "phase": "task_eval_done",
+  "method": "olora_clean",
+  "completed_task": "4/4 (yahoo)",
+  "diag_plasticity_score": 62.7255,
+  "avg_acc_so_far": 69.69,
+  "latest_mmlu_mini": null,
+  "last_task_dW_fro": 3.03602
+}

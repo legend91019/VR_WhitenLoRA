@@ -1,0 +1,7 @@
+\section{Conclusion and Limitations}
+\label{sec:conclusion}
+
+We proposed \textsc{VR-WhitenLoRA} for rehearsal-free merged continual LoRA. Coupling four shared-stream FD sketches with aligned diagonal restoration ($211.2$\,MiB on $8\text{B}$) and cached $\mathcal{O}(r k d_{\mathrm{in}})$ right-whitening wins $3/3$ \textbf{Standard CL} orders over published baselines, pairs $<\!24$\,GiB Pareto-leading $8\text{B}$ \textbf{TRACE OP} ($66.08\%$) with $66.40\%$ \textbf{GSM8K} ($70.80\%$ \texttt{Muon}, $+6.2$\,pp over \textsc{Iso-FD}), and improves $1\text{B}\text{--}8\text{B}$ \textbf{GSM8K} retention at zero inference cost.
+
+\paragraph{Limitations.}
+(1) At $r=8$ on low-interference streams, fixed $\beta_0 = 0.05$ trades $\sim\!1\text{--}2$\,pp plasticity for retention before preventing $r=32$ collapse ($+4.06$\,pp); stream-adaptive damping and asymmetric $k$ ($k\!=\!64$ on \texttt{down\_proj}, smaller $k$ elsewhere) are natural extensions. (2) \cref{prop:isometry} gives exact isometry for $\widehat{\boldsymbol{\Sigma}}_{<t}$ (\cref{cor:surrogate_drift}, $\eta_{\mathrm{drift}}=0.86$), bounding layerwise quadratic drift rather than hard function-space invariance over long horizons. (3) Sketches update at task boundaries across \textbf{Standard CL}, \textbf{15-Task}, and \textbf{TRACE} (paired McNemar tests in \cref{sec:ablations}); a $\sim\!12$\,s $t\!=\!1$ anchor pass or online $\mathbf{v}_{<t}$ EMA can handle mid-task shifts.

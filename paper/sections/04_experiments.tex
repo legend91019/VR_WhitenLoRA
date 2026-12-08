@@ -1,0 +1,123 @@
+\section{Experiments}
+\label{sec:experiments}
+
+\input{tables/tab_main_8b}
+
+\subsection{Experimental Setup}
+\label{sec:exp_setup}
+
+\paragraph{Benchmarks and Protocols.}
+Following standard protocols \citep{wang2023orthogonal,razdaibiedina2023progressive,qiao2025merge,lu2026muon}, we evaluate:
+(1) \textbf{Standard CL}: $4$ classification tasks (\texttt{DBPedia}, \texttt{Amazon}, \texttt{Yahoo}, \texttt{AGNews}; \citealp{zhang2015character}) over \textbf{Orders 1--3} ($1{,}000$/task, $1$ ep, mean$_{\pm\text{SD}}$);
+(2) \textbf{15-Task} \citep{razdaibiedina2023progressive}: 5 CL, 4 GLUE \citep{wang2018glue}, 5 SuperGLUE \citep{wang2019superglue}, and \texttt{IMDB} over \textbf{Orders 4--6} ($1$ ep); and
+(3) \textbf{TRACE} \citep{wang2023trace} across its canonical 8-task generative stream (\{2,1,3,2,1,2,2,3\} ep; \citealp{lu2024take}), plus held-out \textbf{5-shot MMLU} \citep{hendrycks2020measuring} and \textbf{8-shot CoT GSM8K} \citep{cobbe2021training} post-merge.
+
+\begin{figure*}[!t]
+\begin{center}
+\includegraphics[width=0.86\textwidth]{fig_e1_pareto_traj.pdf}
+\end{center}
+\caption{Canonical \textbf{8-Task TRACE} on \texttt{Llama-3.1-8B-Instruct}. \textbf{(a)} \textbf{OP} vs.\ post-merge \textbf{GSM8K} $<\!24$\,GiB Pareto frontier: \textsc{VR-WhitenLoRA} ($211.2$\,MiB) lifts \textsc{Iso-FD} by $+6.20$\,pp \textbf{GSM8K}, closing $50.8\%$ of the gap to $30.5$\,GiB \textsc{Dense-Oracle}. \textbf{(b)} \textbf{OP} vs.\ persistent state (\texttt{symlog}), compressing $30.5$\,GiB \textsc{Dense-Whiten-Oracle} by $147.8\times$ ($-0.32$\,pp) under $24$\,GiB.}
+\label{fig:e1_pareto}
+\end{figure*}
+
+\paragraph{Backbones and Deconfounded Baselines.}
+We evaluate \texttt{Llama-3.1-8B-Instruct} \citep{grattafiori2024llama}, \texttt{Qwen2.5-3B-Instruct} \citep{qwen2024qwen2}, and \texttt{Llama-3.2-1B-Instruct} ($r=8, \alpha=16$, $7$ modules, batch $64$, static merge) against \textbf{Zero-Shot}, \textbf{\textsc{MTL}}, $30.5$\,GiB \textbf{\textsc{Dense-Whiten-Oracle}}, \textbf{\textsc{IncLoRA}}, \textbf{\textsc{LoRA+}} ($\eta_B=16\eta_A$; \citealp{hayou2024lora}), \textbf{\textsc{IncLoRA}+\texttt{Muon}} \citep{sincari2026muon}, \textbf{\textsc{SLAO}} \citep{qiao2025merge}, \textbf{\textsc{CoDyRA}} \citep{lu2024take}, and bug-fixed \textbf{\textsc{O-LoRA}} \citep{wang2023orthogonal}, \textbf{\textsc{InfLoRA}} \citep{liang2024inflora}, and \textbf{\textsc{EWC-LoRA}} \citep{zheng2026revisiting} (\cref{app:clean_audit}, \cref{tab:app_confound}). LRs are tuned once on $10\%$ Tasks~1--2 validation; \textsc{VR-WhitenLoRA} fixes $k=64, \beta_0=0.05$ (\cref{app:impl_details}). Metrics: $\mathbf{AA}/\mathbf{OP}\uparrow$, $\mathbf{BWT}\uparrow$ \citep{lopezpaz2017gradient}, $\mathbf{Fgt}\downarrow$, $\mathbf{LA}\uparrow$, $\|\Delta\mathbf{W}_t\|_F$, and $\mathrm{erank}_2(\Delta\mathbf{W}_t) = (\sum_i \sigma_i^2)^2 / \sum_i \sigma_i^4$.
+
+\input{tables/tab_scale_clean}
+
+\subsection{Main Continual Learning and Retention Results}
+\label{sec:main_results}
+
+\paragraph{Continual Accuracy and Plasticity--Retention Profile.}
+In \cref{tab:main_8b}, \textsc{VR-WhitenLoRA} leads all published continual baselines on \textbf{Standard CL} with
+$77.82\%$ % @evidence:experiments/results/summary_tables.json#aggregates.llama3_1_8b__std_cl__vr_whiten_adamw.AA_mean
+and
+$+0.38\%$ % @evidence:experiments/results/summary_tables.json#aggregates.llama3_1_8b__std_cl__vr_whiten_adamw.BWT_mean
+\textbf{BWT}, winning \textbf{3/3} orders ($77.50\%, 77.86\%, 78.11\%$; \cref{tab:app_orders_8b}) within $0.84$\,pp of \textsc{MTL} ($78.66\%$). On homogeneous \textbf{15-Task} at $r=8$, damping trades $-1.89$\,pp plasticity (\textbf{LA} $80.18\%$ vs.\ $82.07\%$ \textsc{IncLoRA}) for $+0.43\%$ \textbf{BWT} ($80.58\%$ \textbf{AA}; reversing at $r=32$, \cref{sec:scaling_overhead}). On heterogeneous generative \textbf{TRACE}---spanning summarization, \texttt{Py150} Python code completion ($52.62\%$ retained vs.\ $20.39\%$ base, matching \textsc{MTL} at $52.61\%$), math, and simplification (\cref{tab:app_trace_tasks})---it maintains full plasticity (\textbf{LA} $66.51\%$ vs.\ $65.74\%$ \textsc{MTL}), reaching
+$66.08\%$ % @evidence:experiments/results/summary_tables.json#aggregates.llama3_1_8b__trace__vr_whiten_adamw.OP_mean
+\textbf{OP} and
+$0.67\%$ % @evidence:experiments/results/summary_tables.json#aggregates.llama3_1_8b__trace__vr_whiten_adamw.Fgt_mean
+\textbf{Fgt}---leading all $<\!24$\,GiB baselines and tracking $30.5$\,GiB \textsc{Dense-Whiten-Oracle} ($66.40\%$) within $0.32$\,pp at $147.8\times$ smaller state (\cref{fig:e1_pareto}b; \textsc{LoRA+} diverges, $\|\Delta\mathbf{W}_t\|_F > 33$).
+
+\input{tables/tab_ablation_opt}
+
+\paragraph{Math Reasoning Retention Across 1B--8B Models.}
+After eight \textbf{TRACE} tasks on $8\text{B}$, input-agnostic and frozen-$\mathbf{A}_t$ baselines collapse on \textbf{GSM8K} ($11.60\%$ \textsc{InfLoRA}, $14.20\%$ \textsc{EWC-LoRA}, $26.60\%$ \textsc{IncLoRA}, $30.00\%$ \textsc{CoDyRA}). On the $<\!24$\,GiB frontier (\cref{fig:e1_pareto}a), \textsc{VR-WhitenLoRA} pairs $66.08\%$ \textbf{TRACE OP} with
+$66.40\%$ % @evidence:experiments/results/summary_tables.json#aggregates.llama3_1_8b__trace__vr_whiten_adamw.GSM8K_cot_mean
+\textbf{GSM8K} ($+39.80$\,pp over \textsc{IncLoRA}, $+6.20$\,pp over \textsc{Iso-FD}, closing $50.8\%$ of the \textsc{Dense-Oracle} gap), while \textsc{O-LoRA} ($69.60\%$) loses $-3.70$\,pp \textbf{OP} ($62.38\%$). In \cref{tab:scale_family}, \textsc{VR-WhitenLoRA} scales steadily across $1\text{B}\to 8\text{B}$ (\cref{fig:e4_sensitivity}c), attaining $\#1$ \textbf{BWT} on $3\text{B}$ ($-0.07\%/-0.47\%$), near-pretrained $3\text{B}$ \textbf{GSM8K} at
+$72.20\%$ % @evidence:experiments/results/summary_tables.json#aggregates.qwen2_5_3b__trace__vr_whiten_adamw.GSM8K_cot_mean
+(vs.\ $72.40\%$ base; $+8.80\text{--}9.60$\,pp over \textsc{IncLoRA}/\textsc{InfLoRA}), and $1\text{B}$ \textbf{GSM8K} at
+$21.80\%$ % @evidence:experiments/results/summary_tables.json#aggregates.llama3_2_1b__trace__vr_whiten_adamw.GSM8K_cot_mean
+(retaining $61.9\%$ of the
+$35.20\%$ % @evidence:experiments/results/summary_tables.json#aggregates.llama3_2_1b__trace__zeroshot_base.GSM8K_cot_mean
+base; $+3.20\text{--}3.60$\,pp over un-restored sketches). On QKV-biased \texttt{Qwen2.5-3B} (unlike $1\text{B}$/$8\text{B}$ LLaMA), \textsc{InfLoRA} leads target accuracy at $-9.60$\,pp \textbf{GSM8K} cost ($62.60\%$), and $\boldsymbol{\rho}_{<t}$ adds $+0.20$\,pp over \textsc{Iso-FD} ($72.00\%$) despite $72.94\%$ uncaptured \texttt{down\_proj} variance (\cref{app:extra_results}): milder outlier fragility (\textsc{IncLoRA} drops $-9.0$\,pp vs.\ $-51.4$\,pp on $8\text{B}$) lets rank-$64$ principal whitening recover $95.6\%$ of the drop, leaving $0.40$\,pp headroom.
+
+\begin{figure*}[!t]
+\begin{center}
+\includegraphics[width=0.86\textwidth]{fig_e3_spectral_and_norm_deconfound.pdf}
+\end{center}
+\caption{Controlled optimizer swaps, \textbf{TRACE} spectra, and norm-deconfounding on \texttt{Llama-3.1-8B}. \textbf{(a)} \textbf{TRACE OP} \& \textbf{GSM8K}: right-whitening lifts both \texttt{AdamW} ($66.1\% / 66.4\%$) and \texttt{Muon} ($64.8\% / 70.8\%$), whereas frozen-$\mathbf{A}_t$ QR ($19.2\%$ \textbf{GSM8K}) and two-sided tangent \texttt{NS}$_5$ ($44.6\% / 3.8\%$) collapse. \textbf{(b)} \textbf{TRACE} spectra ($\mathrm{erank}_2 = 7.1\text{--}7.4$ vs.\ $4.1\text{--}4.3$). \textbf{(c)} \textbf{15-Task} $\|\Delta\mathbf{W}_t\|_F$ vs.\ forgetting.}
+\label{fig:e3_spectral}
+\end{figure*}
+
+\begin{figure*}[!t]
+\begin{center}
+\includegraphics[width=0.82\textwidth]{fig_e4_drift_and_sensitivity.pdf}
+\end{center}
+\caption{Stale-sketch capture, capacity scaling, and model scale. \textbf{(a)} \textbf{Order~4} Task-1 capture $\frac{1}{r}\|\mathbf{Q}_{<t}^\top\mathbf{V}_{1,r}\|_F^2$ across $14$ merges on $8\text{B}$ (min $87.04\%$, mean $94.7\%$). \textbf{(b)} \textbf{Order~4} $k \in \{16..256\}$ and $r \in \{4..32\}$ ($+4.06$\,pp at $r=32$). \textbf{(c)} $1\text{B}\!\to\!8\text{B}$ scaling ($k=64$).}
+\label{fig:e4_sensitivity}
+\end{figure*}
+
+\subsection{Deconfounded Ablations and Spectral Geometry}
+\label{sec:ablations}
+
+\paragraph{Robust FD Comparison and Causal Dissection of $\boldsymbol{\rho}_{<t}$.}
+In the operator zoo (\cref{tab:ablation_opt}a, \cref{fig:e2_mechanism}), un-restored FD operators score $+0.28$\,pp higher on \textbf{TRACE OP} ($66.36\%$ vs.\ $66.08\%$; \cref{tab:app_trace_tasks}) by leaving $(d_{\mathrm{in}}-k)$ tail coordinates unattenuated, yet fail to protect math reasoning: isotropic-ridge surrogates $\mathbf{F}_{<t}^\top\mathbf{F}_{<t} + \alpha\mathbf{I}$ drop \textbf{GSM8K} by $-6.20$\,pp at small ridge $\alpha\!=\!\gamma_0$ (\textsc{Iso-FD}, $60.20\%$, McNemar $p = 3.7\times 10^{-4}$; $1\text{B}$ $p < 0.02$), while imposing Robust FD's truncated-energy scalar floor $\alpha_{\mathrm{RFD}}\!=\!\frac{1}{2}\bar{\delta}_{<t}$ (\textsc{Adaptive RFD}; \citealp{luo2017online}) swamps per-channel outlier anisotropy and slashes \textbf{GSM8K} by $-12.60$\,pp to
+$53.80\%$. % @evidence:experiments/results/summary_tables.json#sweeps.llama3_1_8b__trace__vr_rfd_adamw__const__r8__k64__b0p05.GSM8K_cot_mean
+Three causal interventions isolate why coordinate-aligned $\boldsymbol{\rho}_{<t}$ succeeds: (1) dropping rank-$k$ FD correlations (\textsc{Diagonal-Only}, $k\!=\!0$) collapses \textbf{GSM8K} by $-27.60$\,pp to
+$38.80\%$ % @evidence:experiments/results/summary_tables.json#sweeps.llama3_1_8b__trace__vr_diag_only_adamw__const__r8__k64__b0p05.GSM8K_cot_mean
+($p = 3.3\times 10^{-28}$); (2) permuting $\boldsymbol{\rho}_{<t}$ across coordinates (\textsc{Shuffled-$\boldsymbol{\rho}$}) preserves the exact $\mathbf{d}_{<t}$ distribution, $c_{\mathrm{ref}}$, and norm ($5.53$ vs.\ $5.61$) yet erases the gain at
+$58.80\%$ % @evidence:experiments/results/summary_tables.json#sweeps.llama3_1_8b__trace__vr_shuffled_rho_adamw__const__r8__k64__b0p05.GSM8K_cot_mean
+($-7.60$\,pp, $p = 3.2\times 10^{-5}$; $p = 0.43$ vs.\ \textsc{Iso-FD}); and (3) restoring $\boldsymbol{\rho}_{<t}$ only on \texttt{down\_proj} (\textsc{Down-Only $\boldsymbol{\rho}$}) reaches
+$66.39\%$ % @evidence:experiments/results/summary_tables.json#sweeps.llama3_1_8b__trace__vr_down_only_adamw__const__r8__k64__b0p05.OP_mean
+\textbf{OP} and
+$63.80\%$ % @evidence:experiments/results/summary_tables.json#sweeps.llama3_1_8b__trace__vr_down_only_adamw__const__r8__k64__b0p05.GSM8K_cot_mean
+\textbf{GSM8K} ($+3.60$\,pp over \textsc{Iso-FD}, $p = 0.013$), recovering $58\%$ of the full gain from one stream.
+
+\paragraph{Ruling Out Norm Shrinkage and Repository Confounds.}
+Layerwise rescaling (\textsc{Norm-Matched IncLoRA}, $\|\Delta\mathbf{W}_t\|_F\!=\!5.61 / 3.13$; \cref{tab:ablation_opt}a, \cref{fig:e3_spectral}c) still suffers $3.5\times$ higher \textbf{15-Task} forgetting (%
+$1.88\%$ % @evidence:experiments/results/summary_tables.json#sweeps.llama3_1_8b__long15__norm_matched_inclora__const__r8__k64__b0p05.Fgt_mean
+vs.\
+$0.54\%$) % @evidence:experiments/results/summary_tables.json#sweeps.llama3_1_8b__long15__vr_whiten_adamw__const__r8__k64__b0p05.Fgt_mean
+and $33.20\%$ \textbf{GSM8K}, ruling out step-size shrinkage \citep{lu2024take,liu2026when}. Stripping \textsc{O-LoRA}'s $\lambda_2$ penalty and $0.1\times$ LR drop adds $+5.58$\,pp \textbf{Std-CL AA} ($71.11\% \to 76.69\%$), and fixing \textsc{InfLoRA}'s $\sigma^4$ bug adds $+2.27$\,pp ($71.98\% \to 74.25\%$; \cref{tab:app_confound}), yet \textsc{VR-WhitenLoRA} ($77.82\%$) leads all clean baselines.
+
+\paragraph{Optimizer Compatibility and One- vs.\ Two-Sided Whitening.}
+In \cref{tab:ablation_opt}b and \cref{fig:e3_spectral}a,b, keeping one-sided right-whitening fixed while swapping \texttt{AdamW} for \texttt{Muon} (\textsc{VR-Whiten}+\texttt{Muon}) lifts \textbf{TRACE OP} from $63.27\%$ to
+$64.79\%$ % @evidence:experiments/results/summary_tables.json#sweeps.llama3_1_8b__trace__vr_whiten_muon__const__r8__k64__b0p05.OP_mean
+(\textbf{BWT} $-2.84\%\!\to\!+0.05\%$) and \textbf{GSM8K} from $56.40\%$ to
+$70.80\%$ % @evidence:experiments/results/summary_tables.json#sweeps.llama3_1_8b__trace__vr_whiten_muon__const__r8__k64__b0p05.GSM8K_cot_mean
+($+14.40$\,pp, $p = 6.1\times 10^{-10}$) despite a flat spectrum ($\mathrm{erank}_2 = 7.27$), showing right-whitening is optimizer-agnostic. Conversely, QR-frozen $\mathbf{A}_t$ strips $d_{<t,j}^{-1/2}$ coordinate damping (\textsc{VR-Frozen-}$\mathbf{A}$+\texttt{Muon}; \citealp{liu2026mlora},
+$19.20\%$ % @evidence:experiments/results/summary_tables.json#sweeps.llama3_1_8b__trace__vr_sketch_mlora_qr__const__r8__k64__b0p05.GSM8K_cot_mean
+\textbf{GSM8K}), while two-sided tangent whitening (\textsc{VR-TSLoRA}; \citealp{cesista2026lora}) distorts output coordinates across multi-epoch \textbf{TRACE} (%
+$44.64\%$ % @evidence:experiments/results/summary_tables.json#sweeps.llama3_1_8b__trace__vr_tslora__const__r8__k64__b0p05.OP_mean
+\textbf{OP}, $3.80\%$ \textbf{GSM8K}), empirically confirming why one-sided right-whitening suffices for \cref{eq:output_drift}. Within right-whitening, \texttt{AdamW} leads on target plasticity ($+1.29$\,pp \textbf{OP}, $+1.76$\,pp \textbf{LA}, $+1.23$\,pp \textbf{MMLU}), whereas \texttt{Muon} trades plasticity for $+4.40$\,pp \textbf{GSM8K} ($p = 0.035$).
+
+\input{tables/tab_overhead_24g}
+
+\subsection{Sketch Validity, Clipping, Scaling, and Overhead}
+\label{sec:scaling_overhead}
+
+\paragraph{Stale-Sketch Capture, Clipping, and Overhead.}
+Across $14$ merges on $8\text{B}$ (\textbf{Order~4}, probed L1--L32), sketches keep $\ge\!87.04\%$ Task-1 principal capture ($94.7\%$ mean; $87.20\%\text{--}94.99\%$ at $t\!=\!15$, \cref{fig:e4_sensitivity}a), with $384$ calibration examples capturing $99.95\%$ of top-$8$ energy ($1.54\%$ diagonal error; \cref{tab:app_surrogate_diag}). In \cref{tab:ablation_opt}c, \textbf{TRACE OP} and \textbf{GSM8K} stay flat across $\beta_0 \in [0.01, 0.20]$ ($65.86\%\text{--}66.08\%$ \textbf{OP}, $66.20\%\text{--}68.60\%$ \textbf{GSM8K}), \texttt{Kaiming} init ($65.60\%$ \textbf{OP}, $64.00\%$ \textbf{GSM8K}, $p = 0.17$), and the full clipping sweep $c_{\mathrm{clip}} \in \{1.5, 3.0, 5.0, \infty\}$ ($65.97\%\text{--}66.47\%$ \textbf{OP}, $66.40\%\text{--}67.80\%$ \textbf{GSM8K}, $p \ge 0.21$): notably, computing \emph{both} $\mathbf{F}_{<t}$ and $\boldsymbol{\rho}_{<t}$ from unclipped raw activations ($c_{\mathrm{clip}}\!\to\!\infty$) yields $65.99\%$ \textbf{OP} and $67.60\%$ \textbf{GSM8K}, ruling out clipping bias. On \textbf{15-Task} (\cref{fig:app_long15_traj,fig:app_heatmap}), $k\!=\!16$ ($55.2$\,MiB) reaches $80.32\%$ \textbf{AA} (\cref{tab:app_sweeps}b), and scaling to $r=32$ (\cref{fig:e4_sensitivity}b) reverses the $r=8$ plasticity gap: \textsc{IncLoRA} drops to
+$78.22\%$, % @evidence:experiments/results/summary_tables.json#sweeps.llama3_1_8b__long15__inclora_adamw__const__r32__k64__b0p05.AA_mean
+while \textsc{VR-WhitenLoRA} climbs to
+$82.28\%$ % @evidence:experiments/results/summary_tables.json#sweeps.llama3_1_8b__long15__vr_whiten_adamw__const__r32__k64__b0p05.AA_mean
+($+4.06$\,pp, $\text{BWT}=+2.62\%$). Under a $24.0$\,GiB allocator cap (\cref{tab:overhead_24g}), dense Gram OOMs while cached \textsc{VR-WhitenLoRA} peaks at
+$15.78$\,GiB % @evidence:experiments/results/summary_tables.json#b0_profiles.vr_whiten_adamw.peak_vram_24g_cap_gb
+($211.3$\,MiB cache), matches \textsc{IncLoRA} step time (%
+$8147.2$\,ms % @evidence:experiments/results/summary_tables.json#b0_profiles.vr_whiten_adamw.train_step_ms_median
+vs.\
+$8155.4$\,ms; % @evidence:experiments/results/summary_tables.json#b0_profiles.inclora_adamw.train_step_ms_median
+$\le\!0.56\%$ at $\text{micro\_bs}\!\in\!\{4,8\}$), updates sketches in
+$12.1$\,s % @evidence:experiments/results/summary_tables.json#b0_profiles.vr_whiten_adamw.sketch_update_sec
+($0.17$\,s SVDs; $+7.3\%\text{--}16.7\%$ wall time, $1.06\text{--}2.10\times$ faster than \textsc{InfLoRA}/\textsc{EWC-LoRA}, \cref{tab:app_wallclock}) at zero inference cost ($294.9$\,tok/s).

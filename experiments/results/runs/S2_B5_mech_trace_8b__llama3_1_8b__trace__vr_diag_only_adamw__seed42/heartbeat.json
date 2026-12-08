@@ -1,0 +1,14 @@
+{
+  "updated_at_utc": "2026-12-06T20:01:40.681233+00:00",
+  "out_dir": "S2_B5_mech_trace_8b__llama3_1_8b__trace__vr_diag_only_adamw__seed42",
+  "vram_alloc_gb": 15.21,
+  "vram_peak_gb": 40.72,
+  "disk_free_gb": 158.53,
+  "phase": "task_eval_done",
+  "method": "vr_diag_only_adamw",
+  "completed_task": "8/8 (20Minuten)",
+  "diag_plasticity_score": 69.9393,
+  "avg_acc_so_far": 65.19,
+  "latest_mmlu_mini": null,
+  "last_task_dW_fro": 7.01627
+}

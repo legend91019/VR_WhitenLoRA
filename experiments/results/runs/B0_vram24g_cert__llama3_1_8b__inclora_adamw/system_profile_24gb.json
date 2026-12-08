@@ -1,0 +1,11 @@
+{
+  "method": "inclora_adamw",
+  "oom_under_24gb": 0.0,
+  "persistent_state_mb": 0.0,
+  "peak_vram_24g_cap_gb": 15.533,
+  "train_step_ms_median": 8289.6,
+  "sketch_update_sec": 0.0,
+  "base_infer_tok_per_s": 271.56,
+  "merged_infer_tok_per_s": 263.29,
+  "infer_overhead_pct": 3.05
+}

@@ -1,0 +1,14 @@
+{
+  "updated_at_utc": "2026-12-01T02:40:41.614488+00:00",
+  "out_dir": "B3_scale_family__qwen2_5_3b__long15__iso_fd_adamw__order_5",
+  "vram_alloc_gb": 6.08,
+  "vram_peak_gb": 42.82,
+  "disk_free_gb": 562.59,
+  "phase": "task_eval_done",
+  "method": "iso_fd_adamw",
+  "completed_task": "15/15 (yahoo)",
+  "diag_plasticity_score": 60.9218,
+  "avg_acc_so_far": 76.64,
+  "latest_mmlu_mini": null,
+  "last_task_dW_fro": 3.22359
+}

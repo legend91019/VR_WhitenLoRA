@@ -1,0 +1,90 @@
+\section{Preliminaries and Methodology}
+\label{sec:method}
+
+\subsection{Problem Formulation: Merged Continual LoRA}
+\label{sec:setup}
+
+Consider a pretrained causal LLM with frozen linear weights $\{\mathbf{W}_0^{(\ell,m)}\}$ across $L$ blocks and $7$ projections per block $m \in \{\texttt{q},\texttt{k},\texttt{v},\texttt{o},\texttt{gate},\texttt{up},\texttt{down}\}$, adapting sequentially to tasks $\mathcal{T}_1,\dots,\mathcal{T}_T$ with datasets $\mathcal{D}_t$ under strict \emph{rehearsal-free}, \emph{task-ID-free}, and \emph{static linear merging} constraints \citep{wang2023orthogonal,lu2024take,qiao2025merge}. Entering task $t$ with merged weight $\mathbf{W}_{t-1} \in \mathbb{R}^{d_{\mathrm{out}}\times d_{\mathrm{in}}}$, LoRA \citep{hu2021lora} trains $\mathbf{B}_t \in \mathbb{R}^{d_{\mathrm{out}}\times r}$ and $\widetilde{\mathbf{A}}_t \in \mathbb{R}^{r\times d_{\mathrm{in}}}$ ($s = \alpha / r$), merging $\mathbf{W}_t = \mathbf{W}_{t-1} + \Delta\mathbf{W}_t$ with $\Delta\mathbf{W}_t = s\mathbf{B}_t\mathbf{A}_{\mathrm{eff},t}$. For historical non-padding token inputs $\mathbf{X}_\tau \in \mathbb{R}^{N_\tau\times d_{\mathrm{in}}}$ ($\tau < t$) with uncentered second moment $\boldsymbol{\Sigma}_{<t} = \frac{1}{t-1}\sum_{\tau=1}^{t-1} \frac{1}{N_\tau}\mathbf{X}_\tau^\top \mathbf{X}_\tau$, mean-squared output drift on prior tasks is
+\begin{equation}
+\label{eq:output_drift}
+\begin{aligned}
+\mathcal{I}_{<t}(\Delta\mathbf{W}_t) &= \mathbb{E}_{\mathbf{x}\sim\mathcal{D}_{<t}}\!\left[\|\Delta\mathbf{W}_t \mathbf{x}\|_2^2\right] \\
+&= \operatorname{tr}\!\left(\Delta\mathbf{W}_t \boldsymbol{\Sigma}_{<t} \Delta\mathbf{W}_t^\top\right).
+\end{aligned}
+\end{equation}
+Row-orthogonality penalties \citep{wang2023orthogonal} miss anisotropic $\boldsymbol{\Sigma}_{<t}$, while dense $\boldsymbol{\Sigma}_{<t}$ \citep{liu2026mlora,saliencro2026bisect} needs $31{,}232$\,MiB on \texttt{Llama-3.1-8B} ($d_{\mathrm{in}}\!=\!14{,}336$), exceeding $24$\,GiB. Crucially, for bias-free projections $\Delta\mathbf{W}_t\mathbf{x}$, \cref{eq:output_drift} requires the \emph{uncentered} $\boldsymbol{\Sigma}_{<t}$ identically (centering leaves mean drift $\|\Delta\mathbf{W}_t\boldsymbol{\mu}_{<t}\|_2^2$ unconstrained) and carries an $\mathbf{I}_{d_{\mathrm{out}}}$ output metric rather than two-sided Fisher curvature \citep{ye2026frozen}, so right-whitening alone yields exact drift isometry without output distortion.
+
+\begin{figure*}[!t]
+\begin{center}
+\includegraphics[width=0.84\textwidth]{fig_e2_adamw_ablation_mechanism.pdf}
+\end{center}
+\caption{Matched-\texttt{AdamW} analysis on \texttt{Llama-3.1-8B-Instruct}. \textbf{(a)} 4-rung ladder ($211.2$\,MiB; \textbf{O4--O6} \& canonical \textbf{TRACE}) isolating $+6.20\text{--}7.80$\,pp \textbf{GSM8K} gain from $\boldsymbol{\rho}_{<t}$. \textbf{(b)} \textbf{15-Task} (\textbf{O4--O6} mean) uncaptured FD variance ($64.00\% \to 74.83\%$) in \texttt{down\_proj}. \textbf{(c)} \textbf{MMLU-mini} trajectory across canonical \textbf{TRACE}.}
+\label{fig:e2_mechanism}
+\end{figure*}
+
+\subsection{The Truncated Outlier-Variance Trap in SwiGLU}
+\label{sec:trap}
+
+Rank-$k$ Frequent-Directions (FD; \citealp{liberty2012simple,ghashami2016frequent}) compresses $\boldsymbol{\Sigma}_{<t}$ into $\mathbf{S}_{<t} \in \mathbb{R}^{k\times d_{\mathrm{in}}}$ ($k \ll d_{\mathrm{in}}$) by shrinking buffer singular values via $\sigma_i^2 \leftarrow \max(\sigma_i^2 - \sigma_{k+1}^2, 0)$. While FD bounds spectral error for $\mathbf{F}_{<t} = \mathbf{S}_{<t}/\sqrt{t-1}$, gated SwiGLU products \citep{shazeer2020glu} produce heavy-tailed axis-aligned activations \citep{dettmers2022llm,sun2024massive}. Because each truncation subtracts $\sigma_{k+1}^2\mathbf{V}_k\mathbf{V}_k^\top$ while discarding modes $>k$, cumulative shrinkage in wide \texttt{down\_proj} ($d_{\mathrm{in}}=14{,}336, k=64$) leaves \textbf{64.0\%} ($t=1$) to \textbf{74.8\%} ($t=14$) of diagonal variance uncaptured across Orders~4--6 (\cref{fig:e2_mechanism}b); offline $32$-layer diagnostics confirm even \emph{unclipped} streams lose $73.8\%$ (\textbf{TRACE}) and $73.5\%$ (\textbf{15-Task}) of \texttt{down\_proj} variance ($80.7\%$ median; \cref{tab:app_surrogate_diag}). Binary projection (\textsc{Hard-Null}, $\widetilde{\mathbf{A}}_t(\mathbf{I} - \mathbf{V}_k\mathbf{V}_k^\top)$) and isotropic tail whitening (\textsc{Iso-FD}, $\mathbf{F}_{<t}^\top\mathbf{F}_{<t} + \gamma_0\mathbf{I}$) give all $d_{\mathrm{in}}-k$ residual coordinates unit gain, leaving outlier channels unattenuated.
+
+\subsection{Variance-Restored Associative Right-Whitening}
+\label{sec:vr_whiten}
+
+\paragraph{Shared-Stream Coupling and Streaming Sketching.}
+Within each Transformer block, the seven projections share only \emph{four} distinct input activations: $\texttt{attn\_in}$ ($\texttt{q},\texttt{k},\texttt{v}$), $\texttt{o\_in}$ ($\texttt{o}$), $\texttt{mlp\_in}$ ($\texttt{gate},\texttt{up}$), and $\texttt{down\_in}$ ($\texttt{down}$). After merging task $\tau$, one gradient-free forward pass (skipping vocabulary logits) estimates a streaming median token norm $m_\tau$ and soft-clips each valid token $\mathbf{x}_j \in \mathbb{R}^{d_{\mathrm{in}}}$ as a default safeguard against extreme attention-sink spikes \citep{xiao2023efficient,sun2024massive} (\cref{tab:ablation_opt}c):
+\begin{equation}
+\label{eq:soft_clip}
+\tilde{\mathbf{x}}_j = \mathbf{x}_j \cdot \min\!\left(1,\, \frac{3\, m_\tau}{\|\mathbf{x}_j\|_2 + \epsilon}\right).
+\end{equation}
+With $\epsilon = 10^{-12}$, each stream updates in one pass (i) a rank-$k$ FP32 FD sketch $\mathbf{S}_{\le\tau} \in \mathbb{R}^{k\times d_{\mathrm{in}}}$ on normalized clipped rows and (ii) an FP32 post-clipping second-moment accumulator $\mathbf{v}_{\le\tau} \leftarrow \mathbf{v}_{\le\tau - 1} + \frac{1}{N_\tau}\sum_{j=1}^{N_\tau} (\tilde{\mathbf{x}}_j \odot \tilde{\mathbf{x}}_j) \in \mathbb{R}_{\ge 0}^{d_{\mathrm{in}}}$. On \texttt{Llama-3.1-8B} ($L\!=\!32, k\!=\!64$), the four stream widths are $d_{\mathrm{in}} \in \{4{,}096, 4{,}096, 4{,}096, 14{,}336\}$ ($\sum_{s=1}^4 d_{\mathrm{in}}^{(s)} = 26{,}624$), giving $32 \times (64+1) \times 26{,}624 \times 4\text{\,B} = 211.25$\,MiB total FP32 state ($\mathbf{v}_{\le\tau}$ adds $1/k = 1.56\%$; \cref{app:impl_details}).
+
+\paragraph{Diagonal Variance Restoration and Associative Folding.}
+Before task $t \ge 2$, let $\mathbf{F}_{<t} = \mathbf{S}_{<t}/\sqrt{t-1}$ and $\bar{\mathbf{v}}_{<t} = \mathbf{v}_{<t}/(t-1)$. Extending analytic-head variance recovery \citep{voss2026variance}, we restore the uncaptured diagonal residual (\cref{fig:overview}, Step~1):
+\begin{equation}
+\label{eq:diag_restore}
+\begin{aligned}
+\boldsymbol{\rho}_{<t} &= \big[\bar{\mathbf{v}}_{<t} - \operatorname{diag}(\mathbf{F}_{<t}^\top\mathbf{F}_{<t})\big]_+, \\
+\mathbf{d}_{<t} &= \boldsymbol{\rho}_{<t} + \gamma_0\mathbf{1}, \quad \mathbf{D}_{<t} = \operatorname{Diag}(\mathbf{d}_{<t}),
+\end{aligned}
+\end{equation}
+with scale-free damping $\gamma_0 = \beta_0 \operatorname{median}(\bar{\mathbf{v}}_{<t})$ ($\beta_0 = 0.05$) and scale-preserving reference $c_{\mathrm{ref}} = \operatorname{median}(\mathbf{d}_{<t})$ (anchoring median tail gain to $1$ so cross-layer step sizes stay calibrated), forming $\widehat{\boldsymbol{\Sigma}}_{<t} = \mathbf{F}_{<t}^\top\mathbf{F}_{<t} + \mathbf{D}_{<t} \succ \mathbf{0}$ with diagonal coverage $\operatorname{diag}(\widehat{\boldsymbol{\Sigma}}_{<t}) \ge \bar{\mathbf{v}}_{<t} + \gamma_0\mathbf{1}$. Computing one thin SVD $\mathbf{F}_{<t}\mathbf{D}_{<t}^{-1/2} = \widetilde{\mathbf{U}}_{<t}\operatorname{Diag}(\tilde{\mathbf{s}}_{<t})\widetilde{\mathbf{V}}_{<t}^\top$ ($\widetilde{\mathbf{V}}_{<t} \in \mathbb{R}^{d_{\mathrm{in}}\times k}$) and $\omega_{<t,i} = 1 - (1 + \tilde{s}_{<t,i}^2)^{-1/2}$, we fold whitening into $\widetilde{\mathbf{A}}_t$ during training and merging (\cref{fig:overview}, Step~2) via
+\begin{equation}
+\label{eq:right_whiten}
+\begin{aligned}
+&\operatorname{RightWhiten}_{<t}(\widetilde{\mathbf{A}}_t) \\
+&= \sqrt{c_{\mathrm{ref}}}\big[\widetilde{\mathbf{A}}_t \!-\! (\widetilde{\mathbf{A}}_t\widetilde{\mathbf{V}}_{<t})\operatorname{Diag}(\boldsymbol{\omega}_{<t})\widetilde{\mathbf{V}}_{<t}^\top\big]\mathbf{D}_{<t}^{-1/2},
+\end{aligned}
+\end{equation}
+returning $\widetilde{\mathbf{A}}_1$ at $t=1$. Specializing $\widehat{\boldsymbol{\Sigma}}_{<t} = \mathbf{F}_{<t}^\top\mathbf{F}_{<t} + \mathbf{D}_{<t}$ defines our operator zoo (\cref{tab:ablation_opt}a): $\mathbf{F}_{<t}\!=\!\mathbf{0}$ yields \textsc{Diagonal-Only} ($k\!=\!0$); setting $\boldsymbol{\rho}_{<t}\!=\!\mathbf{0}$ ($\mathbf{F}_{<t}^\top\mathbf{F}_{<t} + \alpha\mathbf{I}$) recovers any isotropic-ridge Robust FD surrogate (\textsc{Iso-FD} at $\alpha\!=\!\gamma_0$, leaving $(d_{\mathrm{in}}\!-\!k)$ tail coordinates at unit gain under $c_{\mathrm{ref}}\!=\!\alpha$), while RFD's truncated-energy floor $\alpha_{\mathrm{RFD}} = \frac{1}{2}\bar{\delta}_{<t}$ \citep{luo2017online} gives \textsc{Adaptive RFD}, and $\boldsymbol{\omega}_{<t}\!=\!\mathbf{1},\mathbf{d}_{<t}\!=\!\mathbf{1}$ gives \textsc{Hard-Null}.
+
+\begin{algorithm}[!t]
+\caption{\textsc{VR-WhitenLoRA} Continual Adaptation}
+\label{alg:vr_whiten}
+\begin{algorithmic}[1]
+\REQUIRE Pretrained $\{\mathbf{W}_0\}$, tasks $\{\mathcal{D}_1,\dots,\mathcal{D}_T\}$, $r$, $k=64$, $\beta_0=0.05$.
+\STATE Initialize 4 stream sketches $(\mathbf{S}_{<1}=\emptyset, \mathbf{v}_{<1}=\mathbf{0})$ per block.
+\FOR{task $t = 1, \dots, T$}
+    \IF{$t \ge 2$}
+        \STATE Compute $\boldsymbol{\rho}_{<t}, \mathbf{d}_{<t}, c_{\mathrm{ref}}$ (\cref{eq:diag_restore}); thin-SVD $\mathbf{F}_{<t}\mathbf{D}_{<t}^{-1/2}$ for $(\widetilde{\mathbf{V}}_{<t}, \boldsymbol{\omega}_{<t}, \mathbf{d}_{<t}^{-1/2})$.
+    \ENDIF
+    \STATE Init $\mathbf{B}_t \leftarrow \mathbf{0}$ and QR-orthonormal $\widetilde{\mathbf{A}}_t$ ($\widetilde{\mathbf{A}}_t\widetilde{\mathbf{A}}_t^\top = \mathbf{I}_r$).
+    \FOR{each batch in $\mathcal{D}_t$}
+        \STATE Fold whitened $\mathbf{A}_{\mathrm{eff},t} \leftarrow \operatorname{RightWhiten}_{<t}(\widetilde{\mathbf{A}}_t)$ (\cref{eq:right_whiten}); step \texttt{AdamW} on $(\mathbf{B}_t, \widetilde{\mathbf{A}}_t)$.
+    \ENDFOR
+    \STATE Merge $\mathbf{W}_t \leftarrow \mathbf{W}_{t-1} + \frac{\alpha}{r}\mathbf{B}_t \mathbf{A}_{\mathrm{eff},t}$; update $(\mathbf{S}_{\le t}, \mathbf{v}_{\le t})$ via \cref{eq:soft_clip}.
+\ENDFOR
+\ENSURE Merged backbone $\{\mathbf{W}_T\}$ with zero extra weights.
+\end{algorithmic}
+\end{algorithm}
+
+\subsection{Isometry Guarantee, Complexity, and Optimization}
+\label{sec:theory_complexity}
+
+\begin{proposition}[Surrogate Column-Covariance Isometry and Associativity]
+\label{prop:isometry}
+For the variance-restored surrogate $\widehat{\boldsymbol{\Sigma}}_{<t} = \mathbf{F}_{<t}^\top\mathbf{F}_{<t} + \operatorname{Diag}(\mathbf{d}_{<t})$ ($\mathbf{d}_{<t} > \mathbf{0}$) and $\mathbf{W}_{<t} = \operatorname{RightWhiten}_{<t}(\mathbf{I}_{d_{\mathrm{in}}})$ in \cref{eq:right_whiten}:
+(1) $\mathbf{W}_{<t}\widehat{\boldsymbol{\Sigma}}_{<t}\mathbf{W}_{<t}^\top = c_{\mathrm{ref}}\mathbf{I}_{d_{\mathrm{in}}}$, so $\operatorname{tr}(\Delta\mathbf{W}_t \widehat{\boldsymbol{\Sigma}}_{<t}\Delta\mathbf{W}_t^\top) = c_{\mathrm{ref}} s^2 \|\mathbf{B}_t\widetilde{\mathbf{A}}_t\|_F^2$; and
+(2) for any $\mathbf{X} \in \mathbb{R}^{b_{\mathrm{tok}}\times d_{\mathrm{in}}}$, $(\mathbf{X}\operatorname{RightWhiten}_{<t}(\widetilde{\mathbf{A}}_t)^\top)\mathbf{B}_t^\top$ matches unconstrained LoRA on whitened tokens $\mathbf{X}\mathbf{W}_{<t}^\top$ in outputs and gradients while cutting whitening FLOPs from $\mathcal{O}(b_{\mathrm{tok}} k d_{\mathrm{in}})$ to $\mathcal{O}(r k d_{\mathrm{in}})$ and avoiding $\mathcal{O}(b_{\mathrm{tok}} d_{\mathrm{in}})$ activation buffers (proof and true-drift bound in \cref{app:proof_isometry}).
+\end{proposition}
+
+Geometrically, $\operatorname{RightWhiten}_{<t}$ scales high-variance coordinates by $\mathbf{D}_{<t}^{-1/2}$ and attenuates top-$k$ directions $\widetilde{\mathbf{V}}_{<t}$ without freezing subspaces. On learned \textbf{TRACE} updates (\cref{cor:surrogate_drift}, \cref{tab:app_surrogate_diag}), off-diagonal tail ratio $\|\mathbf{E}_{\mathrm{off}}\|_2/\|\boldsymbol{\Sigma}_{<t}\|_2$ stays $\le\!9.2\%$ ($7.15\%$ \texttt{down\_proj}), and $\boldsymbol{\rho}_{<t}$ calibrates drift ratio $\eta_{\mathrm{drift}}$ ($34.95\times\!\to\!0.86$) while cutting true \texttt{down\_proj} drift ($2.00\!\to\!0.52\!\to\!0.37$; $0.32$\,pp \textbf{OP} from sketch-free \textsc{Dense-Whiten-Oracle}). Under \texttt{AdamW}, $m_j/\sqrt{v_j}$ gives uniform $\mathcal{O}(\eta)$ steps in $\widetilde{\mathbf{A}}_t$ while $\mathbf{A}_{\mathrm{eff},t} = \widetilde{\mathbf{A}}_t\mathbf{W}_{<t}$ retains $d_{<t,j}^{-1/2}$ damping and weight-decay bounds (\cref{rem:adamw_coupling}). Because $\mathbf{F}_{<t}\mathbf{D}_{<t}^{-1/2} \in \mathbb{R}^{64\times d_{\mathrm{in}}}$ has $k \ll d_{\mathrm{in}}$, each thin SVD reduces via one FP32 GPU GEMM to a tiny $64\times 64$ Gram eigensolve ($41.9$\,GFLOPs across all $128$ streams, $0.17$\,s or $1.3$\,ms/stream inside the $12.1$\,s pass on one RTX~6000~Ada), while $\mathbf{A}_{\mathrm{eff},t}$ caching keeps step overhead $\le 0.6\%$ at zero inference cost (\cref{app:impl_details}).

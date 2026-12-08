@@ -1,0 +1,36 @@
+% Paradigm Taxonomy & Property Comparison Table (Appendix full-width table*; switch to single-column table[!t] if moved to Sec 2)
+\begin{table*}[t]
+\caption{Comparison of rehearsal-free, task-ID-free continual LoRA paradigms with zero-overhead static merging (\texttt{Llama-3.1-8B} persistent state sizes). \textbf{$T$-Invariant}: historical state and per-step cost stay $\mathcal{O}(1)$ as task count $T$ grows; \textbf{Input-Cov.\ Aware}: leverages historical activation second moments; \textbf{All-$d_{\mathrm{in}}$ Variance}: scales both top-$k$ principal directions and $(d_{\mathrm{in}}-k)$ residual coordinates; \textbf{Trainable $(\mathbf{B}_t,\mathbf{A}_t)$}: avoids freezing $\mathbf{A}_t$; \textbf{Momentum-Consistent}: differentiable forward parameterization without post-step parameter overwrites ($\checkmark$: satisfied; $\triangle$: partial; $\times$: not satisfied). $^\ddagger$\textsc{SPACE-LoRA} stores dense input Gram and input-Fisher matrices ($H_m^{<t}, F_{m,\mathrm{past}}^{(t)} \in \mathbb{R}^{d_{\mathrm{in}}\times d_{\mathrm{in}}}$) per adapted module.}
+\label{tab:taxonomy}
+\vskip 0.06in
+\begin{center}
+\begin{small}
+\setlength{\tabcolsep}{4.6pt}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{l l c c c c c}
+\toprule
+\textbf{Continual LoRA Paradigm (Representative Methods)} & \textbf{Historical State ($8\text{B}$)} & \textbf{$T$-Invariant} & \textbf{Input-Cov.\ Aware} & \textbf{All-$d_{\mathrm{in}}$ Variance} & \textbf{Trainable $(\mathbf{B}_t,\mathbf{A}_t)$} & \textbf{Momentum-Consistent} \\
+\midrule
+Input-Agnostic Merging (\textsc{SLAO}, \textsc{ChainLoRA}, \textsc{CoDyRA}; \citealp{qiao2025merge,yin2026chainlora,lu2024take})
+  & $\mathcal{O}(1)$ ($0\text{--}160$\,MiB) & $\checkmark$ & $\times$ & $\times$ & $\checkmark$ & $\checkmark$ \\
+Expanding Pool / Shared Basis (\textsc{O-LoRA}, \textsc{SD-LoRA}, \textsc{Share}; \citealp{wang2023orthogonal,wu2025lora,kaushik2026shared})
+  & $\mathcal{O}(T r d_{\mathrm{in}})$ ($304\!\to\!570$\,MiB) & $\times$ & $\times$ & $\times$ & $\checkmark$ & $\checkmark$ \\
+Weight-Space Regularization (\textsc{EWC-LoRA}, \textsc{LaLoRA}; \citealp{zheng2026revisiting,sliwa2025mitigating})
+  & $\mathcal{O}(d_{\mathrm{out}} d_{\mathrm{in}})$ ($13.0$\,GiB) & $\checkmark$ & $\times$ & $\triangle$ & $\checkmark$ & $\checkmark$ \\
+Growing Nullspace Projection (\textsc{InfLoRA}; \citealp{liang2024inflora})
+  & $\mathcal{O}(k_{\le T} d_{\mathrm{in}})$ ($1.6$\,GiB) & $\times$ & $\checkmark$ & $\times$ & $\times$ & $\checkmark$ \\
+Task-Aware Frozen Core (\textsc{FCCA}, \textsc{TLoRA}; \citealp{ye2026frozen,lin2026tlora})
+  & $\mathcal{O}(d_{\mathrm{in}}^2)$ ($30.5$\,GiB, single-task) & $\checkmark$ & $\checkmark$ & $\times$ & $\times$ & $\checkmark$ \\
+Post-Step Hard Projection (\textsc{SPACE-LoRA}, \textsc{WRP}; \citealp{yoo2026space,wang2026bilinear})
+  & $\mathcal{O}(d_{\mathrm{in}}^2)$ ($>\!60$\,GiB, OOM)$^\ddagger$ & $\checkmark$ & $\checkmark$ & $\times$ & $\checkmark$ & $\times$ \\
+Dense Gram Whitening (\textsc{MLoRA}/\textsc{MuLoRA}, \textsc{BISECT}; \citealp{liu2026mlora,saliencro2026bisect})
+  & $\mathcal{O}(d_{\mathrm{in}}^2)$ ($30.5$\,GiB, OOM) & $\checkmark$ & $\checkmark$ & $\checkmark$ & $\times$ & $\triangle$ \\
+\rowcolor{gray!12}
+\textbf{\textsc{VR-WhitenLoRA} (Ours)}
+  & $\mathcal{O}(k d_{\mathrm{in}})$ (\textbf{211.2\,MiB}) & $\checkmark$ & $\checkmark$ & $\checkmark$ & $\checkmark$ & $\checkmark$ \\
+\bottomrule
+\end{tabular}%
+}
+\end{small}
+\end{center}
+\end{table*}

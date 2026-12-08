@@ -1,0 +1,14 @@
+{
+  "updated_at_utc": "2026-11-29T09:36:34.525760+00:00",
+  "out_dir": "B1_std_long_8b__llama3_1_8b__long15__slao__order_6",
+  "vram_alloc_gb": 15.21,
+  "vram_peak_gb": 40.18,
+  "disk_free_gb": 562.54,
+  "phase": "task_eval_done",
+  "method": "slao",
+  "completed_task": "15/15 (wic)",
+  "diag_plasticity_score": 63.3267,
+  "avg_acc_so_far": 81.63,
+  "latest_mmlu_mini": null,
+  "last_task_dW_fro": 1.07556
+}

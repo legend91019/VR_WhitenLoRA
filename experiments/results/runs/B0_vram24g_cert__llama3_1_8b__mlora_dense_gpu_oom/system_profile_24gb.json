@@ -1,0 +1,11 @@
+{
+  "method": "mlora_dense_gpu_oom",
+  "oom_under_24gb": 1.0,
+  "persistent_state_mb": 32750.0,
+  "peak_vram_24g_cap_gb": 24.0,
+  "train_step_ms_median": -1.0,
+  "sketch_update_sec": -1.0,
+  "base_infer_tok_per_s": 0.0,
+  "merged_infer_tok_per_s": 0.0,
+  "infer_overhead_pct": 0.0
+}

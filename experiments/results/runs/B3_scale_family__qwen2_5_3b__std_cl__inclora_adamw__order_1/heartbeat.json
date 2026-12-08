@@ -1,0 +1,14 @@
+{
+  "updated_at_utc": "2026-11-30T22:16:07.502277+00:00",
+  "out_dir": "B3_scale_family__qwen2_5_3b__std_cl__inclora_adamw__order_1",
+  "vram_alloc_gb": 5.93,
+  "vram_peak_gb": 42.67,
+  "disk_free_gb": 562.59,
+  "phase": "task_eval_done",
+  "method": "inclora_adamw",
+  "completed_task": "4/4 (agnews)",
+  "diag_plasticity_score": 83.1663,
+  "avg_acc_so_far": 72.19,
+  "latest_mmlu_mini": null,
+  "last_task_dW_fro": 3.33665
+}

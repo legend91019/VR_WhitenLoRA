@@ -1,0 +1,58 @@
+\begin{table}[!t]
+\caption{Enforced $<\!24.0$\,GiB CUDA cap profile on \texttt{Llama-3.1-8B} (RTX 6000 Ada, \textbf{TRACE}, $\text{seq\_len}\!=\!1024$, $\text{micro\_bs}\!=\!2$, cached $\mathbf{A}_{\mathrm{eff},t}$; \cref{tab:app_wallclock}). All $128$ FP32 $64\!\times\!d_{\mathrm{in}}$ thin SVDs take $0.17$\,s ($41.9$\,GFLOPs) inside the $12.1$\,s pass.}
+\label{tab:overhead_24g}
+\vskip 0.05in
+\begin{center}
+\begin{small}
+\setlength{\tabcolsep}{3.0pt}
+\resizebox{\columnwidth}{!}{%
+\begin{tabular}{l r r r r r}
+\toprule
+\textbf{Method} & \textbf{State} & \textbf{Peak} & \textbf{Step} & \textbf{Sketch} & \textbf{Infer} \\
+ & \textbf{(MiB)} & \textbf{(GiB)} & \textbf{(ms)} & \textbf{(s)} & \textbf{(tok/s)} \\
+\midrule
+Dense Gram (\textsc{MLoRA})
+   & 31232.0 % @evidence:experiments/results/summary_tables.json#aggregates.llama3_1_8b__long15__mlora_dense_oracle.persistent_state_mb
+  & \textbf{OOM} & --- & --- & --- \\
+\textsc{IncLoRA}
+   & 0.0 % @evidence:experiments/results/summary_tables.json#b0_profiles.inclora_adamw.persistent_state_mb
+   & 15.53 % @evidence:experiments/results/summary_tables.json#b0_profiles.inclora_adamw.peak_vram_24g_cap_gb
+   & 8155.4 % @evidence:experiments/results/summary_tables.json#b0_profiles.inclora_adamw.train_step_ms_median
+   & 0.0 % @evidence:experiments/results/summary_tables.json#b0_profiles.inclora_adamw.sketch_update_sec
+   & 282.5 % @evidence:experiments/results/summary_tables.json#b0_profiles.inclora_adamw.merged_infer_tok_per_s
+  \\
+\textsc{CoDyRA}
+   & 0.0 % @evidence:experiments/results/summary_tables.json#b0_profiles.codyra.persistent_state_mb
+   & 15.53 % @evidence:experiments/results/summary_tables.json#b0_profiles.codyra.peak_vram_24g_cap_gb
+   & 8945.7 % @evidence:experiments/results/summary_tables.json#b0_profiles.codyra.train_step_ms_median
+   & 0.0 % @evidence:experiments/results/summary_tables.json#b0_profiles.codyra.sketch_update_sec
+   & 274.1 % @evidence:experiments/results/summary_tables.json#b0_profiles.codyra.merged_infer_tok_per_s
+  \\
+\textsc{O-LoRA}
+   & 304.0 % @evidence:experiments/results/summary_tables.json#b0_profiles.olora_clean.persistent_state_mb
+   & 15.58 % @evidence:experiments/results/summary_tables.json#b0_profiles.olora_clean.peak_vram_24g_cap_gb
+   & 8374.2 % @evidence:experiments/results/summary_tables.json#b0_profiles.olora_clean.train_step_ms_median
+   & 0.0 % @evidence:experiments/results/summary_tables.json#b0_profiles.olora_clean.sketch_update_sec
+   & 289.0 % @evidence:experiments/results/summary_tables.json#b0_profiles.olora_clean.merged_infer_tok_per_s
+  \\
+\textsc{InfLoRA}
+   & 1613.6 % @evidence:experiments/results/summary_tables.json#b0_profiles.inflora_clean.persistent_state_mb
+   & 15.44 % @evidence:experiments/results/summary_tables.json#b0_profiles.inflora_clean.peak_vram_24g_cap_gb
+   & 7695.1 % @evidence:experiments/results/summary_tables.json#b0_profiles.inflora_clean.train_step_ms_median
+   & 137.4 % @evidence:experiments/results/summary_tables.json#b0_profiles.inflora_clean.sketch_update_sec
+   & 289.3 % @evidence:experiments/results/summary_tables.json#b0_profiles.inflora_clean.merged_infer_tok_per_s
+  \\
+\rowcolor{gray!12}
+\textbf{\textsc{VR-WhitenLoRA} (Ours)}
+   & \textbf{211.2} % @evidence:experiments/results/summary_tables.json#b0_profiles.vr_whiten_adamw.persistent_state_mb
+   & 15.78 % @evidence:experiments/results/summary_tables.json#b0_profiles.vr_whiten_adamw.peak_vram_24g_cap_gb
+   & 8147.2 % @evidence:experiments/results/summary_tables.json#b0_profiles.vr_whiten_adamw.train_step_ms_median
+   & \textbf{12.1} % @evidence:experiments/results/summary_tables.json#b0_profiles.vr_whiten_adamw.sketch_update_sec
+   & 294.9 % @evidence:experiments/results/summary_tables.json#b0_profiles.vr_whiten_adamw.merged_infer_tok_per_s
+  \\
+\bottomrule
+\end{tabular}%
+}
+\end{small}
+\end{center}
+\end{table}

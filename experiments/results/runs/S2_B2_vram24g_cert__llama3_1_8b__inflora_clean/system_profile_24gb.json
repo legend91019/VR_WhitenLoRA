@@ -1,0 +1,15 @@
+{
+  "method": "inflora_clean",
+  "oom_under_24gb": 0.0,
+  "persistent_state_mb": 1613.641,
+  "peak_vram_24g_cap_gb": 15.443,
+  "train_step_ms_median": 7695.13,
+  "sketch_update_sec": 137.37,
+  "thin_svd_ms_total": 0.0,
+  "thin_svd_gflops_total": 0.0,
+  "base_infer_tok_per_s": 297.07,
+  "merged_infer_tok_per_s": 289.3,
+  "infer_overhead_pct": 2.62,
+  "isolated_proc_step_ms_median": 7615.82,
+  "timing_protocol": "4x5_round_robin_interleaved_24gb_cap"
+}

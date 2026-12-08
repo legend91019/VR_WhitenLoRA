@@ -1,0 +1,39 @@
+# Python bytecode & test caches
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Downloaded model weights, datasets & transient caches
+experiments/data/
+experiments/models/
+experiments/_storage/
+experiments/_tmp/
+experiments/_hf_cache/
+experiments/_torch_cache/
+experiments/results/logs/
+*.safetensors
+*.bin
+*.pt
+*.pth
+*.ckpt
+
+# LaTeX build intermediates
+paper/*.aux
+paper/*.bbl
+paper/*.blg
+paper/*.fdb_latexmk
+paper/*.fls
+paper/*.log
+paper/*.out
+paper/*.synctex.gz
+paper/*.toc
+paper/page_previews/
+
+# OS & editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

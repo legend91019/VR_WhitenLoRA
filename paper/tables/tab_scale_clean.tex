@@ -1,0 +1,183 @@
+\begin{table*}[!t]
+\caption{Cross-architecture generalization on \texttt{Qwen2.5-3B-Instruct} and scale sweep to \texttt{Llama-3.2-1B-Instruct} ($k=64, \beta_0=0.05$; \cref{tab:app_orders_scale}; continual top-2: \textbf{bold}/\underline{underlined}). \textsc{VR-WhitenLoRA} reaches $\#1$ \textbf{BWT} and $72.20\%$ \textbf{GSM8K} on $3\text{B}$, and retains $61.9\%$ of base \textbf{GSM8K} ($21.80\%$ vs.\ $35.20\%$; $+3.2\text{--}3.6$\,pp over un-restored sketches) on $1\text{B}$.}
+\label{tab:scale_family}
+\vskip 0.06in
+\begin{center}
+\begin{small}
+\setlength{\tabcolsep}{4.2pt}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{ll cc cc cc cc}
+\toprule
+ & & \multicolumn{2}{c}{\textbf{Standard CL (O1--O3)}} & \multicolumn{2}{c}{\textbf{15-Task (O4--O6)}} & \multicolumn{2}{c}{\textbf{8-Task TRACE}} & \multicolumn{2}{c}{\textbf{Post-TRACE Retention}} \\
+\cmidrule(lr){3-4} \cmidrule(lr){5-6} \cmidrule(lr){7-8} \cmidrule(lr){9-10}
+\textbf{Backbone} & \textbf{Method} & \textbf{AA}$\uparrow$ & \textbf{BWT}$\uparrow$ & \textbf{AA}$\uparrow$ & \textbf{BWT}$\uparrow$ & \textbf{OP}$\uparrow$ & \textbf{Fgt}$\downarrow$ & \textbf{MMLU}$\uparrow$ & \textbf{GSM8K}$\uparrow$ \\
+\midrule
+\texttt{Qwen2.5-3B} & Zero-Shot Pretrained
+   & ---
+   & ---
+   & ---
+   & ---
+   & 23.96 % @evidence:experiments/results/summary_tables.json#aggregates.qwen2_5_3b__trace__zeroshot_base.OP_mean
+   & 0.00 % @evidence:experiments/results/summary_tables.json#aggregates.qwen2_5_3b__trace__zeroshot_base.Fgt_mean
+   & 63.10 % @evidence:experiments/results/summary_tables.json#aggregates.qwen2_5_3b__trace__zeroshot_base.MMLU_5shot_mean
+   & 72.40 % @evidence:experiments/results/summary_tables.json#aggregates.qwen2_5_3b__trace__zeroshot_base.GSM8K_cot_mean
+  \\
+\texttt{Qwen2.5-3B} & \textsc{IncLoRA} + \texttt{AdamW}
+   & 71.31$_{\pm 0.77}$ % @evidence:experiments/results/summary_tables.json#aggregates.qwen2_5_3b__std_cl__inclora_adamw.AA_mean
+   & -3.85$_{\pm 0.78}$ % @evidence:experiments/results/summary_tables.json#aggregates.qwen2_5_3b__std_cl__inclora_adamw.BWT_mean
+   & \underline{77.45}$_{\pm 0.82}$ % @evidence:experiments/results/summary_tables.json#aggregates.qwen2_5_3b__long15__inclora_adamw.AA_mean
+   & -2.08$_{\pm 0.82}$ % @evidence:experiments/results/summary_tables.json#aggregates.qwen2_5_3b__long15__inclora_adamw.BWT_mean
+   & 56.01 % @evidence:experiments/results/summary_tables.json#aggregates.qwen2_5_3b__trace__inclora_adamw.OP_mean
+   & 4.47 % @evidence:experiments/results/summary_tables.json#aggregates.qwen2_5_3b__trace__inclora_adamw.Fgt_mean
+   & 62.98 % @evidence:experiments/results/summary_tables.json#aggregates.qwen2_5_3b__trace__inclora_adamw.MMLU_5shot_mean
+   & 63.40 % @evidence:experiments/results/summary_tables.json#aggregates.qwen2_5_3b__trace__inclora_adamw.GSM8K_cot_mean
+  \\
+\texttt{Qwen2.5-3B} & \textsc{IncLoRA} + \texttt{Muon}
+   & 67.74$_{\pm 6.00}$ % @evidence:experiments/results/summary_tables.json#aggregates.qwen2_5_3b__std_cl__inclora_muon.AA_mean
+   & -5.23$_{\pm 3.95}$ % @evidence:experiments/results/summary_tables.json#aggregates.qwen2_5_3b__std_cl__inclora_muon.BWT_mean
+   & ---
+   & ---
+   & 44.92 % @evidence:experiments/results/summary_tables.json#aggregates.qwen2_5_3b__trace__inclora_muon.OP_mean
+   & 0.25 % @evidence:experiments/results/summary_tables.json#aggregates.qwen2_5_3b__trace__inclora_muon.Fgt_mean
+   & \textbf{63.63} % @evidence:experiments/results/summary_tables.json#aggregates.qwen2_5_3b__trace__inclora_muon.MMLU_5shot_mean
+   & 71.00 % @evidence:experiments/results/summary_tables.json#aggregates.qwen2_5_3b__trace__inclora_muon.GSM8K_cot_mean
+  \\
+\texttt{Qwen2.5-3B} & \textsc{O-LoRA}
+   & 70.77$_{\pm 0.96}$ % @evidence:experiments/results/summary_tables.json#aggregates.qwen2_5_3b__std_cl__olora_clean.AA_mean
+   & -3.54$_{\pm 1.92}$ % @evidence:experiments/results/summary_tables.json#aggregates.qwen2_5_3b__std_cl__olora_clean.BWT_mean
+   & ---
+   & ---
+   & 55.66 % @evidence:experiments/results/summary_tables.json#aggregates.qwen2_5_3b__trace__olora_clean.OP_mean
+   & 2.43 % @evidence:experiments/results/summary_tables.json#aggregates.qwen2_5_3b__trace__olora_clean.Fgt_mean
+   & 63.22 % @evidence:experiments/results/summary_tables.json#aggregates.qwen2_5_3b__trace__olora_clean.MMLU_5shot_mean
+   & 65.80 % @evidence:experiments/results/summary_tables.json#aggregates.qwen2_5_3b__trace__olora_clean.GSM8K_cot_mean
+  \\
+\texttt{Qwen2.5-3B} & \textsc{InfLoRA}
+   & \textbf{73.26}$_{\pm 1.19}$ % @evidence:experiments/results/summary_tables.json#aggregates.qwen2_5_3b__std_cl__inflora_clean.AA_mean
+   & -0.85$_{\pm 0.69}$ % @evidence:experiments/results/summary_tables.json#aggregates.qwen2_5_3b__std_cl__inflora_clean.BWT_mean
+   & \textbf{79.02}$_{\pm 0.58}$ % @evidence:experiments/results/summary_tables.json#aggregates.qwen2_5_3b__long15__inflora_clean.AA_mean
+   & -0.73$_{\pm 0.88}$ % @evidence:experiments/results/summary_tables.json#aggregates.qwen2_5_3b__long15__inflora_clean.BWT_mean
+   & \underline{59.36} % @evidence:experiments/results/summary_tables.json#aggregates.qwen2_5_3b__trace__inflora_clean.OP_mean
+   & 1.09 % @evidence:experiments/results/summary_tables.json#aggregates.qwen2_5_3b__trace__inflora_clean.Fgt_mean
+   & \underline{63.39} % @evidence:experiments/results/summary_tables.json#aggregates.qwen2_5_3b__trace__inflora_clean.MMLU_5shot_mean
+   & 62.60 % @evidence:experiments/results/summary_tables.json#aggregates.qwen2_5_3b__trace__inflora_clean.GSM8K_cot_mean
+  \\
+\texttt{Qwen2.5-3B} & \textsc{SLAO}
+   & 71.29$_{\pm 0.81}$ % @evidence:experiments/results/summary_tables.json#aggregates.qwen2_5_3b__std_cl__slao.AA_mean
+   & -1.56$_{\pm 1.37}$ % @evidence:experiments/results/summary_tables.json#aggregates.qwen2_5_3b__std_cl__slao.BWT_mean
+   & ---
+   & ---
+   & 55.46 % @evidence:experiments/results/summary_tables.json#aggregates.qwen2_5_3b__trace__slao.OP_mean
+   & 2.83 % @evidence:experiments/results/summary_tables.json#aggregates.qwen2_5_3b__trace__slao.Fgt_mean
+   & 63.04 % @evidence:experiments/results/summary_tables.json#aggregates.qwen2_5_3b__trace__slao.MMLU_5shot_mean
+   & 65.00 % @evidence:experiments/results/summary_tables.json#aggregates.qwen2_5_3b__trace__slao.GSM8K_cot_mean
+  \\
+\texttt{Qwen2.5-3B} & \textsc{CoDyRA}
+   & 71.39$_{\pm 0.87}$ % @evidence:experiments/results/summary_tables.json#aggregates.qwen2_5_3b__std_cl__codyra.AA_mean
+   & -3.90$_{\pm 1.12}$ % @evidence:experiments/results/summary_tables.json#aggregates.qwen2_5_3b__std_cl__codyra.BWT_mean
+   & ---
+   & ---
+   & 55.74 % @evidence:experiments/results/summary_tables.json#aggregates.qwen2_5_3b__trace__codyra.OP_mean
+   & 5.18 % @evidence:experiments/results/summary_tables.json#aggregates.qwen2_5_3b__trace__codyra.Fgt_mean
+   & 62.87 % @evidence:experiments/results/summary_tables.json#aggregates.qwen2_5_3b__trace__codyra.MMLU_5shot_mean
+   & 63.20 % @evidence:experiments/results/summary_tables.json#aggregates.qwen2_5_3b__trace__codyra.GSM8K_cot_mean
+  \\
+\texttt{Qwen2.5-3B} & \textsc{Hard-Null} ($\text{FD-}\mathbf{P}_\perp$)
+   & 71.53$_{\pm 0.83}$ % @evidence:experiments/results/summary_tables.json#aggregates.qwen2_5_3b__std_cl__hard_null_adamw.AA_mean
+   & -0.62$_{\pm 0.34}$ % @evidence:experiments/results/summary_tables.json#aggregates.qwen2_5_3b__std_cl__hard_null_adamw.BWT_mean
+   & 75.88$_{\pm 1.58}$ % @evidence:experiments/results/summary_tables.json#aggregates.qwen2_5_3b__long15__hard_null_adamw.AA_mean
+   & -0.63$_{\pm 0.98}$ % @evidence:experiments/results/summary_tables.json#aggregates.qwen2_5_3b__long15__hard_null_adamw.BWT_mean
+   & \textbf{59.61} % @evidence:experiments/results/summary_tables.json#aggregates.qwen2_5_3b__trace__hard_null_adamw.OP_mean
+   & \textbf{0.11} % @evidence:experiments/results/summary_tables.json#aggregates.qwen2_5_3b__trace__hard_null_adamw.Fgt_mean
+   & 63.16 % @evidence:experiments/results/summary_tables.json#aggregates.qwen2_5_3b__trace__hard_null_adamw.MMLU_5shot_mean
+   & 71.40 % @evidence:experiments/results/summary_tables.json#aggregates.qwen2_5_3b__trace__hard_null_adamw.GSM8K_cot_mean
+  \\
+\texttt{Qwen2.5-3B} & \textsc{Iso-FD} (w/o $\boldsymbol{\rho}_{<t}$)
+   & 71.56$_{\pm 0.76}$ % @evidence:experiments/results/summary_tables.json#aggregates.qwen2_5_3b__std_cl__iso_fd_adamw.AA_mean
+   & \underline{-0.58}$_{\pm 0.64}$ % @evidence:experiments/results/summary_tables.json#aggregates.qwen2_5_3b__std_cl__iso_fd_adamw.BWT_mean
+   & 75.90$_{\pm 1.54}$ % @evidence:experiments/results/summary_tables.json#aggregates.qwen2_5_3b__long15__iso_fd_adamw.AA_mean
+   & \underline{-0.58}$_{\pm 0.74}$ % @evidence:experiments/results/summary_tables.json#aggregates.qwen2_5_3b__long15__iso_fd_adamw.BWT_mean
+   & 59.09 % @evidence:experiments/results/summary_tables.json#aggregates.qwen2_5_3b__trace__iso_fd_adamw.OP_mean
+   & \underline{0.22} % @evidence:experiments/results/summary_tables.json#aggregates.qwen2_5_3b__trace__iso_fd_adamw.Fgt_mean
+   & 62.81 % @evidence:experiments/results/summary_tables.json#aggregates.qwen2_5_3b__trace__iso_fd_adamw.MMLU_5shot_mean
+   & \underline{72.00} % @evidence:experiments/results/summary_tables.json#aggregates.qwen2_5_3b__trace__iso_fd_adamw.GSM8K_cot_mean
+  \\
+\rowcolor{gray!12}
+\texttt{Qwen2.5-3B} & \textbf{\textsc{VR-WhitenLoRA} (Ours)}
+   & \underline{71.98}$_{\pm 1.13}$ % @evidence:experiments/results/summary_tables.json#aggregates.qwen2_5_3b__std_cl__vr_whiten_adamw.AA_mean
+   & \textbf{-0.07}$_{\pm 0.31}$ % @evidence:experiments/results/summary_tables.json#aggregates.qwen2_5_3b__std_cl__vr_whiten_adamw.BWT_mean
+   & 76.10$_{\pm 1.37}$ % @evidence:experiments/results/summary_tables.json#aggregates.qwen2_5_3b__long15__vr_whiten_adamw.AA_mean
+   & \textbf{-0.47}$_{\pm 0.47}$ % @evidence:experiments/results/summary_tables.json#aggregates.qwen2_5_3b__long15__vr_whiten_adamw.BWT_mean
+   & 58.68 % @evidence:experiments/results/summary_tables.json#aggregates.qwen2_5_3b__trace__vr_whiten_adamw.OP_mean
+   & 0.41 % @evidence:experiments/results/summary_tables.json#aggregates.qwen2_5_3b__trace__vr_whiten_adamw.Fgt_mean
+   & 62.98 % @evidence:experiments/results/summary_tables.json#aggregates.qwen2_5_3b__trace__vr_whiten_adamw.MMLU_5shot_mean
+   & \textbf{72.20} % @evidence:experiments/results/summary_tables.json#aggregates.qwen2_5_3b__trace__vr_whiten_adamw.GSM8K_cot_mean
+  \\
+\midrule
+\texttt{Llama-3.2-1B} & Zero-Shot Pretrained
+   & ---
+   & ---
+   & ---
+   & ---
+   & 21.52 % @evidence:experiments/results/summary_tables.json#aggregates.llama3_2_1b__trace__zeroshot_base.OP_mean
+   & 0.00 % @evidence:experiments/results/summary_tables.json#aggregates.llama3_2_1b__trace__zeroshot_base.Fgt_mean
+   & 44.97 % @evidence:experiments/results/summary_tables.json#aggregates.llama3_2_1b__trace__zeroshot_base.MMLU_5shot_mean
+   & 35.20 % @evidence:experiments/results/summary_tables.json#aggregates.llama3_2_1b__trace__zeroshot_base.GSM8K_cot_mean
+  \\
+\texttt{Llama-3.2-1B} & \textsc{IncLoRA} + \texttt{AdamW}
+   & ---
+   & ---
+   & 67.89$_{\pm 1.10}$ % @evidence:experiments/results/summary_tables.json#aggregates.llama3_2_1b__long15__inclora_adamw.AA_mean
+   & -2.31$_{\pm 0.19}$ % @evidence:experiments/results/summary_tables.json#aggregates.llama3_2_1b__long15__inclora_adamw.BWT_mean
+   & 47.73 % @evidence:experiments/results/summary_tables.json#aggregates.llama3_2_1b__trace__inclora_adamw.OP_mean
+   & 8.41 % @evidence:experiments/results/summary_tables.json#aggregates.llama3_2_1b__trace__inclora_adamw.Fgt_mean
+   & \textbf{42.87} % @evidence:experiments/results/summary_tables.json#aggregates.llama3_2_1b__trace__inclora_adamw.MMLU_5shot_mean
+   & 14.20 % @evidence:experiments/results/summary_tables.json#aggregates.llama3_2_1b__trace__inclora_adamw.GSM8K_cot_mean
+  \\
+\texttt{Llama-3.2-1B} & \textsc{InfLoRA}
+   & ---
+   & ---
+   & 66.75$_{\pm 0.46}$ % @evidence:experiments/results/summary_tables.json#aggregates.llama3_2_1b__long15__inflora_clean.AA_mean
+   & -2.04$_{\pm 0.71}$ % @evidence:experiments/results/summary_tables.json#aggregates.llama3_2_1b__long15__inflora_clean.BWT_mean
+   & 44.58 % @evidence:experiments/results/summary_tables.json#aggregates.llama3_2_1b__trace__inflora_clean.OP_mean
+   & 2.83 % @evidence:experiments/results/summary_tables.json#aggregates.llama3_2_1b__trace__inflora_clean.Fgt_mean
+   & 26.32 % @evidence:experiments/results/summary_tables.json#aggregates.llama3_2_1b__trace__inflora_clean.MMLU_5shot_mean
+   & 4.40 % @evidence:experiments/results/summary_tables.json#aggregates.llama3_2_1b__trace__inflora_clean.GSM8K_cot_mean
+  \\
+\texttt{Llama-3.2-1B} & \textsc{Hard-Null} ($\text{FD-}\mathbf{P}_\perp$)
+   & ---
+   & ---
+   & \underline{68.27}$_{\pm 0.91}$ % @evidence:experiments/results/summary_tables.json#aggregates.llama3_2_1b__long15__hard_null_adamw.AA_mean
+   & \textbf{+0.08}$_{\pm 0.62}$ % @evidence:experiments/results/summary_tables.json#aggregates.llama3_2_1b__long15__hard_null_adamw.BWT_mean
+   & \underline{55.76} % @evidence:experiments/results/summary_tables.json#aggregates.llama3_2_1b__trace__hard_null_adamw.OP_mean
+   & \underline{0.24} % @evidence:experiments/results/summary_tables.json#aggregates.llama3_2_1b__trace__hard_null_adamw.Fgt_mean
+   & 42.34 % @evidence:experiments/results/summary_tables.json#aggregates.llama3_2_1b__trace__hard_null_adamw.MMLU_5shot_mean
+   & \underline{18.60} % @evidence:experiments/results/summary_tables.json#aggregates.llama3_2_1b__trace__hard_null_adamw.GSM8K_cot_mean
+  \\
+\texttt{Llama-3.2-1B} & \textsc{Iso-FD} (w/o $\boldsymbol{\rho}_{<t}$)
+   & ---
+   & ---
+   & \textbf{68.54}$_{\pm 0.76}$ % @evidence:experiments/results/summary_tables.json#aggregates.llama3_2_1b__long15__iso_fd_adamw.AA_mean
+   & \underline{+0.06}$_{\pm 0.80}$ % @evidence:experiments/results/summary_tables.json#aggregates.llama3_2_1b__long15__iso_fd_adamw.BWT_mean
+   & \textbf{55.81} % @evidence:experiments/results/summary_tables.json#aggregates.llama3_2_1b__trace__iso_fd_adamw.OP_mean
+   & 0.40 % @evidence:experiments/results/summary_tables.json#aggregates.llama3_2_1b__trace__iso_fd_adamw.Fgt_mean
+   & \underline{42.75} % @evidence:experiments/results/summary_tables.json#aggregates.llama3_2_1b__trace__iso_fd_adamw.MMLU_5shot_mean
+   & 18.20 % @evidence:experiments/results/summary_tables.json#aggregates.llama3_2_1b__trace__iso_fd_adamw.GSM8K_cot_mean
+  \\
+\rowcolor{gray!12}
+\texttt{Llama-3.2-1B} & \textbf{\textsc{VR-WhitenLoRA} (Ours)}
+   & ---
+   & ---
+   & \underline{68.27}$_{\pm 0.94}$ % @evidence:experiments/results/summary_tables.json#aggregates.llama3_2_1b__long15__vr_whiten_adamw.AA_mean
+   & -0.21$_{\pm 1.14}$ % @evidence:experiments/results/summary_tables.json#aggregates.llama3_2_1b__long15__vr_whiten_adamw.BWT_mean
+   & 55.54 % @evidence:experiments/results/summary_tables.json#aggregates.llama3_2_1b__trace__vr_whiten_adamw.OP_mean
+   & \textbf{0.10} % @evidence:experiments/results/summary_tables.json#aggregates.llama3_2_1b__trace__vr_whiten_adamw.Fgt_mean
+   & 41.99 % @evidence:experiments/results/summary_tables.json#aggregates.llama3_2_1b__trace__vr_whiten_adamw.MMLU_5shot_mean
+   & \textbf{21.80} % @evidence:experiments/results/summary_tables.json#aggregates.llama3_2_1b__trace__vr_whiten_adamw.GSM8K_cot_mean
+  \\
+\bottomrule
+\end{tabular}%
+}
+\end{small}
+\end{center}
+\end{table*}
