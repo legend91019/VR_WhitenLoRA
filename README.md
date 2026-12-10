@@ -49,13 +49,21 @@ Existing approaches face a fundamental **trilemma** among *input-geometry awaren
 2. **Shared-Stream Coupling & Variance-Restored Surrogate Isometry (`Proposition 3.1`)**:
    Within each Transformer block, the 7 linear projections share **4 distinct input streams**: `attn_in` (`q,k,v`), `o_in` (`o`), `mlp_in` (`gate,up`), and `down_in` (`down`). Each stream maintains a rank-$`k`$ FP32 FD sketch $`\mathbf{S}_{<t} \in \mathbb{R}^{k \times d_{\mathrm{in}}}`$ plus an exact post-clipping second-moment vector $`\mathbf{v}_{<t} \in \mathbb{R}_{\ge 0}^{d_{\mathrm{in}}}`$ (`+1.56%` state overhead; `211.25 MiB` total on `Llama-3.1-8B`). Before task $`t \ge 2`$, we restore the non-negative diagonal residual:
 
-   <p align="center">$`\displaystyle \boldsymbol{\rho}_{<t} = \big[\bar{\mathbf{v}}_{<t} - \mathrm{diag}(\mathbf{F}_{<t}^\top\mathbf{F}_{<t})\big]_+, \qquad \widehat{\boldsymbol{\Sigma}}_{<t} = \mathbf{F}_{<t}^\top\mathbf{F}_{<t} + \mathrm{Diag}(\boldsymbol{\rho}_{<t} + \gamma_0\mathbf{1}) \succ \mathbf{0}.`$</p>
+   <div align="center">
+
+   $`\displaystyle \boldsymbol{\rho}_{<t} = \big[\bar{\mathbf{v}}_{<t} - \mathrm{diag}(\mathbf{F}_{<t}^\top\mathbf{F}_{<t})\big]_+, \qquad \widehat{\boldsymbol{\Sigma}}_{<t} = \mathbf{F}_{<t}^\top\mathbf{F}_{<t} + \mathrm{Diag}(\boldsymbol{\rho}_{<t} + \gamma_0\mathbf{1}) \succ \mathbf{0}.`$
+
+   </div>
 
    Restoring $`\boldsymbol{\rho}_{<t}`$ calibrates the realized-to-surrogate drift ratio $`\eta_{\mathrm{drift}}`$ on learned `TRACE` updates from **$`34.95\times \to 0.86\times`$** while cutting true unclipped `down_proj` output drift (`2.00 → 0.52 → 0.37`).
 3. **Associative Weight-Side Folding & Once-Per-Step Detached Leaf Caching**:
    Rather than whitening token activations at $`\mathcal{O}(b_{\mathrm{tok}} k d_{\mathrm{in}})`$ FLOPs, associativity folds the right-whitener directly into the `[r, d_in]` LoRA factor in $`\mathcal{O}(r k d_{\mathrm{in}})`$ FLOPs:
 
-   <p align="center">$`\displaystyle \mathbf{A}_{\mathrm{eff},t} = \mathrm{RightWhiten}_{<t}(\widetilde{\mathbf{A}}_t) = \sqrt{c_{\mathrm{ref}}}\Big[\widetilde{\mathbf{A}}_t - (\widetilde{\mathbf{A}}_t\widetilde{\mathbf{V}}_{<t})\mathrm{Diag}(\boldsymbol{\omega}_{<t})\widetilde{\mathbf{V}}_{<t}^\top\Big]\mathbf{D}_{<t}^{-1/2}.`$</p>
+   <div align="center">
+
+   $`\displaystyle \mathbf{A}_{\mathrm{eff},t} = \mathrm{RightWhiten}_{<t}(\widetilde{\mathbf{A}}_t) = \sqrt{c_{\mathrm{ref}}}\Big[\widetilde{\mathbf{A}}_t - (\widetilde{\mathbf{A}}_t\widetilde{\mathbf{V}}_{<t})\mathrm{Diag}(\boldsymbol{\omega}_{<t})\widetilde{\mathbf{V}}_{<t}^\top\Big]\mathbf{D}_{<t}^{-1/2}.`$
+
+   </div>
 
    Evaluating $`\mathbf{A}_{\mathrm{eff},t}`$ **once per optimizer step** as a detached leaf tensor across gradient-accumulated or activation-checkpointed micro-batches preserves exact FP32 gradients (`< 5e-7` max diff), keeps step-time overhead **$`\le 0.56\%`$**, peaks at **`15.78 GiB` VRAM** under an enforced `24.0 GiB` cap, updates all 128 stream thin-SVDs in **`0.17 s`** (`12.1 s` total boundary pass), and merges statically with **zero inference overhead**.
 
