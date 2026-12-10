@@ -50,7 +50,7 @@ Existing approaches face a fundamental **trilemma** among *input-geometry awaren
    Within each Transformer block, the 7 linear projections share **4 distinct input streams**: `attn_in` (`q,k,v`), `o_in` (`o`), `mlp_in` (`gate,up`), and `down_in` (`down`). Each stream maintains a rank-$`k`$ FP32 FD sketch $`\mathbf{S}_{<t} \in \mathbb{R}^{k \times d_{\mathrm{in}}}`$ plus an exact post-clipping second-moment vector $`\mathbf{v}_{<t} \in \mathbb{R}_{\ge 0}^{d_{\mathrm{in}}}`$ (`+1.56%` state overhead; `211.25 MiB` total on `Llama-3.1-8B`). Before task $`t \ge 2`$, we restore the non-negative diagonal residual:
 
    ```math
-   \boldsymbol{\rho}_{<t} = \big[\bar{\mathbf{v}}_{<t} - \operatorname{diag}(\mathbf{F}_{<t}^\top\mathbf{F}_{<t})\big]_+, \qquad \widehat{\boldsymbol{\Sigma}}_{<t} = \mathbf{F}_{<t}^\top\mathbf{F}_{<t} + \operatorname{Diag}(\boldsymbol{\rho}_{<t} + \gamma_0\mathbf{1}) \succ \mathbf{0}.
+   \boldsymbol{\rho}_{<t} = \big[\bar{\mathbf{v}}_{<t} - \mathrm{diag}(\mathbf{F}_{<t}^\top\mathbf{F}_{<t})\big]_+, \qquad \widehat{\boldsymbol{\Sigma}}_{<t} = \mathbf{F}_{<t}^\top\mathbf{F}_{<t} + \mathrm{Diag}(\boldsymbol{\rho}_{<t} + \gamma_0\mathbf{1}) \succ \mathbf{0}.
    ```
 
    Restoring $`\boldsymbol{\rho}_{<t}`$ calibrates the realized-to-surrogate drift ratio $`\eta_{\mathrm{drift}}`$ on learned `TRACE` updates from **$`34.95\times \to 0.86\times`$** while cutting true unclipped `down_proj` output drift (`2.00 → 0.52 → 0.37`).
@@ -58,7 +58,7 @@ Existing approaches face a fundamental **trilemma** among *input-geometry awaren
    Rather than whitening token activations at $`\mathcal{O}(b_{\mathrm{tok}} k d_{\mathrm{in}})`$ FLOPs, associativity folds the right-whitener directly into the `[r, d_in]` LoRA factor in $`\mathcal{O}(r k d_{\mathrm{in}})`$ FLOPs:
 
    ```math
-   \mathbf{A}_{\mathrm{eff},t} = \operatorname{RightWhiten}_{<t}(\widetilde{\mathbf{A}}_t) = \sqrt{c_{\mathrm{ref}}}\Big[\widetilde{\mathbf{A}}_t - (\widetilde{\mathbf{A}}_t\widetilde{\mathbf{V}}_{<t})\operatorname{Diag}(\boldsymbol{\omega}_{<t})\widetilde{\mathbf{V}}_{<t}^\top\Big]\mathbf{D}_{<t}^{-1/2}.
+   \mathbf{A}_{\mathrm{eff},t} = \mathrm{RightWhiten}_{<t}(\widetilde{\mathbf{A}}_t) = \sqrt{c_{\mathrm{ref}}}\Big[\widetilde{\mathbf{A}}_t - (\widetilde{\mathbf{A}}_t\widetilde{\mathbf{V}}_{<t})\mathrm{Diag}(\boldsymbol{\omega}_{<t})\widetilde{\mathbf{V}}_{<t}^\top\Big]\mathbf{D}_{<t}^{-1/2}.
    ```
 
    Evaluating $`\mathbf{A}_{\mathrm{eff},t}`$ **once per optimizer step** as a detached leaf tensor across gradient-accumulated or activation-checkpointed micro-batches preserves exact FP32 gradients (`< 5e-7` max diff), keeps step-time overhead **$`\le 0.56\%`$**, peaks at **`15.78 GiB` VRAM** under an enforced `24.0 GiB` cap, updates all 128 stream thin-SVDs in **`0.17 s`** (`12.1 s` total boundary pass), and merges statically with **zero inference overhead**.
@@ -230,7 +230,7 @@ All baselines and causal mechanism variants share the exact same data splits, to
 
 | Category | `--method` Flag | Surrogate / Mechanism Description |
 | :--- | :--- | :--- |
-| **Proposed** | `vr_whiten_adamw` | $`\mathbf{F}_{<t}^\top\mathbf{F}_{<t} + \operatorname{Diag}(\boldsymbol{\rho}_{<t} + \gamma_0\mathbf{1})`$ associative right-whitening + `AdamW` |
+| **Proposed** | `vr_whiten_adamw` | $`\mathbf{F}_{<t}^\top\mathbf{F}_{<t} + \mathrm{Diag}(\boldsymbol{\rho}_{<t} + \gamma_0\mathbf{1})`$ associative right-whitening + `AdamW` |
 | **Operator Zoo** | `iso_fd_adamw` | Isotropic-ridge FD ($`\mathbf{F}_{<t}^\top\mathbf{F}_{<t} + \gamma_0\mathbf{I}, \boldsymbol{\rho}_{<t}=\mathbf{0}`$) |
 | **Operator Zoo** | `vr_rfd_adamw` | Robust FD scalar floor ($`\alpha_{\mathrm{RFD}} = \frac{1}{2}\bar{\delta}_{<t}`$) |
 | **Operator Zoo** | `hard_null_adamw` | Binary prefix nullspace projection ($`\mathbf{I} - \mathbf{V}_k\mathbf{V}_k^\top`$) |
@@ -337,9 +337,9 @@ If you find **VR-WhitenLoRA** or our deconfounded continual LoRA evaluation harn
 1. **块内四路共享输入流草图（`211.2 MiB`，较稠密协方差压缩 $`147.8\times`$）**：
    每个 Transformer 块的 7 个线性投影共享 **4 路输入激活流**（`attn_in: q/k/v`、`o_in: o`、`mlp_in: gate/up`、`down_in: down`）。每路流仅维护一个秩-$`k`$（默认 $`k=64`$）FP32 FD 草图 $`\mathbf{S}_{<t}`$ 与一个精确裁剪后坐标二阶矩向量 $`\mathbf{v}_{<t}`$（后者仅增加 $`1/k = 1.56\%`$ 状态开销）。
 2. **非负对角残差方差恢复与精确代理等距（Proposition 3.1）**：
-   在任务 $`t \ge 2`$ 开始前恢复被 FD 截断的坐标残差方差 $`\boldsymbol{\rho}_{<t} = [\bar{\mathbf{v}}_{<t} - \operatorname{diag}(\mathbf{F}_{<t}^\top\mathbf{F}_{<t})]_+`$，构建正定代理协方差 $`\widehat{\boldsymbol{\Sigma}}_{<t} = \mathbf{F}_{<t}^\top\mathbf{F}_{<t} + \operatorname{Diag}(\boldsymbol{\rho}_{<t} + \gamma_0\mathbf{1})`$，将真实输出漂移与代理漂移的校准比 $`\eta_{\mathrm{drift}}`$ 从 **$`34.95\times`$ 拉回 $`0.86\times`$**，并将 `down_proj` 真实未裁剪漂移由 `2.00` 降至 `0.37`。
+   在任务 $`t \ge 2`$ 开始前恢复被 FD 截断的坐标残差方差 $`\boldsymbol{\rho}_{<t} = [\bar{\mathbf{v}}_{<t} - \mathrm{diag}(\mathbf{F}_{<t}^\top\mathbf{F}_{<t})]_+`$，构建正定代理协方差 $`\widehat{\boldsymbol{\Sigma}}_{<t} = \mathbf{F}_{<t}^\top\mathbf{F}_{<t} + \mathrm{Diag}(\boldsymbol{\rho}_{<t} + \gamma_0\mathbf{1})`$，将真实输出漂移与代理漂移的校准比 $`\eta_{\mathrm{drift}}`$ 从 **$`34.95\times`$ 拉回 $`0.86\times`$**，并将 `down_proj` 真实未裁剪漂移由 `2.00` 降至 `0.37`。
 3. **矩阵乘法结合律权重侧右白化与每步单次叶子节点缓存（$`\le 0.56\%`$ 单步开销，零推理开销）**：
-   利用结合律将右白化算子折叠到低秩 `[r, d_in]` 因子 $`\mathbf{A}_{\mathrm{eff},t} = \operatorname{RightWhiten}_{<t}(\widetilde{\mathbf{A}}_t)`$ 上，计算复杂度从 Token 侧的 $`\mathcal{O}(b_{\mathrm{tok}} k d_{\mathrm{in}})`$ 降至 $`\mathcal{O}(r k d_{\mathrm{in}})`$；在梯度累积与激活重计算下，每个优化器步仅计算一次分离叶子张量 $`\mathbf{A}_{\mathrm{eff},t}`$ 并回传累积梯度，保持精确 FP32 梯度等价（误差 `< 5e-7`），在强制 `24.0 GiB` 显存上限下峰值显存仅 **`15.78 GiB`**，全部 128 路薄 SVD 仅需 **`0.17 s`**，任务结束线性合并后**零额外推理延迟**。
+   利用结合律将右白化算子折叠到低秩 `[r, d_in]` 因子 $`\mathbf{A}_{\mathrm{eff},t} = \mathrm{RightWhiten}_{<t}(\widetilde{\mathbf{A}}_t)`$ 上，计算复杂度从 Token 侧的 $`\mathcal{O}(b_{\mathrm{tok}} k d_{\mathrm{in}})`$ 降至 $`\mathcal{O}(r k d_{\mathrm{in}})`$；在梯度累积与激活重计算下，每个优化器步仅计算一次分离叶子张量 $`\mathbf{A}_{\mathrm{eff},t}`$ 并回传累积梯度，保持精确 FP32 梯度等价（误差 `< 5e-7`），在强制 `24.0 GiB` 显存上限下峰值显存仅 **`15.78 GiB`**，全部 128 路薄 SVD 仅需 **`0.17 s`**，任务结束线性合并后**零额外推理延迟**。
 
 ---
 
